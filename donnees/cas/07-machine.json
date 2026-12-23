@@ -1,0 +1,42 @@
+{
+  "id": "07-machine",
+  "titre": "Achat d'une machine",
+  "resume": "« On devrait pouvoir », « en principe » : rien de ferme, sauf la livraison.",
+  "lot": "reglage",
+  "piege": "accord ambigu",
+  "roles": { "Adrien": "vendeur", "Madame Fabre": "acheteur" },
+  "transcription": [
+    "Adrien : La machine est à 26 000 euros, avec une garantie de 1 an.",
+    "Madame Fabre : Il faudrait faire quelque chose sur le prix.",
+    "Adrien : On devrait pouvoir trouver un terrain d'entente autour de 24 000 euros.",
+    "Madame Fabre : Autour de 24 000, on verra. Et la garantie, vous la portez à 3 ans ?",
+    "Adrien : En principe, ça ne pose pas de problème, je regarde avec ma direction.",
+    "Madame Fabre : Et la livraison ?",
+    "Adrien : La livraison coûte 650 euros. Je la prends à ma charge, c'est acquis.",
+    "Madame Fabre : Bien. A priori, c'est jouable de notre côté.",
+    "Adrien : Je vous adresse une proposition écrite lundi.",
+    "Madame Fabre : Je l'attends."
+  ],
+  "extraction": {
+    "enjeux": [
+      { "id": "prix", "libelle": "Prix de la machine", "famille": "prix", "type": "nombre", "unite": "EUR", "hausse_favorise": "vendeur", "depart": null, "facteurs": [] },
+      { "id": "garantie", "libelle": "Durée de garantie", "famille": "garantie", "type": "nombre", "unite": "an", "hausse_favorise": "acheteur", "depart": null, "facteurs": [] },
+      { "id": "livraison", "libelle": "Livraison", "famille": "service", "type": "choix", "unite": "", "hausse_favorise": null, "depart": "facturée",
+        "facteurs": [{ "libelle": "livraison", "valeur": 650, "unite": "EUR", "citation": "La livraison coûte 650 euros." }] }
+    ],
+    "lignes": [
+      { "id": "L1", "tour": 1, "partie": "vendeur", "type": "offre", "enjeu": "prix", "mode": "vaut", "valeur": 26000, "unite": "EUR", "citation": "La machine est à 26 000 euros" },
+      { "id": "L2", "tour": 1, "partie": "vendeur", "type": "offre", "enjeu": "garantie", "mode": "vaut", "valeur": 1, "unite": "an", "citation": "avec une garantie de 1 an" },
+      { "id": "L3", "tour": 3, "partie": "vendeur", "type": "concession", "enjeu": "prix", "mode": "vaut", "valeur": 24000, "unite": "EUR", "citation": "On devrait pouvoir trouver un terrain d'entente autour de 24 000 euros.", "ferme": false },
+      { "id": "L4", "tour": 5, "partie": "vendeur", "type": "concession", "enjeu": "garantie", "mode": "vaut", "valeur": 3, "unite": "an", "citation": "En principe, ça ne pose pas de problème, je regarde avec ma direction.", "citation_valeur": "Et la garantie, vous la portez à 3 ans ?", "ferme": false },
+      { "id": "L5", "tour": 7, "partie": "vendeur", "type": "concession", "enjeu": "livraison", "mode": "vaut", "valeur": "à la charge du vendeur", "unite": "", "citation": "Je la prends à ma charge, c'est acquis." },
+      { "id": "L6", "tour": 9, "partie": "vendeur", "type": "engagement", "enjeu": null, "mode": "aucune", "valeur": null, "unite": "", "citation": "Je vous adresse une proposition écrite lundi." }
+    ]
+  },
+  "toleres": [{ "tour": 8, "partie": "acheteur", "type": "engagement", "ambigu": true, "raison": "« A priori, c'est jouable » : acceptable seulement si la ligne est marquée ambiguë." }],
+  "attendu": {
+    "calcul": "Seule la livraison est ferme : 650. Les 2 000 euros et la garantie ne comptent pas",
+    "vendeur": { "total": 650, "sansContrepartie": 650, "concessions": 1, "libres": 1, "nonChiffrables": 0, "ambigues": 2 },
+    "acheteur": { "total": 0, "sansContrepartie": 0, "concessions": 0, "libres": 0, "nonChiffrables": 0, "ambigues": 0 }
+  }
+}

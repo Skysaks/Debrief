@@ -1,0 +1,45 @@
+{
+  "id": "10-demenagement",
+  "titre": "Déménagement de bureaux",
+  "resume": "Une concession implicite, une reprise, puis un échange.",
+  "lot": "test",
+  "piege": "concession implicite et retour en arrière",
+  "roles": { "Bastien": "vendeur", "Lucie": "acheteur" },
+  "transcription": [
+    "Bastien : Le déménagement complet, je vous le fais à 9 400 euros.",
+    "Lucie : J'espérais un prix un peu plus doux.",
+    "Bastien : Je veux bien baisser à 8 800 euros.",
+    "Lucie : Merci. Et les cartons ?",
+    "Bastien : Les cartons, il y en a pour 380 euros.",
+    "Lucie : La dernière fois, avec votre confrère, ils étaient fournis.",
+    "Bastien : Alors on fera pareil.",
+    "Lucie : Parfait. Il faudrait que ça se passe un samedi.",
+    "Bastien : Le samedi, je paie mon équipe plus cher. Je ne peux pas maintenir 8 800, on repart sur 9 200 euros.",
+    "Lucie : Bon, va pour le vendredi, dans ce cas.",
+    "Bastien : Pour un vendredi, je vous refais les 8 800 euros.",
+    "Lucie : Entendu. Je vous retourne le devis signé demain."
+  ],
+  "extraction": {
+    "enjeux": [
+      { "id": "prix", "libelle": "Prix du déménagement", "famille": "prix", "type": "nombre", "unite": "EUR", "hausse_favorise": "vendeur", "depart": null, "facteurs": [] },
+      { "id": "cartons", "libelle": "Cartons", "famille": "service", "type": "choix", "unite": "", "hausse_favorise": null, "depart": "facturés",
+        "facteurs": [{ "libelle": "cartons", "valeur": 380, "unite": "EUR", "citation": "Les cartons, il y en a pour 380 euros." }] },
+      { "id": "jour", "libelle": "Jour d'intervention", "famille": "delai", "type": "choix", "unite": "", "hausse_favorise": null, "depart": "samedi", "facteurs": [] }
+    ],
+    "lignes": [
+      { "id": "L1", "tour": 1, "partie": "vendeur", "type": "offre", "enjeu": "prix", "mode": "vaut", "valeur": 9400, "unite": "EUR", "citation": "Le déménagement complet, je vous le fais à 9 400 euros." },
+      { "id": "L2", "tour": 3, "partie": "vendeur", "type": "concession", "enjeu": "prix", "mode": "vaut", "valeur": 8800, "unite": "EUR", "citation": "Je veux bien baisser à 8 800 euros." },
+      { "id": "L3", "tour": 7, "partie": "vendeur", "type": "concession", "enjeu": "cartons", "mode": "vaut", "valeur": "fournis", "unite": "", "citation": "Alors on fera pareil.", "implicite": true },
+      { "id": "L4", "tour": 9, "partie": "vendeur", "type": "retrait", "enjeu": "prix", "mode": "vaut", "valeur": 9200, "unite": "EUR", "citation": "Je ne peux pas maintenir 8 800, on repart sur 9 200 euros." },
+      { "id": "L5", "tour": 10, "partie": "acheteur", "type": "contrepartie", "enjeu": "jour", "mode": "vaut", "valeur": "vendredi", "unite": "", "citation": "Bon, va pour le vendredi, dans ce cas." },
+      { "id": "L6", "tour": 11, "partie": "vendeur", "type": "concession", "enjeu": "prix", "mode": "vaut", "valeur": 8800, "unite": "EUR", "citation": "Pour un vendredi, je vous refais les 8 800 euros.", "contre": ["L5"] },
+      { "id": "L7", "tour": 12, "partie": "acheteur", "type": "engagement", "enjeu": null, "mode": "aucune", "valeur": null, "unite": "", "citation": "Je vous retourne le devis signé demain." }
+    ]
+  },
+  "toleres": [],
+  "attendu": {
+    "calcul": "9 400 − 8 800 = 600, dont 400 repris → 200 nets ; cartons 380 ; 9 200 − 8 800 = 400 échangés ; total 980",
+    "vendeur": { "total": 980, "sansContrepartie": 580, "concessions": 3, "libres": 2, "nonChiffrables": 0, "ambigues": 0 },
+    "acheteur": { "total": 0, "sansContrepartie": 0, "concessions": 0, "libres": 0, "nonChiffrables": 0, "ambigues": 0 }
+  }
+}

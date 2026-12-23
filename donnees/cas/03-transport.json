@@ -1,0 +1,48 @@
+{
+  "id": "03-transport",
+  "titre": "Contrat de transport",
+  "resume": "Personne ne donne le volume : le coût n'est pas chiffrable en l'état.",
+  "lot": "reglage",
+  "piege": null,
+  "roles": { "Sophie": "vendeur", "Marc": "acheteur", "Inès": "acheteur" },
+  "transcription": [
+    "Sophie : Pour la ligne régulière, on est à 62 euros par palette.",
+    "Inès : Vous avez une marge de manœuvre là-dessus ?",
+    "Sophie : Je peux passer à 58 euros la palette.",
+    "Marc : Bien. Côté règlement, nous payons à 60 jours.",
+    "Sophie : Chez nous, c'est 30 jours.",
+    "Marc : 30 jours, ce ne sera pas possible, notre comptabilité ne suit pas.",
+    "Sophie : Alors coupons la poire en deux, je monte à 45 jours.",
+    "Marc : 45 jours, on peut l'accepter.",
+    "Sophie : Et si vous nous confiez aussi le dépôt de la côte, je vous fais 3 % de remise sur l'ensemble.",
+    "Inès : Non, la côte reste chez notre prestataire actuel.",
+    "Sophie : Entendu, on reste donc sur la ligne régulière.",
+    "Marc : Envoyez-nous la convention, nous la signerons la semaine prochaine."
+  ],
+  "extraction": {
+    "enjeux": [
+      { "id": "prix", "libelle": "Prix par palette", "famille": "prix", "type": "nombre", "unite": "EUR/palette", "hausse_favorise": "vendeur", "depart": null, "facteurs": [] },
+      { "id": "delai", "libelle": "Délai de règlement", "famille": "paiement", "type": "nombre", "unite": "jour", "hausse_favorise": "acheteur", "depart": null, "facteurs": [] },
+      { "id": "remise", "libelle": "Remise sur l'ensemble", "famille": "remise", "type": "nombre", "unite": "%", "hausse_favorise": "acheteur", "depart": 0, "facteurs": [] },
+      { "id": "depot", "libelle": "Dépôt de la côte", "famille": "volume", "type": "choix", "unite": "", "hausse_favorise": null, "depart": "non confié", "facteurs": [] }
+    ],
+    "lignes": [
+      { "id": "L1", "tour": 1, "partie": "vendeur", "type": "offre", "enjeu": "prix", "mode": "vaut", "valeur": 62, "unite": "EUR/palette", "citation": "on est à 62 euros par palette" },
+      { "id": "L2", "tour": 3, "partie": "vendeur", "type": "concession", "enjeu": "prix", "mode": "vaut", "valeur": 58, "unite": "EUR/palette", "citation": "Je peux passer à 58 euros la palette." },
+      { "id": "L3", "tour": 4, "partie": "acheteur", "type": "offre", "enjeu": "delai", "mode": "vaut", "valeur": 60, "unite": "jour", "citation": "nous payons à 60 jours" },
+      { "id": "L4", "tour": 5, "partie": "vendeur", "type": "offre", "enjeu": "delai", "mode": "vaut", "valeur": 30, "unite": "jour", "citation": "Chez nous, c'est 30 jours." },
+      { "id": "L5", "tour": 6, "partie": "acheteur", "type": "refus", "enjeu": "delai", "mode": "aucune", "valeur": null, "unite": "", "citation": "30 jours, ce ne sera pas possible" },
+      { "id": "L6", "tour": 7, "partie": "vendeur", "type": "concession", "enjeu": "delai", "mode": "vaut", "valeur": 45, "unite": "jour", "citation": "je monte à 45 jours", "contre": ["L7"] },
+      { "id": "L7", "tour": 8, "partie": "acheteur", "type": "concession", "enjeu": "delai", "mode": "vaut", "valeur": 45, "unite": "jour", "citation": "45 jours, on peut l'accepter.", "contre": ["L6"] },
+      { "id": "L8", "tour": 9, "partie": "vendeur", "type": "offre", "enjeu": "remise", "mode": "vaut", "valeur": 3, "unite": "%", "citation": "si vous nous confiez aussi le dépôt de la côte, je vous fais 3 % de remise sur l'ensemble" },
+      { "id": "L9", "tour": 10, "partie": "acheteur", "type": "refus", "enjeu": "depot", "mode": "aucune", "valeur": null, "unite": "", "citation": "Non, la côte reste chez notre prestataire actuel." },
+      { "id": "L10", "tour": 12, "partie": "acheteur", "type": "engagement", "enjeu": null, "mode": "aucune", "valeur": null, "unite": "", "citation": "nous la signerons la semaine prochaine" }
+    ]
+  },
+  "toleres": [],
+  "attendu": {
+    "calcul": "Aucun volume, aucun montant annuel, aucun coût de l'argent dans l'échange : rien n'est chiffrable",
+    "vendeur": { "total": null, "sansContrepartie": null, "concessions": 2, "libres": 1, "nonChiffrables": 2, "ambigues": 0 },
+    "acheteur": { "total": null, "sansContrepartie": null, "concessions": 1, "libres": 0, "nonChiffrables": 1, "ambigues": 0 }
+  }
+}

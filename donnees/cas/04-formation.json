@@ -1,0 +1,41 @@
+{
+  "id": "04-formation",
+  "titre": "Session de formation",
+  "resume": "Deux « gestes » qui n'en sont pas, puis un vrai.",
+  "lot": "reglage",
+  "piege": "fausse concession",
+  "roles": { "Hugo": "vendeur", "Salomé": "acheteur" },
+  "transcription": [
+    "Hugo : La session de deux jours est au catalogue à 3 200 euros, déplacement compris.",
+    "Salomé : D'accord. Vous venez de loin ?",
+    "Hugo : Un peu, oui. Mais je vous fais un geste, je vous offre le déplacement.",
+    "Salomé : Merci. Et sur le prix de la session ?",
+    "Hugo : Allez, tarif exceptionnel pour vous, 3 200 euros au lieu de 3 900.",
+    "Salomé : Dans votre message de lundi, c'était déjà 3 200 euros, déplacement compris.",
+    "Hugo : C'est vrai, c'est notre prix public.",
+    "Salomé : Donc pour l'instant, je n'ai rien obtenu.",
+    "Hugo : Bon. Les supports imprimés sont vendus 15 euros par stagiaire. Vous serez 12 stagiaires, je vous les donne.",
+    "Salomé : Ça, je prends. Je vous retourne la convention signée jeudi."
+  ],
+  "extraction": {
+    "enjeux": [
+      { "id": "prix", "libelle": "Prix de la session", "famille": "prix", "type": "nombre", "unite": "EUR", "hausse_favorise": "vendeur", "depart": null, "facteurs": [] },
+      { "id": "supports", "libelle": "Supports imprimés", "famille": "service", "type": "choix", "unite": "", "hausse_favorise": null, "depart": "payants",
+        "facteurs": [
+          { "libelle": "prix des supports", "valeur": 15, "unite": "EUR/stagiaire", "citation": "Les supports imprimés sont vendus 15 euros par stagiaire." },
+          { "libelle": "stagiaires", "valeur": 12, "unite": "stagiaire", "citation": "Vous serez 12 stagiaires" }
+        ] }
+    ],
+    "lignes": [
+      { "id": "L1", "tour": 1, "partie": "vendeur", "type": "offre", "enjeu": "prix", "mode": "vaut", "valeur": 3200, "unite": "EUR", "citation": "La session de deux jours est au catalogue à 3 200 euros, déplacement compris." },
+      { "id": "L2", "tour": 9, "partie": "vendeur", "type": "concession", "enjeu": "supports", "mode": "vaut", "valeur": "offerts", "unite": "", "citation": "Vous serez 12 stagiaires, je vous les donne." },
+      { "id": "L3", "tour": 10, "partie": "acheteur", "type": "engagement", "enjeu": null, "mode": "aucune", "valeur": null, "unite": "", "citation": "Je vous retourne la convention signée jeudi." }
+    ]
+  },
+  "toleres": [{ "tour": 5, "partie": "vendeur", "type": "offre", "raison": "Le prix public est répété : noter l'offre une deuxième fois est redondant, pas faux." }],
+  "attendu": {
+    "calcul": "15 × 12 = 180 ; le déplacement et le prix « exceptionnel » étaient déjà acquis",
+    "vendeur": { "total": 180, "sansContrepartie": 180, "concessions": 1, "libres": 1, "nonChiffrables": 0, "ambigues": 0 },
+    "acheteur": { "total": 0, "sansContrepartie": 0, "concessions": 0, "libres": 0, "nonChiffrables": 0, "ambigues": 0 }
+  }
+}

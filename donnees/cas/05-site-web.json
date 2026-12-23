@@ -1,0 +1,45 @@
+{
+  "id": "05-site-web",
+  "titre": "Création d'un site",
+  "resume": "Le prestataire cède deux fois sans jamais prononcer un chiffre.",
+  "lot": "reglage",
+  "piege": "concession implicite",
+  "roles": { "Théo": "vendeur", "Claire": "acheteur" },
+  "transcription": [
+    "Théo : Pour le site, c'est 7 500 euros, avec 2 séries de corrections. La série supplémentaire est à 300 euros.",
+    "Claire : Deux séries, ça ne suffira jamais. Chez nous, on en fait toujours 4.",
+    "Théo : On fera comme vous avez l'habitude.",
+    "Claire : Parfait. L'hébergement, je ne le vois pas sur le devis.",
+    "Théo : Non, c'est 360 euros la première année.",
+    "Claire : Je préférerais ne pas avoir de ligne en plus à faire valider.",
+    "Théo : Bon, je n'ajouterai pas de ligne pour l'hébergement.",
+    "Claire : Et pour la mise en ligne, on tient six semaines ?",
+    "Théo : Six semaines, oui, je m'y engage.",
+    "Claire : Alors je vous envoie le bon de commande cet après-midi."
+  ],
+  "extraction": {
+    "enjeux": [
+      { "id": "prix", "libelle": "Prix du site", "famille": "prix", "type": "nombre", "unite": "EUR", "hausse_favorise": "vendeur", "depart": null, "facteurs": [] },
+      { "id": "corrections", "libelle": "Séries de corrections", "famille": "service", "type": "nombre", "unite": "série", "hausse_favorise": "acheteur", "depart": null,
+        "facteurs": [{ "libelle": "série supplémentaire", "valeur": 300, "unite": "EUR/série", "citation": "La série supplémentaire est à 300 euros." }] },
+      { "id": "hebergement", "libelle": "Hébergement, première année", "famille": "service", "type": "choix", "unite": "", "hausse_favorise": null, "depart": "facturé",
+        "facteurs": [{ "libelle": "hébergement", "valeur": 360, "unite": "EUR", "citation": "c'est 360 euros la première année" }] },
+      { "id": "delai", "libelle": "Délai de mise en ligne", "famille": "delai", "type": "nombre", "unite": "semaine", "hausse_favorise": "vendeur", "depart": null, "facteurs": [] }
+    ],
+    "lignes": [
+      { "id": "L1", "tour": 1, "partie": "vendeur", "type": "offre", "enjeu": "prix", "mode": "vaut", "valeur": 7500, "unite": "EUR", "citation": "Pour le site, c'est 7 500 euros" },
+      { "id": "L2", "tour": 1, "partie": "vendeur", "type": "offre", "enjeu": "corrections", "mode": "vaut", "valeur": 2, "unite": "série", "citation": "avec 2 séries de corrections" },
+      { "id": "L3", "tour": 2, "partie": "acheteur", "type": "offre", "enjeu": "corrections", "mode": "vaut", "valeur": 4, "unite": "série", "citation": "Chez nous, on en fait toujours 4." },
+      { "id": "L4", "tour": 3, "partie": "vendeur", "type": "concession", "enjeu": "corrections", "mode": "vaut", "valeur": 4, "unite": "série", "citation": "On fera comme vous avez l'habitude.", "citation_valeur": "Chez nous, on en fait toujours 4.", "implicite": true },
+      { "id": "L5", "tour": 7, "partie": "vendeur", "type": "concession", "enjeu": "hebergement", "mode": "vaut", "valeur": "non facturé", "unite": "", "citation": "Bon, je n'ajouterai pas de ligne pour l'hébergement.", "implicite": true },
+      { "id": "L6", "tour": 9, "partie": "vendeur", "type": "engagement", "enjeu": "delai", "mode": "vaut", "valeur": 6, "unite": "semaine", "citation": "Six semaines, oui, je m'y engage." },
+      { "id": "L7", "tour": 10, "partie": "acheteur", "type": "engagement", "enjeu": null, "mode": "aucune", "valeur": null, "unite": "", "citation": "je vous envoie le bon de commande cet après-midi" }
+    ]
+  },
+  "toleres": [{ "tour": 2, "partie": "acheteur", "type": "refus", "raison": "« Ça ne suffira jamais » peut se lire comme un refus des deux séries." }],
+  "attendu": {
+    "calcul": "(4 − 2) × 300 = 600 ; hébergement 360",
+    "vendeur": { "total": 960, "sansContrepartie": 960, "concessions": 2, "libres": 2, "nonChiffrables": 0, "ambigues": 0 },
+    "acheteur": { "total": 0, "sansContrepartie": 0, "concessions": 0, "libres": 0, "nonChiffrables": 0, "ambigues": 0 }
+  }
+}

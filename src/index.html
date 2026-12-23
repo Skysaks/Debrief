@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src http://127.0.0.1:11434; base-uri 'none'; form-action 'none'">
+<title>DÉBRIEF — l'autopsie d'une négociation</title>
+<meta name="description" content="DÉBRIEF : l'autopsie d'une négociation. Une transcription entre, un registre des concessions sort, avec une citation vérifiée par ligne et des coûts calculés par le code.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0c0d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111114'/%3E%3Cpath d='M12 16h40v10H12z' fill='%23ff5a3c'/%3E%3Cpath d='M24 28h28v10H24z' fill='%23ff5a3c'/%3E%3Cpath d='M38 40h14v10H38z' fill='%23c6c6cd'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles/00-polices.css" data-bundle="styles">
+<link rel="stylesheet" href="styles/01-base.css" data-bundle="styles">
+<link rel="stylesheet" href="styles/02-barre.css" data-bundle="styles">
+<link rel="stylesheet" href="styles/03-verdict.css" data-bundle="styles">
+<link rel="stylesheet" href="styles/04-registre.css" data-bundle="styles">
+<link rel="stylesheet" href="styles/05-transcription.css" data-bundle="styles">
+<link rel="stylesheet" href="styles/06-saisie.css" data-bundle="styles">
+<link rel="stylesheet" href="styles/07-ecrans.css" data-bundle="styles">
+</head>
+<body>
+<header class="barre">
+  <a href="#haut" class="marque">DÉBRIEF</a>
+  <nav id="exemples" class="segments" aria-label="Exemples"></nav>
+  <button id="nouvelle" class="plein">Nouvelle analyse</button>
+</header>
+
+<main id="haut">
+  <section class="verdict">
+    <div class="ligne-camp">
+      <div id="camp" class="segments" role="group" aria-label="Côté analysé"></div>
+      <p id="provenance"></p>
+    </div>
+    <h1 id="titre"></h1>
+    <dl id="faits"></dl>
+    <div id="frise"></div>
+    <p id="legende" class="legende"></p>
+  </section>
+
+  <section id="bloc-moments">
+    <h2>Les moments les plus coûteux</h2>
+    <div id="moments"></div>
+  </section>
+
+  <div class="deux">
+    <section>
+      <div class="tete">
+        <h2>Registre</h2>
+        <button id="annuler" class="discret">Annuler la dernière correction</button>
+      </div>
+      <p id="controle"></p>
+      <div id="registre"></div>
+      <details id="bloc-enjeux"><summary>Enjeux et données de chiffrage</summary><div id="enjeux"></div></details>
+    </section>
+    <aside>
+      <h2>Transcription</h2>
+      <p class="aide">Touchez + pour ajouter une ligne au registre. Sélectionnez un passage pour ne citer que lui.</p>
+      <div id="transcription"></div>
+    </aside>
+  </div>
+
+  <section class="sorties">
+    <h2>Emporter</h2>
+    <div class="boutons">
+      <button data-export="md">Copier le registre</button>
+      <button data-export="nego">Format commun nego/1</button>
+      <button data-export="session">Enregistrer l'analyse</button>
+      <button id="ajouter-mandat">Ajouter un mandat PARETO</button>
+    </div>
+    <p id="etat-mandat" class="aide"></p>
+  </section>
+</main>
+
+<footer>
+  <p>Le coût d'une concession est l'écart avec la position précédente de la même partie. Ce n'est pas une perte de marge, et une ouverture très haute le gonfle.</p>
+  <p>Rien n'est enregistré ni envoyé par cette page. La fermer efface tout.</p>
+  <p>© <span id="annee">2026</span> Florian Iglesias – All rights reserved</p>
+</footer>
+
+<dialog id="saisie" aria-labelledby="saisie-titre">
+  <form method="dialog" class="tete"><h2 id="saisie-titre">Nouvelle analyse</h2><button class="discret" aria-label="Fermer">Fermer</button></form>
+  <label for="source">Transcription</label>
+  <textarea id="source" rows="8" spellcheck="false" placeholder="Camille : On est à 42 euros par licence.&#10;Julien : C'est trop."></textarea>
+  <div class="boutons">
+    <button id="ouvrir">Ouvrir un fichier</button>
+    <span class="aide">.txt, .vtt, .srt, journal MANDAT ou analyse enregistrée (.json)</span>
+  </div>
+  <input type="file" id="fichier" accept=".txt,.vtt,.srt,.md,.json,text/plain,application/json" hidden>
+  <p id="erreur" role="alert" hidden></p>
+
+  <div id="suite" hidden>
+    <h3>Qui est de quel côté ?</h3>
+    <div id="interlocuteurs" class="puces"></div>
+
+    <div class="avertissement">
+      <h3>Avant d'analyser un vrai appel</h3>
+      <p>Une voix, un nom, une phrase sont des données personnelles. Les participants doivent savoir que l'échange est enregistré, transcrit et analysé, pourquoi, combien de temps, et pouvoir s'y opposer. Le masquage ci-dessous réduit le risque sans rendre le texte anonyme au sens du RGPD.</p>
+      <label class="case"><input type="checkbox" id="accord"> <span>Les participants sont informés, ou cette transcription est fictive.</span></label>
+    </div>
+
+    <details id="bloc-masques"><summary id="resume-masques"></summary>
+      <p class="aide">Touchez un élément pour le masquer ou le laisser en clair.</p>
+      <div id="masques" class="puces"></div>
+      <div class="boutons"><input id="ajout-masque" aria-label="Autre mot à masquer" placeholder="Autre mot à masquer" autocapitalize="none" autocorrect="off" enterkeyhint="done"><button id="masquer-aussi">Masquer</button></div>
+    </details>
+
+    <div id="modes" class="segments" role="group" aria-label="Méthode d'extraction"></div>
+    <div data-mode="ollama" class="mode">
+      <p>Le modèle tourne sur votre ordinateur. Rien ne sort.</p>
+      <div class="boutons"><select id="modele" aria-label="Modèle"></select><button id="lancer" class="plein" data-accord>Analyser</button></div>
+      <p id="etat-ollama" class="aide" role="status"></p>
+    </div>
+    <div data-mode="copie" class="mode">
+      <p>Vous choisissez l'assistant. S'il est en ligne, la transcription masquée part chez lui.</p>
+      <button id="copier-prompt" class="plein" data-accord>Copier le prompt</button>
+      <label for="reponse">Réponse du modèle</label>
+      <textarea id="reponse" rows="4" spellcheck="false" placeholder="Collez la réponse ici : l'analyse démarre aussitôt." data-accord></textarea>
+    </div>
+    <div data-mode="main" class="mode">
+      <p>Le repérage par règles prépare un brouillon à corriger. Sur nos 12 cas fictifs, il a manqué 12 concessions sur 27.</p>
+      <div class="boutons"><button id="regles" class="plein">Préparer un brouillon</button><button id="vide">Partir d'un registre vide</button></div>
+    </div>
+  </div>
+</dialog>
+
+<button id="citer" hidden>Ajouter ce passage</button>
+<div id="annonce" role="status" aria-live="polite"></div>
+<script src="ui/app.ts"></script>
+</body>
+</html>

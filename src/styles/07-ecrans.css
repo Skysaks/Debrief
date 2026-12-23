@@ -1,0 +1,24 @@
+@media (hover: hover) and (pointer: fine) {
+  button:hover:not(:disabled, .plein, .discret, .segments *) { background: var(--trait); }
+  button.plein:hover:not(:disabled) { opacity: .86; }
+  .strate:hover { opacity: .85; }
+  .entree .suppr { opacity: .35; } .entree:hover .suppr, .suppr:focus-visible { opacity: 1; }
+}
+@media (min-width: 980px) {
+  .deux { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+  .verdict { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 64px; }
+  .verdict > :not(h1, #faits) { grid-column: 1 / -1; }
+  #faits { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 6px; align-content: start; }
+  aside { position: sticky; top: 24px; max-height: calc(100dvh - 48px); display: flex; flex-direction: column; align-self: start; }
+  #transcription { overflow-y: auto; overscroll-behavior: contain; }
+}
+@media (max-width: 760px) {
+  .barre { flex-wrap: wrap; gap: 12px; } .barre #nouvelle { margin-left: auto; }
+  .barre #exemples { order: 3; margin: 0; width: 100%; } #exemples button { flex: 1; padding-inline: 8px; }
+  #faits { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; } #faits dd { font-size: 16px; }
+  .enjeu > .facteur:first-child > input:first-child { grid-column: 1 / -1; } .enjeu > .facteur:first-child { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sorties button { flex: 1 1 100%; }
+  dialog { margin: auto 0 0; border-radius: 24px 24px 0 0; padding: 20px 20px calc(24px + env(safe-area-inset-bottom, 0px)); max-height: 94dvh; }
+}
+@media (pointer: coarse) { .entree select, .entree .bas button, .facteur input, .facteur select, .manque input { font-size: 16px; min-height: 44px; } .trajet input { min-height: 44px !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

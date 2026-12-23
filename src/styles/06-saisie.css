@@ -1,0 +1,14 @@
+dialog { border: 0; padding: 24px; width: min(720px, 100vw); max-width: none; max-height: min(92dvh, 1000px); border-radius: 24px; background: var(--fond); color: var(--encre); overscroll-behavior: contain; }
+dialog::backdrop { background: rgb(0 0 0 / .5); }
+dialog > label, .mode > label { display: block; font-weight: 560; margin: 14px 0 6px; }
+dialog > .boutons { margin-top: 10px; }
+#suite { display: grid; gap: 18px; margin-top: 24px; justify-items: start; } #suite > * { max-width: 100%; } #suite > h3 { margin-bottom: -14px; } #suite > .puces { margin-bottom: 0; } #bloc-masques, .avertissement, .mode { width: 100%; }
+.avertissement { background: var(--plan); border-radius: 16px; padding: 16px 18px; display: grid; gap: 8px; font-size: 15px; }
+.case { display: flex; gap: 12px; align-items: center; min-height: 44px; font-weight: 560; cursor: pointer; } .case input { width: 22px; height: 22px; accent-color: var(--encre); flex: none; margin: 0; }
+.puces { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 8px; }
+.puce { font-size: 14px; } .puce span { color: var(--doux); font-weight: 500; }
+.puce[aria-pressed=true] { background: var(--encre); color: var(--fond); } .puce[aria-pressed=true] span { color: inherit; opacity: .7; }
+.mode { display: grid; gap: 12px; justify-items: start; } .mode p { font-size: 15px; } .mode textarea { width: 100%; } .mode > label { margin: 0; }
+.mode .boutons select { width: auto; } #ajout-masque { width: 14em; }
+#erreur { background: var(--cede-fond); border-radius: 12px; padding: 12px 14px; margin-top: 12px; font-size: 15px; }
+

@@ -1,0 +1,68 @@
+{
+  "name": "DÉBRIEF",
+  "repo": "Skysaks/Debrief",
+  "lang": "fr",
+  "budgetKo": 350,
+  "pages": [
+    {
+      "src": "src/index.html",
+      "out": "dist/debrief.html",
+      "site": "index.html",
+      "e2e": {
+        "ready": "#frise svg",
+        "flows": [
+          {
+            "name": "les trois exemples et les deux côtés",
+            "steps": [
+              {
+                "text": [
+                  "#titre",
+                  "sans rien en retour"
+                ]
+              },
+              {
+                "click": "[data-exemple='06-traiteur']",
+                "text": [
+                  "#registre",
+                  "après reprise"
+                ]
+              },
+              {
+                "click": "[data-camp=acheteur]",
+                "text": [
+                  "#titre",
+                  "tous échangés"
+                ]
+              },
+              {
+                "click": "[data-exemple='03-transport']",
+                "text": [
+                  "#titre",
+                  "aucune n'est chiffrable"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "une citation inventée est rejetée et signalée",
+            "steps": [
+              {
+                "click": "[data-tester]",
+                "text": [
+                  "#controle .rejet",
+                  "n'existe pas mot pour mot"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "card": {
+    "kicker": "Négociation · concessions",
+    "tagline": "Qui a cédé quoi, quand, contre quoi et à quel coût. Chaque ligne prouvée par une citation.",
+    "background": "#0c0c0d",
+    "accent": "#ff5a3c"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "08-entretien",
+  "titre": "Contrat d'entretien",
+  "resume": "La vendeuse ne cède rien et signe au prix annoncé.",
+  "lot": "reglage",
+  "piege": "aucune concession",
+  "roles": { "Yasmine": "vendeur", "Laurent": "acheteur" },
+  "transcription": [
+    "Yasmine : L'entretien des bureaux est à 1 150 euros par mois.",
+    "Laurent : Vous faites une remise pour un nouveau client ?",
+    "Yasmine : Non, je ne fais pas de remise sur l'entretien.",
+    "Laurent : Même pas un petit 10 % ?",
+    "Yasmine : Non plus. Je préfère vous dire ce que vous avez pour ce prix, deux passages par semaine, produits compris.",
+    "Laurent : Vous êtes dure en affaires.",
+    "Yasmine : Je tiens mes prix parce que je tiens mes équipes.",
+    "Laurent : Et si je signais aujourd'hui, vous démarreriez quand ?",
+    "Yasmine : Lundi prochain, au même tarif.",
+    "Laurent : Très bien, je signe à 1 150 euros."
+  ],
+  "extraction": {
+    "enjeux": [
+      { "id": "prix", "libelle": "Prix mensuel", "famille": "prix", "type": "nombre", "unite": "EUR/mois", "hausse_favorise": "vendeur", "depart": null, "facteurs": [] },
+      { "id": "remise", "libelle": "Remise", "famille": "remise", "type": "nombre", "unite": "%", "hausse_favorise": "acheteur", "depart": 0, "facteurs": [] }
+    ],
+    "lignes": [
+      { "id": "L1", "tour": 1, "partie": "vendeur", "type": "offre", "enjeu": "prix", "mode": "vaut", "valeur": 1150, "unite": "EUR/mois", "citation": "L'entretien des bureaux est à 1 150 euros par mois." },
+      { "id": "L2", "tour": 3, "partie": "vendeur", "type": "refus", "enjeu": "remise", "mode": "aucune", "valeur": null, "unite": "", "citation": "Non, je ne fais pas de remise sur l'entretien." },
+      { "id": "L3", "tour": 5, "partie": "vendeur", "type": "refus", "enjeu": "remise", "mode": "aucune", "valeur": null, "unite": "", "citation": "Non plus." },
+      { "id": "L4", "tour": 10, "partie": "acheteur", "type": "engagement", "enjeu": "prix", "mode": "vaut", "valeur": 1150, "unite": "EUR/mois", "citation": "je signe à 1 150 euros" }
+    ]
+  },
+  "toleres": [
+    { "tour": 4, "partie": "acheteur", "type": "offre", "raison": "Une question chiffrée : demande ou offre, les deux lectures se défendent." },
+    { "tour": 9, "partie": "vendeur", "type": "engagement", "raison": "Date de démarrage annoncée au conditionnel." },
+    { "tour": 5, "partie": "vendeur", "type": "offre", "raison": "Rappel du contenu, déjà dans le prix." }
+  ],
+  "attendu": {
+    "calcul": "Aucune concession de part et d'autre",
+    "vendeur": { "total": 0, "sansContrepartie": 0, "concessions": 0, "libres": 0, "nonChiffrables": 0, "ambigues": 0 },
+    "acheteur": { "total": 0, "sansContrepartie": 0, "concessions": 0, "libres": 0, "nonChiffrables": 0, "ambigues": 0 }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "12-renouvellement",
+  "titre": "Renouvellement de contrat",
+  "resume": "On parle d'une remise passée et d'un service déjà acquis ; rien n'est cédé.",
+  "lot": "test",
+  "piege": "aucune concession, concession passée citée",
+  "roles": { "Rémi": "vendeur", "Odile": "acheteur" },
+  "transcription": [
+    "Rémi : Le renouvellement est à 14 200 euros pour l'année.",
+    "Odile : L'an dernier, vous nous aviez accordé 5 % de remise.",
+    "Rémi : C'était une remise de lancement, elle n'est pas reconductible.",
+    "Odile : Un de vos concurrents nous propose 12 900 euros.",
+    "Rémi : Je n'irai pas sur ce terrain, je maintiens mon prix.",
+    "Odile : Vous nous laissez au moins le support prioritaire ?",
+    "Rémi : Il est déjà dans votre contrat, ça ne change pas.",
+    "Odile : Bon. Je dois en parler à ma directrice.",
+    "Rémi : Bien sûr. Je vous rappelle jeudi à dix heures.",
+    "Odile : Jeudi, très bien."
+  ],
+  "extraction": {
+    "enjeux": [
+      { "id": "prix", "libelle": "Prix annuel", "famille": "prix", "type": "nombre", "unite": "EUR", "hausse_favorise": "vendeur", "depart": null, "facteurs": [] },
+      { "id": "remise", "libelle": "Remise", "famille": "remise", "type": "nombre", "unite": "%", "hausse_favorise": "acheteur", "depart": 0, "facteurs": [] }
+    ],
+    "lignes": [
+      { "id": "L1", "tour": 1, "partie": "vendeur", "type": "offre", "enjeu": "prix", "mode": "vaut", "valeur": 14200, "unite": "EUR", "citation": "Le renouvellement est à 14 200 euros pour l'année." },
+      { "id": "L2", "tour": 3, "partie": "vendeur", "type": "refus", "enjeu": "remise", "mode": "aucune", "valeur": null, "unite": "", "citation": "C'était une remise de lancement, elle n'est pas reconductible." },
+      { "id": "L3", "tour": 5, "partie": "vendeur", "type": "refus", "enjeu": "prix", "mode": "aucune", "valeur": null, "unite": "", "citation": "Je n'irai pas sur ce terrain, je maintiens mon prix." },
+      { "id": "L4", "tour": 9, "partie": "vendeur", "type": "engagement", "enjeu": null, "mode": "aucune", "valeur": null, "unite": "", "citation": "Je vous rappelle jeudi à dix heures." }
+    ]
+  },
+  "toleres": [{ "tour": 4, "partie": "acheteur", "type": "offre", "raison": "Un prix concurrent cité comme point d'appui, pas une offre ferme." }],
+  "attendu": {
+    "calcul": "Aucune concession de part et d'autre",
+    "vendeur": { "total": 0, "sansContrepartie": 0, "concessions": 0, "libres": 0, "nonChiffrables": 0, "ambigues": 0 },
+    "acheteur": { "total": 0, "sansContrepartie": 0, "concessions": 0, "libres": 0, "nonChiffrables": 0, "ambigues": 0 }
+  }
+}

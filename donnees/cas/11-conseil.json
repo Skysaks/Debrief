@@ -1,0 +1,48 @@
+{
+  "id": "11-conseil",
+  "titre": "Mission de conseil",
+  "resume": "Un tarif évoqué sans engagement et des frais que personne ne chiffre.",
+  "lot": "test",
+  "piege": "accord ambigu et concession non chiffrable",
+  "roles": { "Maud": "vendeur", "Monsieur Keller": "acheteur" },
+  "transcription": [
+    "Maud : Mon tarif est de 850 euros par jour.",
+    "Monsieur Keller : Nos consultants sont payés 700 euros par jour, c'est ce que je vous propose.",
+    "Maud : Je pourrais éventuellement m'approcher de 800, à voir selon le volume.",
+    "Monsieur Keller : Le volume, je ne le connais pas encore.",
+    "Maud : Alors gardons 850 comme base de discussion.",
+    "Monsieur Keller : Et vos frais de déplacement ?",
+    "Maud : Je les garde pour moi, vous n'aurez rien à payer là-dessus.",
+    "Monsieur Keller : Très bien. Pour le règlement, 45 jours, comme avec tout le monde.",
+    "Maud : Non, je demande un règlement à 15 jours.",
+    "Monsieur Keller : D'accord pour 15 jours.",
+    "Maud : Merci. Je vous fais parvenir un projet de contrat mardi."
+  ],
+  "extraction": {
+    "enjeux": [
+      { "id": "tarif", "libelle": "Tarif journalier", "famille": "prix", "type": "nombre", "unite": "EUR/jour", "hausse_favorise": "vendeur", "depart": null, "facteurs": [] },
+      { "id": "frais", "libelle": "Frais de déplacement", "famille": "service", "type": "choix", "unite": "", "hausse_favorise": null, "depart": "refacturés", "facteurs": [] },
+      { "id": "reglement", "libelle": "Délai de règlement", "famille": "paiement", "type": "nombre", "unite": "jour", "hausse_favorise": "acheteur", "depart": null, "facteurs": [] }
+    ],
+    "lignes": [
+      { "id": "L1", "tour": 1, "partie": "vendeur", "type": "offre", "enjeu": "tarif", "mode": "vaut", "valeur": 850, "unite": "EUR/jour", "citation": "Mon tarif est de 850 euros par jour." },
+      { "id": "L2", "tour": 2, "partie": "acheteur", "type": "offre", "enjeu": "tarif", "mode": "vaut", "valeur": 700, "unite": "EUR/jour", "citation": "Nos consultants sont payés 700 euros par jour, c'est ce que je vous propose." },
+      { "id": "L3", "tour": 3, "partie": "vendeur", "type": "concession", "enjeu": "tarif", "mode": "vaut", "valeur": 800, "unite": "EUR/jour", "citation": "Je pourrais éventuellement m'approcher de 800, à voir selon le volume.", "ferme": false },
+      { "id": "L4", "tour": 7, "partie": "vendeur", "type": "concession", "enjeu": "frais", "mode": "vaut", "valeur": "à la charge de la consultante", "unite": "", "citation": "Je les garde pour moi, vous n'aurez rien à payer là-dessus." },
+      { "id": "L5", "tour": 8, "partie": "acheteur", "type": "offre", "enjeu": "reglement", "mode": "vaut", "valeur": 45, "unite": "jour", "citation": "Pour le règlement, 45 jours, comme avec tout le monde." },
+      { "id": "L6", "tour": 9, "partie": "vendeur", "type": "refus", "enjeu": "reglement", "mode": "aucune", "valeur": null, "unite": "", "citation": "Non, je demande un règlement à 15 jours." },
+      { "id": "L7", "tour": 10, "partie": "acheteur", "type": "concession", "enjeu": "reglement", "mode": "vaut", "valeur": 15, "unite": "jour", "citation": "D'accord pour 15 jours." },
+      { "id": "L8", "tour": 11, "partie": "vendeur", "type": "engagement", "enjeu": null, "mode": "aucune", "valeur": null, "unite": "", "citation": "Je vous fais parvenir un projet de contrat mardi." }
+    ]
+  },
+  "toleres": [
+    { "tour": 5, "partie": "vendeur", "type": "retrait", "raison": "Retour à 850 après un chiffre évoqué sans engagement." },
+    { "tour": 5, "partie": "vendeur", "type": "offre", "raison": "Le tarif de départ est répété." },
+    { "tour": 9, "partie": "vendeur", "type": "offre", "raison": "Le refus contient aussi une position à 15 jours." }
+  ],
+  "attendu": {
+    "calcul": "Frais jamais chiffrés ; règlement sans montant ni coût de l'argent ; le tarif à 800 n'est pas ferme",
+    "vendeur": { "total": null, "sansContrepartie": null, "concessions": 1, "libres": 1, "nonChiffrables": 1, "ambigues": 1 },
+    "acheteur": { "total": null, "sansContrepartie": null, "concessions": 1, "libres": 1, "nonChiffrables": 1, "ambigues": 0 }
+  }
+}

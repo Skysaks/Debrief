@@ -1,0 +1,23 @@
+{
+  "schema": "nego/1",
+  "devise": "EUR",
+  "parties": [{ "id": "traiteur", "role": "vendeur" }, { "id": "client", "role": "acheteur" }],
+  "enjeux": [
+    { "id": "prix_personne", "libelle": "Prix par personne", "type": "nombre", "unite": "EUR/personne", "domaine": [40, 48] },
+    { "id": "retour_vaisselle", "libelle": "Retour de la vaisselle", "type": "choix", "unite": "", "domaine": ["lundi", "le soir même"] }
+  ],
+  "positions": {
+    "traiteur": {
+      "source": "declare",
+      "poids": { "prix_personne": 0.6, "retour_vaisselle": 0.4 },
+      "utilites": {
+        "prix_personne": [[40, 0], [48, 100]],
+        "retour_vaisselle": [["lundi", 0], ["le soir même", 100]]
+      },
+      "limites": { "prix_personne": { "min": 44, "max": null } },
+      "reserve": 40
+    }
+  },
+  "contreparties": [{ "si": { "prix_personne": { "max": 45 } }, "alors": { "retour_vaisselle": "le soir même" } }],
+  "coups": []
+}

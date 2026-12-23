@@ -1,0 +1,50 @@
+{
+  "id": "02-agencement",
+  "titre": "Agencement d'une boutique",
+  "resume": "Chaque concession de l'artisane est échangée contre quelque chose.",
+  "lot": "reglage",
+  "piege": null,
+  "roles": { "Nadia": "vendeur", "Paul": "acheteur" },
+  "transcription": [
+    "Nadia : Le devis pour l'agencement de la boutique est à 18 600 euros, pose comprise.",
+    "Paul : C'est un budget. Moi, je peux mettre 16 500 euros.",
+    "Nadia : Non, à ce prix-là je ne peux pas. En revanche, si vous versez 50 % d'acompte à la commande, je descends à 17 800 euros.",
+    "Paul : 50 % à la commande, d'accord. Et 17 800 euros, ça me va.",
+    "Nadia : Parfait. Pour la pose, vous aviez demandé début mars.",
+    "Paul : Oui, et j'aimerais qu'elle se fasse de nuit, pour ne pas fermer.",
+    "Nadia : La pose de nuit, c'est 900 euros de plus en temps normal. Je vous la fais au tarif de jour si vous me laissez photographier le chantier pour mon site.",
+    "Paul : Les photos, pas de problème.",
+    "Nadia : Très bien, je le note.",
+    "Paul : Vous pouvez m'ajouter une étagère au même prix ?",
+    "Nadia : Non, l'étagère, je suis obligée de vous la facturer.",
+    "Paul : Je comprends. Je vous confirme la commande demain matin, avec l'acompte."
+  ],
+  "extraction": {
+    "enjeux": [
+      { "id": "prix", "libelle": "Prix du chantier", "famille": "prix", "type": "nombre", "unite": "EUR", "hausse_favorise": "vendeur", "depart": null, "facteurs": [] },
+      { "id": "acompte", "libelle": "Acompte à la commande", "famille": "paiement", "type": "nombre", "unite": "%", "hausse_favorise": "vendeur", "depart": null, "facteurs": [] },
+      { "id": "nuit", "libelle": "Pose de nuit", "famille": "service", "type": "choix", "unite": "", "hausse_favorise": null, "depart": "facturée",
+        "facteurs": [{ "libelle": "supplément de nuit", "valeur": 900, "unite": "EUR", "citation": "La pose de nuit, c'est 900 euros de plus en temps normal." }] },
+      { "id": "photos", "libelle": "Photos du chantier", "famille": "visibilite", "type": "choix", "unite": "", "hausse_favorise": null, "depart": "non", "facteurs": [] },
+      { "id": "etagere", "libelle": "Étagère supplémentaire", "famille": "service", "type": "choix", "unite": "", "hausse_favorise": null, "depart": "facturée", "facteurs": [] }
+    ],
+    "lignes": [
+      { "id": "L1", "tour": 1, "partie": "vendeur", "type": "offre", "enjeu": "prix", "mode": "vaut", "valeur": 18600, "unite": "EUR", "citation": "Le devis pour l'agencement de la boutique est à 18 600 euros" },
+      { "id": "L2", "tour": 2, "partie": "acheteur", "type": "offre", "enjeu": "prix", "mode": "vaut", "valeur": 16500, "unite": "EUR", "citation": "Moi, je peux mettre 16 500 euros." },
+      { "id": "L3", "tour": 3, "partie": "vendeur", "type": "refus", "enjeu": "prix", "mode": "aucune", "valeur": null, "unite": "", "citation": "Non, à ce prix-là je ne peux pas." },
+      { "id": "L4", "tour": 3, "partie": "vendeur", "type": "concession", "enjeu": "prix", "mode": "vaut", "valeur": 17800, "unite": "EUR", "citation": "si vous versez 50 % d'acompte à la commande, je descends à 17 800 euros", "contre": ["L5"] },
+      { "id": "L5", "tour": 4, "partie": "acheteur", "type": "contrepartie", "enjeu": "acompte", "mode": "vaut", "valeur": 50, "unite": "%", "citation": "50 % à la commande, d'accord." },
+      { "id": "L6", "tour": 4, "partie": "acheteur", "type": "concession", "enjeu": "prix", "mode": "vaut", "valeur": 17800, "unite": "EUR", "citation": "Et 17 800 euros, ça me va.", "contre": ["L4"] },
+      { "id": "L7", "tour": 7, "partie": "vendeur", "type": "concession", "enjeu": "nuit", "mode": "vaut", "valeur": "au tarif de jour", "unite": "", "citation": "Je vous la fais au tarif de jour si vous me laissez photographier le chantier", "contre": ["L8"] },
+      { "id": "L8", "tour": 8, "partie": "acheteur", "type": "contrepartie", "enjeu": "photos", "mode": "vaut", "valeur": "autorisées", "unite": "", "citation": "Les photos, pas de problème." },
+      { "id": "L9", "tour": 11, "partie": "vendeur", "type": "refus", "enjeu": "etagere", "mode": "aucune", "valeur": null, "unite": "", "citation": "Non, l'étagère, je suis obligée de vous la facturer." },
+      { "id": "L10", "tour": 12, "partie": "acheteur", "type": "engagement", "enjeu": null, "mode": "aucune", "valeur": null, "unite": "", "citation": "Je vous confirme la commande demain matin, avec l'acompte." }
+    ]
+  },
+  "toleres": [],
+  "attendu": {
+    "calcul": "18 600 − 17 800 = 800 ; nuit 900 ; côté acheteur 17 800 − 16 500 = 1 300",
+    "vendeur": { "total": 1700, "sansContrepartie": 0, "concessions": 2, "libres": 0, "nonChiffrables": 0, "ambigues": 0 },
+    "acheteur": { "total": 1300, "sansContrepartie": 0, "concessions": 1, "libres": 0, "nonChiffrables": 0, "ambigues": 0 }
+  }
+}

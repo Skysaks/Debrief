@@ -1,0 +1,26 @@
+{
+  "schema": "nego/1",
+  "devise": "EUR",
+  "parties": [{ "id": "prestataire", "role": "vendeur" }, { "id": "client", "role": "acheteur" }],
+  "enjeux": [
+    { "id": "prix", "libelle": "Prix de la mission", "type": "nombre", "unite": "EUR", "domaine": [8500, 10000] },
+    { "id": "acompte", "libelle": "Acompte à la commande", "type": "nombre", "unite": "%", "domaine": [0, 40] }
+  ],
+  "positions": {
+    "prestataire": {
+      "source": "declare",
+      "poids": { "prix": 0.7, "acompte": 0.3 },
+      "utilites": { "prix": [[8500, 0], [10000, 100]], "acompte": [[0, 0], [40, 100]] },
+      "limites": { "prix": { "min": 9000, "max": null } },
+      "reserve": 45
+    }
+  },
+  "contreparties": [{ "si": { "prix": { "max": 9500 } }, "alors": { "acompte": { "min": 30 } } }],
+  "coups": [
+    { "n": 1, "partie": "prestataire", "type": "offre", "termes": { "prix": 10000 }, "citation": "La mission est à 10 000 euros." },
+    { "n": 2, "partie": "client", "type": "offre", "termes": { "prix": 9000 }, "citation": "Nous pouvons aller jusqu'à 9 000 euros." },
+    { "n": 3, "partie": "prestataire", "type": "concession", "termes": { "prix": 9500, "acompte": 30 }, "citation": "Je passe à 9 500 euros si vous versez 30 % à la commande." },
+    { "n": 4, "partie": "client", "type": "acceptation", "termes": {}, "citation": "C'est d'accord pour nous." },
+    { "n": 5, "partie": "client", "type": "acceptation", "termes": {}, "citation": "" }
+  ]
+}

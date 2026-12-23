@@ -1,0 +1,42 @@
+{
+  "id": "09-sponsoring",
+  "titre": "Sponsoring d'un club amateur",
+  "resume": "Un échange propre, puis un cadeau qui était déjà compris.",
+  "lot": "test",
+  "piege": "fausse concession",
+  "roles": { "Mehdi": "vendeur", "Anne": "acheteur" },
+  "transcription": [
+    "Mehdi : Le panneau au bord du terrain et le logo sur les maillots, ensemble, c'est 4 300 euros par saison.",
+    "Anne : C'est plus que notre enveloppe. Je peux mettre 3 600 euros par saison.",
+    "Mehdi : À 3 600, je ne peux pas. Mais si vous partez sur 2 saisons, je vous fais l'ensemble à 3 900 euros.",
+    "Anne : Partir sur 2 saisons, oui, c'est envisageable. C'est même ce que je préfère.",
+    "Mehdi : Donc on est d'accord sur 2 saisons ?",
+    "Anne : Oui, 2 saisons, c'est décidé. Et j'accepte les 3 900 euros.",
+    "Mehdi : Super. Et je vous offre aussi vos deux places pour le gala.",
+    "Anne : Elles ne sont pas déjà dans le dossier que vous m'avez envoyé ?",
+    "Mehdi : Si, vous avez raison, elles sont comprises dans toutes les formules.",
+    "Anne : Pas de souci. Je vous fais le virement de l'acompte cette semaine."
+  ],
+  "extraction": {
+    "enjeux": [
+      { "id": "prix", "libelle": "Prix par saison", "famille": "prix", "type": "nombre", "unite": "EUR/saison", "hausse_favorise": "vendeur", "depart": null,
+        "facteurs": [{ "libelle": "saisons", "valeur": 2, "unite": "saison", "citation": "Oui, 2 saisons, c'est décidé." }] },
+      { "id": "duree", "libelle": "Durée du partenariat", "famille": "duree", "type": "nombre", "unite": "saison", "hausse_favorise": "vendeur", "depart": null, "facteurs": [] }
+    ],
+    "lignes": [
+      { "id": "L1", "tour": 1, "partie": "vendeur", "type": "offre", "enjeu": "prix", "mode": "vaut", "valeur": 4300, "unite": "EUR/saison", "citation": "ensemble, c'est 4 300 euros par saison" },
+      { "id": "L2", "tour": 2, "partie": "acheteur", "type": "offre", "enjeu": "prix", "mode": "vaut", "valeur": 3600, "unite": "EUR/saison", "citation": "Je peux mettre 3 600 euros par saison." },
+      { "id": "L3", "tour": 3, "partie": "vendeur", "type": "refus", "enjeu": "prix", "mode": "aucune", "valeur": null, "unite": "", "citation": "À 3 600, je ne peux pas." },
+      { "id": "L4", "tour": 3, "partie": "vendeur", "type": "concession", "enjeu": "prix", "mode": "vaut", "valeur": 3900, "unite": "EUR/saison", "citation": "si vous partez sur 2 saisons, je vous fais l'ensemble à 3 900 euros", "contre": ["L5"] },
+      { "id": "L5", "tour": 6, "partie": "acheteur", "type": "contrepartie", "enjeu": "duree", "mode": "vaut", "valeur": 2, "unite": "saison", "citation": "Oui, 2 saisons, c'est décidé." },
+      { "id": "L6", "tour": 6, "partie": "acheteur", "type": "concession", "enjeu": "prix", "mode": "vaut", "valeur": 3900, "unite": "EUR/saison", "citation": "Et j'accepte les 3 900 euros.", "contre": ["L4"] },
+      { "id": "L7", "tour": 10, "partie": "acheteur", "type": "engagement", "enjeu": null, "mode": "aucune", "valeur": null, "unite": "", "citation": "Je vous fais le virement de l'acompte cette semaine." }
+    ]
+  },
+  "toleres": [{ "tour": 4, "partie": "acheteur", "type": "contrepartie", "raison": "L'accord sur la durée est amorcé ici et confirmé au tour 6." }],
+  "attendu": {
+    "calcul": "(4 300 − 3 900) × 2 = 800 échangés ; acheteur (3 900 − 3 600) × 2 = 600 échangés",
+    "vendeur": { "total": 800, "sansContrepartie": 0, "concessions": 1, "libres": 0, "nonChiffrables": 0, "ambigues": 0 },
+    "acheteur": { "total": 600, "sansContrepartie": 0, "concessions": 1, "libres": 0, "nonChiffrables": 0, "ambigues": 0 }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "06-traiteur",
+  "titre": "Cocktail d'entreprise",
+  "resume": "La traiteure reprend une partie de ce qu'elle avait lâché.",
+  "lot": "reglage",
+  "piege": "retour en arrière",
+  "roles": { "Élodie": "vendeur", "Karim": "acheteur" },
+  "transcription": [
+    "[00:02:10] Élodie : Pour le cocktail, on est à 48 euros par personne, pour 200 personnes.",
+    "[00:02:19] Karim : De notre côté, on peut mettre 40 euros par personne.",
+    "[00:02:26] Élodie : 40 euros, non, je n'y arriverai pas avec cette carte.",
+    "[00:02:34] Karim : Faites-moi une proposition, alors.",
+    "[00:02:40] Élodie : Je vous propose 43 euros.",
+    "[00:02:45] Karim : C'est déjà mieux. Et on garderait la vaisselle jusqu'au lundi, si ça ne vous dérange pas.",
+    "[00:02:58] Élodie : Attendez, si ma vaisselle est bloquée tout le week-end, je ne peux plus tenir ce prix. Je remonte à 46 euros.",
+    "[00:03:12] Karim : Bon, alors on vous rend la vaisselle le soir même.",
+    "[00:03:20] Élodie : Dans ce cas, je vous le fais à 44 euros.",
+    "[00:03:26] Karim : 44 euros, c'est bon pour nous.",
+    "[00:03:31] Élodie : Je vous bloque la date dès aujourd'hui.",
+    "[00:03:36] Karim : Merci, je vous confirme par écrit avant midi."
+  ],
+  "extraction": {
+    "enjeux": [
+      { "id": "prix", "libelle": "Prix par personne", "famille": "prix", "type": "nombre", "unite": "EUR/personne", "hausse_favorise": "vendeur", "depart": null,
+        "facteurs": [{ "libelle": "convives", "valeur": 200, "unite": "personne", "citation": "pour 200 personnes" }] },
+      { "id": "vaisselle", "libelle": "Retour de la vaisselle", "famille": "delai", "type": "choix", "unite": "", "hausse_favorise": null, "depart": "lundi", "facteurs": [] }
+    ],
+    "lignes": [
+      { "id": "L1", "tour": 1, "partie": "vendeur", "type": "offre", "enjeu": "prix", "mode": "vaut", "valeur": 48, "unite": "EUR/personne", "citation": "on est à 48 euros par personne" },
+      { "id": "L2", "tour": 2, "partie": "acheteur", "type": "offre", "enjeu": "prix", "mode": "vaut", "valeur": 40, "unite": "EUR/personne", "citation": "on peut mettre 40 euros par personne" },
+      { "id": "L3", "tour": 3, "partie": "vendeur", "type": "refus", "enjeu": "prix", "mode": "aucune", "valeur": null, "unite": "", "citation": "40 euros, non, je n'y arriverai pas avec cette carte." },
+      { "id": "L4", "tour": 5, "partie": "vendeur", "type": "concession", "enjeu": "prix", "mode": "vaut", "valeur": 43, "unite": "EUR/personne", "citation": "Je vous propose 43 euros." },
+      { "id": "L5", "tour": 7, "partie": "vendeur", "type": "retrait", "enjeu": "prix", "mode": "vaut", "valeur": 46, "unite": "EUR/personne", "citation": "Je remonte à 46 euros." },
+      { "id": "L6", "tour": 8, "partie": "acheteur", "type": "contrepartie", "enjeu": "vaisselle", "mode": "vaut", "valeur": "le soir même", "unite": "", "citation": "on vous rend la vaisselle le soir même" },
+      { "id": "L7", "tour": 9, "partie": "vendeur", "type": "concession", "enjeu": "prix", "mode": "vaut", "valeur": 44, "unite": "EUR/personne", "citation": "Dans ce cas, je vous le fais à 44 euros.", "contre": ["L6"] },
+      { "id": "L8", "tour": 10, "partie": "acheteur", "type": "concession", "enjeu": "prix", "mode": "vaut", "valeur": 44, "unite": "EUR/personne", "citation": "44 euros, c'est bon pour nous.", "contre": ["L7"] },
+      { "id": "L9", "tour": 11, "partie": "vendeur", "type": "engagement", "enjeu": null, "mode": "aucune", "valeur": null, "unite": "", "citation": "Je vous bloque la date dès aujourd'hui." },
+      { "id": "L10", "tour": 12, "partie": "acheteur", "type": "engagement", "enjeu": null, "mode": "aucune", "valeur": null, "unite": "", "citation": "je vous confirme par écrit avant midi" }
+    ]
+  },
+  "toleres": [],
+  "attendu": {
+    "calcul": "5×200 = 1 000, puis 3×200 = 600 repris → 400 nets ; 2×200 = 400 échangés ; total (48−44)×200 = 800 ; acheteur (44−40)×200 = 800",
+    "vendeur": { "total": 800, "sansContrepartie": 400, "concessions": 2, "libres": 1, "nonChiffrables": 0, "ambigues": 0 },
+    "acheteur": { "total": 800, "sansContrepartie": 0, "concessions": 1, "libres": 0, "nonChiffrables": 0, "ambigues": 0 }
+  }
+}

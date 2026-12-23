@@ -1,0 +1,54 @@
+{
+  "id": "01-licences",
+  "titre": "Licences logicielles",
+  "resume": "Une commerciale baisse trois fois son prix et offre la formation.",
+  "lot": "reglage",
+  "piege": null,
+  "roles": { "Camille": "vendeur", "Julien": "acheteur" },
+  "transcription": [
+    "[00:00:04] Camille : Bonjour Julien, vous avez pu regarder la proposition ?",
+    "[00:00:09] Julien : Oui, rapidement. Rappelez-moi le tarif exact ?",
+    "[00:00:14] Camille : On est à 42 euros par licence et par mois, pour 120 licences, avec un contrat de 12 mois.",
+    "[00:00:27] Julien : C'est au-dessus de ce qu'on avait prévu.",
+    "[00:00:33] Camille : Je comprends. Écoutez, je peux descendre à 39 euros tout de suite, pour avancer.",
+    "[00:00:41] Julien : C'est mieux, mais ça reste cher pour nous.",
+    "[00:00:46] Camille : Bon, disons 37 euros.",
+    "[00:00:52] Julien : D'accord, on se rapproche. Et la formation des équipes, c'est compris ?",
+    "[00:01:01] Camille : Normalement, elle est facturée 2 400 euros.",
+    "[00:01:07] Julien : Ça, ça va coincer en interne.",
+    "[00:01:12] Camille : D'accord, je vous offre la formation.",
+    "[00:01:17] Julien : Très bien. Il me manque encore un petit effort sur le prix.",
+    "[00:01:25] Camille : Si vous réglez l'année d'avance, je peux aller à 35 euros.",
+    "[00:01:33] Julien : Régler l'année d'avance, c'est faisable, notre budget est déjà voté.",
+    "[00:01:41] Camille : Parfait. Je vous envoie le contrat ce soir.",
+    "[00:01:46] Julien : Merci. Je le signe vendredi."
+  ],
+  "extraction": {
+    "enjeux": [
+      { "id": "prix", "libelle": "Prix par licence", "famille": "prix", "type": "nombre", "unite": "EUR/licence/mois", "hausse_favorise": "vendeur", "depart": null,
+        "facteurs": [
+          { "libelle": "licences", "valeur": 120, "unite": "licence", "citation": "pour 120 licences" },
+          { "libelle": "durée du contrat", "valeur": 12, "unite": "mois", "citation": "un contrat de 12 mois" }
+        ] },
+      { "id": "formation", "libelle": "Formation des équipes", "famille": "service", "type": "choix", "unite": "", "hausse_favorise": null, "depart": "payante",
+        "facteurs": [{ "libelle": "tarif de la formation", "valeur": 2400, "unite": "EUR", "citation": "elle est facturée 2 400 euros" }] },
+      { "id": "paiement", "libelle": "Mode de règlement", "famille": "paiement", "type": "choix", "unite": "", "hausse_favorise": null, "depart": "mensuel", "facteurs": [] }
+    ],
+    "lignes": [
+      { "id": "L1", "tour": 3, "partie": "vendeur", "type": "offre", "enjeu": "prix", "mode": "vaut", "valeur": 42, "unite": "EUR/licence/mois", "citation": "On est à 42 euros par licence et par mois" },
+      { "id": "L2", "tour": 5, "partie": "vendeur", "type": "concession", "enjeu": "prix", "mode": "vaut", "valeur": 39, "unite": "EUR/licence/mois", "citation": "je peux descendre à 39 euros tout de suite, pour avancer" },
+      { "id": "L3", "tour": 7, "partie": "vendeur", "type": "concession", "enjeu": "prix", "mode": "vaut", "valeur": 37, "unite": "EUR/licence/mois", "citation": "Bon, disons 37 euros." },
+      { "id": "L4", "tour": 11, "partie": "vendeur", "type": "concession", "enjeu": "formation", "mode": "vaut", "valeur": "offerte", "unite": "", "citation": "je vous offre la formation" },
+      { "id": "L5", "tour": 13, "partie": "vendeur", "type": "concession", "enjeu": "prix", "mode": "vaut", "valeur": 35, "unite": "EUR/licence/mois", "citation": "Si vous réglez l'année d'avance, je peux aller à 35 euros.", "contre": ["L6"] },
+      { "id": "L6", "tour": 14, "partie": "acheteur", "type": "contrepartie", "enjeu": "paiement", "mode": "vaut", "valeur": "année d'avance", "unite": "", "citation": "Régler l'année d'avance, c'est faisable" },
+      { "id": "L7", "tour": 15, "partie": "vendeur", "type": "engagement", "enjeu": null, "mode": "aucune", "valeur": null, "unite": "", "citation": "Je vous envoie le contrat ce soir." },
+      { "id": "L8", "tour": 16, "partie": "acheteur", "type": "engagement", "enjeu": null, "mode": "aucune", "valeur": null, "unite": "", "citation": "Je le signe vendredi." }
+    ]
+  },
+  "toleres": [],
+  "attendu": {
+    "calcul": "3×120×12 = 4 320 ; 2×120×12 = 2 880 ; formation 2 400 ; 2×120×12 = 2 880 échangés",
+    "vendeur": { "total": 12480, "sansContrepartie": 9600, "concessions": 4, "libres": 3, "nonChiffrables": 0, "ambigues": 0 },
+    "acheteur": { "total": 0, "sansContrepartie": 0, "concessions": 0, "libres": 0, "nonChiffrables": 0, "ambigues": 0 }
+  }
+}

@@ -1,0 +1,28 @@
+.verdict { padding-top: clamp(20px, 4vw, 48px); }
+.ligne-camp { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-bottom: 20px; }
+#faits { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 18px 28px; margin-block: 28px 36px; }
+#faits div { border-top: 1px solid var(--trait); padding-top: 10px; }
+#faits dt { color: var(--doux); font-size: 14px; }
+#faits dd { font-size: 18px; font-weight: 560; letter-spacing: -.01em; line-height: 1.3; }
+#frise { width: 100%; }
+#frise svg { display: block; }
+.strate { stroke: var(--fond); stroke-width: 2; cursor: pointer; transition: opacity .15s; }
+.strate.libre { fill: var(--cede); } .strate.echange { fill: var(--echange); }
+.ouverture { stroke: var(--encre); stroke-width: 2; } .fil { stroke: var(--trait); }
+svg .nom { fill: var(--doux); font-size: 13px; }
+svg .montant { fill: var(--encre); font-size: 16px; font-weight: 620; } svg .montant.libre { fill: var(--cede-texte); }
+.repere { cursor: pointer; outline-offset: -4px; }
+.glyphe.libre { fill: var(--cede); } .glyphe.echange { fill: var(--echange); } .glyphe.nulle { fill: none; stroke: var(--echange); stroke-width: 1.5; }
+.glyphe.ambigu { fill: var(--fond); stroke: var(--cede); stroke-width: 1.5; stroke-dasharray: 3 2; }
+.legende { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 14px; font-size: 13px; }
+.legende span { display: inline-flex; align-items: center; gap: 6px; }
+
+#bloc-moments, .deux, .sorties { margin-top: clamp(48px, 7vw, 88px); }
+#moments { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 28px 32px; margin-top: 20px; }
+.moment { display: flex; flex-direction: column; gap: 10px; border-top: 2px solid var(--encre); padding-top: 14px; }
+.moment.libre { border-color: var(--cede); }
+.moment .gros { font-size: 34px; font-weight: 640; letter-spacing: -.03em; line-height: 1.1; }
+.moment blockquote { margin: 0; font-size: 17px; line-height: 1.4; }
+.moment .piste { background: var(--plan); border-radius: 14px; padding: 12px 14px; font-size: 15px; margin-top: auto; }
+.moment .piste small, .moment > small { color: var(--doux); font-size: 13px; display: block; }
+
