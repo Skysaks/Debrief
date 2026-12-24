@@ -11,7 +11,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 - « Préparer la prochaine négociation » : les enjeux passent dans PARETO, objectifs et limites remplis.
 - Réception directe depuis le copilote de MANDAT, échange et mandat ensemble.
 - Version en ligne installable sur téléphone et utilisable hors ligne.
-- Six cas de référence de plus. Fichiers à télécharger dans les versions publiées.
+- Six cas de référence de plus.
 
 ## [1.2.0] — 2026-12-24
 
