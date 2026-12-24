@@ -21,7 +21,17 @@
                 ]
               },
               {
+                "click": "#nouvelle"
+              },
+              {
                 "click": "[data-exemple='06-traiteur']",
+                "text": [
+                  "#titre",
+                  "cédés"
+                ]
+              },
+              {
+                "click": "#onglet-registre",
                 "text": [
                   "#registre",
                   "après reprise"
@@ -33,6 +43,9 @@
                   "#titre",
                   "tous échangés"
                 ]
+              },
+              {
+                "click": "#nouvelle"
               },
               {
                 "click": "[data-exemple='03-transport']",
@@ -47,6 +60,9 @@
             "name": "une citation inventée est rejetée et signalée",
             "steps": [
               {
+                "click": "#onglet-registre"
+              },
+              {
                 "click": "[data-tester]",
                 "text": [
                   "#controle .rejet",
@@ -55,9 +71,13 @@
               }
             ]
           }
-        ]
+        ],
+        "query": "#exemple"
       },
-      "nom": "Analyser un échange"
+      "nom": "Analyser un échange",
+      "captures": {
+        "query": "#exemple"
+      }
     },
     {
       "src": "src/suivi.html",

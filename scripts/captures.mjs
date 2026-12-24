@@ -53,9 +53,11 @@ for (const entry of config.pages.filter((p) => p.captures !== false)) {
 // Le registre et la transcription, plus bas dans la page.
 {
   const entry = config.pages[0];
-  await shoot(entry, { width: 1280, height: 900, scale: 1, mobile: false, file: 'registre.png', steps: [{ eval: "scrollTo(0, document.querySelector('.deux').getBoundingClientRect().top + scrollY - 28)" }] });
-  await shoot(entry, { width: 1280, height: 860, scale: 1, mobile: false, file: 'autopsie.png', steps: [{ eval: "scrollTo(0, document.querySelector('#bloc-autopsie').getBoundingClientRect().top + scrollY - 40)" }] });
-  await shoot(entry, { width: 1280, height: 860, scale: 1, mobile: false, file: 'message.png', steps: [{ eval: "scrollTo(0, document.querySelector('.sorties').getBoundingClientRect().top + scrollY - 40)" }] });
+  const vue = (file, steps, height = 900) => shoot(entry, { width: 1280, height, scale: 1, mobile: false, file, steps });
+  await vue('accueil.png', [{ eval: "history.replaceState(null, '', location.pathname); location.reload()", wait: 900 }]);
+  await vue('registre.png', [{ click: '#onglet-registre' }, { click: '#modifier-L2' }]);
+  await vue('message.png', [{ click: '#onglet-message' }], 860);
+  await vue('autopsie.png', [{ eval: "scrollTo(0, document.querySelector('#bloc-autopsie').getBoundingClientRect().top + scrollY - 80)" }], 860);
 }
 
 // Image de partage 1280 × 640 (Settings → Social preview, et aperçu des liens sur X).

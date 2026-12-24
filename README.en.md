@@ -9,7 +9,7 @@
 | **[Analyse an exchange](https://skysaks.github.io/Debrief/)** | Standalone file: [`dist/debrief.html`](dist/debrief.html), download and open offline |
 | **[Track several negotiations](https://skysaks.github.io/Debrief/suivi.html)** | What keeps coming back from one deal to the next. File: [`dist/suivi.html`](dist/suivi.html) |
 
-[Method, results and failures](docs/METHOD.en.md) · [User guide](docs/GUIDE.md) and [changelog](CHANGELOG.md) (French)
+[Method, results and failures](docs/METHOD.en.md) · [User guide](docs/GUIDE.md) and [changelog](CHANGELOG.md), [accessibility](docs/ACCESSIBILITE.md) (French)
 
 ![DÉBRIEF on desktop: €12,480 given up, €9,600 of it for nothing in return, and the staircase timeline](docs/captures/index-bureau.png)
 
@@ -37,9 +37,9 @@ After a negotiation you remember the signed price. You forget the training you t
 ## Start in three minutes
 
 1. **Open [DÉBRIEF](https://skysaks.github.io/Debrief/)** and look through the three fictional examples.
-2. **"Nouvelle analyse"** (new analysis): paste the exchange or drop the file. Check who sells and who buys.
+2. **Paste your exchange**, or drop the file. Check who sells and who buys.
 3. **"Voir l'analyse"** (see the analysis): immediate, no AI, and nothing leaves the page.
-4. **Correct.** Everything can be edited, recomputed and undone.
+4. **Review the ledger** ("Registre"). Say what each concession was traded for, "Modifier" for the rest. Everything is recomputed and can be undone.
 5. **Send the message, keep the analysis**, and prepare the next negotiation: your issues move to [PARETO](https://github.com/Skysaks/Pareto) in one click.
 
 For a long or tangled exchange, a model can do the spotting instead of the rules: *Ollama* on your machine, or *copy / paste* into any assistant, with names masked. The checks are the same.
@@ -69,6 +69,12 @@ npm run lot -- calls/ --sans-ia            # rule-based, immediate, to be review
 ![The signed deal is worth 23, below the reserve of 30; a deal at 39 was possible](docs/captures/autopsie.png)
 
 Computation, tables and observed failures: [docs/METHOD.en.md](docs/METHOD.en.md).
+
+## For everyone
+
+The **Aa** button sets text up to 145%, spacing, stronger contrast, light or dark, and no animation. Everything works from the keyboard, and the timeline is also available as a table. CI checks every screen with axe-core, down to 320 px wide.
+
+No real screen reader has been tried yet, so no conformance is claimed. Details (French): [docs/ACCESSIBILITE.md](docs/ACCESSIBILITE.md).
 
 ## Limits
 
@@ -100,7 +106,7 @@ npm ci
 npm run dev        # http://localhost:5173, rebuilt on every change in src/
 npm run build      # src/ → dist/debrief.html and dist/suivi.html, standalone
 npm run verify     # no external resource, size budget, no personal data
-npm test           # types, quotes, calculation, formats, message, tracker, desktop and mobile journeys
+npm test           # types, quotes, calculation, formats, message, tracker, desktop and mobile journeys, accessibility
 npm run extraire -- call.docx   # one exchange, ledger in Markdown
 npm run lot -- calls/           # a whole folder
 npm run banc       # benchmark; --modele and --lot are optional

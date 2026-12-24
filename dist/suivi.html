@@ -18,160 +18,272 @@
   --encre: light-dark(#111114, #f3f3f4);
   --doux: light-dark(#65656c, #a0a0a8);
   --trait: light-dark(#e2e2e6, #2c2c31);
+  --bord: light-dark(#85858e, #74747e);
   --cede: light-dark(#e3371c, #ff5a3c);
   --cede-texte: light-dark(#c72c13, #ff8068);
   --cede-fond: light-dark(#fdeae6, #3a1710);
-  --echange: light-dark(#c6c6cd, #55555e);
+  --echange: light-dark(#84848e, #7d7d88);
   --sortie: cubic-bezier(.2, .8, .2, 1);
 }
+/* Contraste renforcé : 7:1 pour tout le texte, traits visibles. Demandé dans « Affichage » ou par l'appareil. */
+:root.contraste {
+  --fond: light-dark(#fff, #000); --plan: light-dark(#f1f1f3, #1c1c20); --encre: light-dark(#000, #fff);
+  --doux: light-dark(#3a3a40, #d6d6dc); --trait: light-dark(#77777f, #8d8d96); --bord: light-dark(#3a3a40, #d6d6dc);
+  --cede: light-dark(#a81d07, #ff8068); --cede-texte: light-dark(#8a1603, #ffab99); --echange: light-dark(#5c5c65, #a9a9b3);
+}
+:root { --a-encre: var(--encre); --a-fond: var(--fond); --a-doux: var(--doux); --a-trait: var(--bord); --a-plan: var(--plan); }
 :root[data-theme=light] { color-scheme: light; }
 :root[data-theme=dark] { color-scheme: dark; }
 * { box-sizing: border-box; min-width: 0; }
-html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; scroll-padding-top: 24px; }
+html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; scroll-padding-top: 96px; }
 body {
   margin: 0; background: var(--fond); color: var(--encre); overflow-x: clip;
-  font: 16px/1.5 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased;
+  font: 1rem/1.5 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 main, .barre, footer { max-width: 1240px; margin-inline: auto; padding-inline: max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px)); }
 h1, h2, h3, p, dl, dd { margin: 0; }
-h1 { font-size: clamp(34px, 5.6vw, 60px); line-height: 1.04; letter-spacing: -.035em; font-weight: 650; max-width: 17ch; text-wrap: balance; }
-h2 { font-size: 24px; letter-spacing: -.02em; font-weight: 620; line-height: 1.2; }
-h3 { font-size: 16px; font-weight: 620; }
-.aide, #provenance, #controle, .legende { color: var(--doux); font-size: 14px; }
+h1 { font-size: clamp(2.125rem, 1.2rem + 3.6vw, 3.75rem); line-height: 1.04; letter-spacing: -.035em; font-weight: 650; max-width: 17ch; text-wrap: balance; }
+h1:focus, h2:focus, main:focus, .entree:focus, .replique:focus { outline: none; }
+h2 { font-size: 1.5rem; letter-spacing: -.02em; font-weight: 620; line-height: 1.2; }
+h3 { font-size: 1rem; font-weight: 620; }
+.aide, #provenance, #controle, .legende { color: var(--doux); font-size: 0.9375rem; }
+.aide { max-width: 72ch; }
 [hidden] { display: none !important; }
 
 button, select, summary, .puce, [data-aller] { touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-button, select, input, textarea { font: inherit; font-size: 16px; color: inherit; }
-button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: var(--plan); font-weight: 550; font-size: 15px; cursor: pointer; transition: transform .12s var(--sortie), background .12s, opacity .12s; }
+button, select, input, textarea { font: inherit; font-size: 1rem; color: inherit; }
+button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: var(--plan); font-weight: 550; font-size: 0.9375rem; cursor: pointer; transition: transform .12s var(--sortie), background .12s, opacity .12s; }
 button:active { transform: scale(.97); }
 button:disabled { opacity: .38; cursor: default; transform: none; }
 button.plein { background: var(--encre); color: var(--fond); }
 button.discret { background: none; padding-inline: 0; color: var(--doux); font-weight: 500; }
-:focus-visible { outline: 2px solid var(--encre); outline-offset: 2px; }
-textarea, input:not([type=checkbox]), select { width: 100%; border: 1px solid var(--trait); border-radius: 12px; background: var(--fond); padding: 10px 12px; min-height: 44px; }
+button.lien { background: none; padding: 0; border-radius: 6px; font-weight: 500; color: inherit; text-align: left; text-decoration: underline; text-decoration-color: var(--bord); text-underline-offset: 4px; }
+:focus-visible { outline: 3px solid var(--encre); outline-offset: 3px; }
+textarea, input:not([type=checkbox]), select { width: 100%; border: 1px solid var(--bord); border-radius: 12px; background: var(--fond); padding: 10px 12px; min-height: 44px; }
 textarea { resize: vertical; line-height: 1.45; display: block; }
+/* Chiffres alignés là où l'on compare ; ailleurs, ils élargiraient les traits d'union. */
+table, svg text, input, .cout, .gros, .somme, .tour { font-variant-numeric: tabular-nums; }
 .boutons { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-.tete { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-.segments { display: inline-flex; background: var(--plan); border-radius: 22px; padding: 3px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
-.segments button { min-height: 38px; padding: 0 16px; background: none; color: var(--doux); white-space: nowrap; flex: none; position: relative; }
-.segments button::after { content: ""; position: absolute; inset: -3px 0; }
-.segments button[aria-pressed=true] { background: var(--fond); color: var(--encre); box-shadow: 0 1px 3px rgb(0 0 0 / .14); }
+.tete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 16px; } .tete h2 { flex: none; max-width: 100%; }
+.segments { display: inline-flex; flex-wrap: wrap; background: var(--plan); border-radius: 25px; padding: 3px; max-width: 100%; }
+.segments button { padding: 0 18px; background: none; }
+.segments button[aria-pressed=true] { background: var(--encre); color: var(--fond); }
 
-.barre { display: flex; align-items: center; gap: 20px; padding-block: calc(16px + env(safe-area-inset-top, 0px)) 16px; }
-.marque { font-weight: 720; font-size: 19px; letter-spacing: -.01em; color: inherit; text-decoration: none; }
-.barre #exemples { margin-inline: auto; }
+.barre { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px 18px; padding-block: calc(12px + env(safe-area-inset-top, 0px)) 8px; }
+.marque { font-weight: 720; font-size: 1.1875rem; letter-spacing: -.01em; color: inherit; text-decoration: none; margin-right: auto; flex: none; display: inline-flex; align-items: center; min-height: 44px; }
+.lien-barre { color: inherit; font-weight: 550; font-size: 0.9375rem; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; padding: 0 8px; }
+:root.e520 { .barre { gap: 4px 8px; } .barre .large { display: none; } }
 
-.verdict { padding-top: clamp(20px, 4vw, 48px); }
+/* Les quatre parties de l'analyse restent à portée pendant le défilement. */
+.onglets { position: sticky; top: 0; z-index: 4; display: flex; flex-wrap: wrap; gap: 0 28px; background: var(--fond); border-bottom: 1px solid var(--trait); }
+.onglets button { min-height: 52px; padding: 0; border-radius: 0; background: none; color: var(--doux); font-size: 1.0625rem; font-weight: 550; box-shadow: inset 0 0 var(--fond); }
+.onglets button[aria-selected=true] { color: var(--encre); box-shadow: inset 0 -3px var(--encre); }
+.onglets button:active { transform: none; }
+.onglets .nombre { font-weight: 500; font-size: 0.875rem; color: var(--doux); margin-left: 3px; }
+[role=tabpanel] { padding-top: clamp(24px, 4vw, 44px); }
+:root.e520 { .onglets { gap: 0; margin-inline: -20px; padding-inline: 8px; } .onglets button { flex: 1 1 auto; padding-inline: 8px; font-size: 1rem; } }
+@media (max-height: 480px) { .onglets { position: static; } html { scroll-padding-top: 24px; } }
+
+/* Accueil : l'échange d'abord, un exemple ensuite. */
+#accueil { padding-top: clamp(20px, 5vw, 56px); display: grid; gap: clamp(28px, 4vw, 44px); }
+.intro h1 { max-width: 20ch; } .chapeau { font-size: 1.1875rem; line-height: 1.45; max-width: 52ch; margin-top: 18px; color: var(--doux); } .intro button { margin-top: 20px; }
+#saisie { display: grid; gap: 12px; } #saisie > * { max-width: 860px; } #saisie .boutons { gap: 10px 14px; }
+#source { font-size: 1.0625rem; border-radius: 18px; padding: 16px 18px; }
+#exemples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; margin-block: 16px 18px; }
+#exemples button { display: grid; gap: 4px; align-content: start; text-align: left; padding: 16px 18px; border-radius: 18px; font-weight: 400; } #exemples b { font-size: 1.0625rem; font-weight: 620; } #exemples span { color: var(--doux); }
+.essai { border-top: 1px solid var(--trait); padding-top: 28px; }
+.verdict { padding: clamp(12px, 3vw, 36px) 0 clamp(18px, 3vw, 32px); } .verdict h1 { max-width: 24ch; }
+/* Hors du résultat, le verdict reste visible mais laisse la place au travail en cours. */
+#analyse:not([data-ouvert=resultat]) .verdict { padding-block: 4px 12px; } #analyse:not([data-ouvert=resultat]) h1 { font-size: 1.5rem; letter-spacing: -.02em; line-height: 1.2; max-width: none; } #analyse:not([data-ouvert=resultat]) #provenance { display: none; } #analyse:not([data-ouvert=resultat]) .ligne-camp { margin-bottom: 12px; }
 .ligne-camp { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-bottom: 20px; }
-#faits { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 18px 28px; margin-block: 28px 36px; }
+#faits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 18px 28px; margin-block: 0 36px; }
 #faits div { border-top: 1px solid var(--trait); padding-top: 10px; }
-#faits dt { color: var(--doux); font-size: 14px; }
-#faits dd { font-size: 18px; font-weight: 560; letter-spacing: -.01em; line-height: 1.3; }
+#faits dt { color: var(--doux); font-size: 0.9375rem; }
+.camp { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 12px; font-weight: 550; }
+#faits dd { font-size: 1.125rem; font-weight: 560; letter-spacing: -.01em; line-height: 1.3; }
 #frise { width: 100%; }
 #frise svg { display: block; }
 .strate { stroke: var(--fond); stroke-width: 2; cursor: pointer; transition: opacity .15s; }
-.strate.libre { fill: var(--cede); } .strate.echange { fill: var(--echange); }
+.strate.libre { fill: var(--cede); } .strate.echange { fill: url(#hachures); }
 .ouverture { stroke: var(--encre); stroke-width: 2; } .fil { stroke: var(--trait); }
-svg .nom { fill: var(--doux); font-size: 13px; }
-svg .montant { fill: var(--encre); font-size: 16px; font-weight: 620; } svg .montant.libre { fill: var(--cede-texte); }
+svg .nom { fill: var(--doux); font-size: 0.875rem; }
+svg .montant { fill: var(--encre); font-size: 1rem; font-weight: 620; } svg .montant.libre { fill: var(--cede-texte); }
 .repere { cursor: pointer; outline-offset: -4px; }
-.glyphe.libre { fill: var(--cede); } .glyphe.echange { fill: var(--echange); } .glyphe.nulle { fill: none; stroke: var(--echange); stroke-width: 1.5; }
+.glyphe .moitie { fill: none; stroke: none; } .glyphe.libre { fill: var(--cede); } .glyphe.echange { fill: var(--fond); stroke: var(--encre); stroke-width: 1.5; } .glyphe.echange .moitie { fill: var(--encre); } .glyphe.nulle { fill: none; stroke: var(--echange); stroke-width: 1.5; }
 .glyphe.ambigu { fill: var(--fond); stroke: var(--cede); stroke-width: 1.5; stroke-dasharray: 3 2; }
-.legende { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 14px; font-size: 13px; }
+.legende { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 14px; }
+#bloc-tableau { margin-top: 14px; } #bloc-tableau summary, .sous-frise summary { font-weight: 550; }
+.defile { overflow-x: auto; } .defile table { width: 100%; border-collapse: collapse; } .defile :is(th, td) { text-align: left; padding: 8px 16px 8px 0; border-top: 1px solid var(--trait); vertical-align: baseline; } .defile th { color: var(--doux); font-weight: 500; font-size: 0.9375rem; } .defile td:last-child { min-width: 8em; }
+.ensuite { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(40px, 6vw, 64px); }
 .legende span { display: inline-flex; align-items: center; gap: 6px; }
 
-#bloc-moments, .deux, .sorties { margin-top: clamp(48px, 7vw, 88px); }
+#bloc-moments { margin-top: clamp(48px, 7vw, 88px); }
 #moments { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 28px 32px; margin-top: 20px; }
 .moment { display: flex; flex-direction: column; gap: 10px; border-top: 2px solid var(--encre); padding-top: 14px; }
 .moment.libre { border-color: var(--cede); }
-.moment .gros { font-size: 34px; font-weight: 640; letter-spacing: -.03em; line-height: 1.1; }
-.moment blockquote { margin: 0; font-size: 17px; line-height: 1.4; }
-.moment .piste { background: var(--plan); border-radius: 14px; padding: 12px 14px; font-size: 15px; margin-top: auto; }
-.moment .piste small, .moment > small { color: var(--doux); font-size: 13px; display: block; }
+.moment .gros { font-size: 2.125rem; font-weight: 640; letter-spacing: -.03em; line-height: 1.1; }
+.moment blockquote { margin: 0; font-size: 1.0625rem; line-height: 1.4; }
+.moment .piste { background: var(--plan); border-radius: 14px; padding: 12px 14px; font-size: 0.9375rem; margin-top: auto; }
+.moment .piste small, .moment > small { color: var(--doux); font-size: 0.875rem; display: block; } .moment .piste small { margin-top: 6px; } .moment .lien { align-self: start; }
 
 
 .sorties h2:not(:first-child) { margin-top: clamp(40px, 6vw, 64px); }
-.sorties > * + * { margin-top: 14px; } .sorties .tete { flex-wrap: wrap; }
+.sorties > * + * { margin-top: 14px; } .sorties .tete { flex-wrap: wrap; } .sorties { max-width: 860px; }
+.actions { border-bottom: 1px solid var(--trait); margin-block: 24px; } .actions > div { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 8px 24px; align-items: center; border-top: 1px solid var(--trait); padding: 12px 0; } .actions p { color: var(--doux); }
 #compte-rendu { padding: 18px 20px; border-radius: 16px; background: var(--plan); border-color: transparent; }
-a.bouton { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 22px; background: var(--plan); font-weight: 550; font-size: 15px; text-decoration: none; color: inherit; }
-.etiquette { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 12px; } .etiquette label { display: grid; gap: 5px; font-size: 14px; color: var(--doux); } .etiquette input { color: var(--encre); }
-.lien-barre { color: inherit; font-weight: 550; font-size: 15px; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; padding: 0 4px; }
-.aide a { color: inherit; }
-@media (max-width: 760px) { .etiquette { grid-template-columns: 1fr; } .sorties .boutons a.bouton { flex: 1 1 100%; } .barre .lien-barre { margin-left: auto; } .barre .lien-barre + #nouvelle { margin-left: 0; } }
+a.bouton { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 22px; background: var(--plan); font-weight: 550; font-size: 0.9375rem; text-decoration: none; color: inherit; }
+.etiquette { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 12px; } .etiquette label { display: grid; gap: 5px; font-size: 0.875rem; color: var(--doux); } .etiquette input { color: var(--encre); }
+.aide a, .actions a { color: inherit; }
+:root.e760 { .etiquette { grid-template-columns: 1fr; } .sorties .boutons a.bouton { flex: 1 1 100%; } .actions > div { grid-template-columns: minmax(0, 1fr); } .actions button { justify-self: stretch; } }
 #transcription { margin-top: 12px; }
-.replique { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 0 8px; padding: 9px 0; scroll-margin: 90px; }
-.replique b { font-size: 13px; font-weight: 560; color: var(--doux); grid-column: 1; }
-.replique p { grid-column: 1; } .replique button { grid-area: 1 / 2 / 3; width: 44px; padding: 0; background: none; color: var(--doux); font-size: 22px; font-weight: 400; }
-.replique mark { background: none; color: inherit; box-shadow: inset 0 -2px var(--echange); cursor: pointer; }
+.replique { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 0 8px; padding: 9px 0; }
+.replique b { font-size: 0.875rem; font-weight: 560; color: var(--doux); grid-column: 1; }
+.replique p { grid-column: 1; } .replique .plus { grid-area: 1 / 2 / 3; width: 44px; padding: 0; background: none; color: var(--doux); font-size: 1.375rem; font-weight: 400; }
+.replique mark { background: none; color: inherit; box-shadow: inset 0 -2px var(--echange); }
+.replique .liens { grid-column: 1; display: flex; flex-wrap: wrap; gap: 0 16px; } .replique .lien { min-height: 32px; font-size: 0.875rem; color: var(--doux); }
 .replique mark.libre { background: var(--cede-fond); box-shadow: inset 0 -2px var(--cede); }
-.replique.visee { animation: viser 1.6s var(--sortie); }
 #citer { position: fixed; z-index: 5; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); translate: -50% 0; background: var(--encre); color: var(--fond); box-shadow: 0 8px 30px rgb(0 0 0 / .3); }
-#annonce { position: fixed; z-index: 6; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); translate: -50% 0; background: var(--encre); color: var(--fond); border-radius: 22px; padding: 11px 20px; font-size: 15px; max-width: calc(100vw - 32px); opacity: 0; pointer-events: none; transition: opacity .2s; }
+#annonce { position: fixed; z-index: 6; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); translate: -50% 0; background: var(--encre); color: var(--fond); border-radius: 22px; padding: 11px 20px; font-size: 0.9375rem; max-width: calc(100vw - 32px); opacity: 0; pointer-events: none; transition: opacity .2s; }
 #annonce.on { opacity: 1; }
 .sorties .boutons { margin-block: 18px 12px; }
-footer { margin-top: 72px; padding-block: 28px calc(32px + env(safe-area-inset-bottom, 0px)); color: var(--doux); font-size: 14px; display: grid; gap: 6px; }
+footer { margin-top: 72px; padding-block: 28px calc(32px + env(safe-area-inset-bottom, 0px)); color: var(--doux); font-size: 0.875rem; display: grid; gap: 6px; }
 footer p { max-width: 75ch; }
 
 @media (hover: hover) and (pointer: fine) {
-  button:hover:not(:disabled, .plein, .discret, .segments *) { background: var(--trait); }
+  button:hover:not(:disabled, .plein, .discret, .lien, .mot, .segments *, .onglets *) { background: var(--trait); }
   button.plein:hover:not(:disabled) { opacity: .86; }
+  button.lien:hover, .lien-barre:hover { text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: 4px; }
   .strate:hover { opacity: .85; }
-  .entree .suppr { opacity: .35; } .entree:hover .suppr, .suppr:focus-visible { opacity: 1; }
 }
-@media (min-width: 980px) {
+:root:not(.e979) {
   .deux { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
-  .verdict { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 64px; }
-  .verdict > :not(h1, #faits) { grid-column: 1 / -1; }
-  #faits { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 6px; align-content: start; }
-  aside { position: sticky; top: 24px; max-height: calc(100dvh - 48px); display: flex; flex-direction: column; align-self: start; }
-  #transcription { overflow-y: auto; overscroll-behavior: contain; }
+  .cote { display: none; }
+  .texte { position: sticky; top: 76px; max-height: calc(100dvh - 100px); display: flex; flex-direction: column; align-self: start; }
+  #transcription { overflow-y: auto; overscroll-behavior: contain; padding-right: 4px; }
 }
-@media (max-width: 760px) {
-  .barre { flex-wrap: wrap; gap: 12px; } .barre #nouvelle { margin-left: auto; }
-  .barre #exemples { order: 3; margin: 0; width: 100%; } #exemples button { flex: 1; padding-inline: 8px; }
-  #faits { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; } #faits dd { font-size: 16px; }
+:root.e979 {
+  [data-montre=registre] .texte, [data-montre=texte] .deux > :first-child { display: none; }
+}
+:root.e760 {
+  #faits { grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 14px 18px; } #faits dd { font-size: 1.0625rem; }
   .enjeu > .facteur:first-child > input:first-child { grid-column: 1 / -1; } .enjeu > .facteur:first-child { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .sorties button { flex: 1 1 100%; }
-  dialog { margin: auto 0 0; border-radius: 24px 24px 0 0; padding: 20px 20px calc(24px + env(safe-area-inset-bottom, 0px)); max-height: 94dvh; }
+  .sorties .boutons button { flex: 1 1 100%; } .contre select { width: 100%; }
 }
-@media (pointer: coarse) { .entree select, .entree .bas button, .facteur input, .facteur select, .manque input { font-size: 16px; min-height: 44px; } .trajet input { min-height: 44px !important; } }
+:root.e480 { #interlocuteurs label { grid-template-columns: minmax(0, 1fr); gap: 5px; } .lancer .boutons button { flex: 1 1 100%; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+@media print { .barre, .onglets, .ensuite, .outils, .plus, .boutons { display: none !important; } .barre-cout i, .strate { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
 .suivi .pousse { flex: 1; }
 .suivi .bloc, .suivi .paire { margin-top: clamp(44px, 6vw, 76px); }
 .suivi #qui { width: auto; border-radius: 22px; background: var(--plan); border-color: transparent; min-height: 44px; padding-inline: 14px; }
 .suivi #erreur { background: var(--cede-fond); border-radius: 12px; padding: 12px 14px; margin-top: 24px; }
-.suivi .legende { margin: 8px 0 14px; } .suivi .legende i { width: 14px; height: 14px; border-radius: 3px; } .suivi i.libre { background: var(--cede); } .suivi i.echange { background: var(--echange); }
-.ligne-nego { display: grid; grid-template-columns: minmax(150px, 1.1fr) minmax(0, 2.4fr) 118px 40px; gap: 6px 20px; align-items: center; padding: 13px 0; border-top: 1px solid var(--trait); }
-.ligne-nego h3 { overflow-wrap: anywhere; } .ligne-nego small { color: var(--doux); font-size: 13px; display: block; line-height: 1.4; }
+.suivi .legende { margin: 8px 0 14px; } .suivi .legende i { width: 14px; height: 14px; border-radius: 3px; } .suivi i.libre { background: var(--cede); } .suivi i.echange { background: repeating-linear-gradient(135deg, var(--echange) 0 5px, color-mix(in srgb, var(--echange) 45%, var(--fond)) 5px 7px); }
+.ligne-nego { display: grid; grid-template-columns: minmax(150px, 1.1fr) minmax(0, 2.4fr) 132px 44px; gap: 6px 20px; align-items: center; padding: 13px 0; border-top: 1px solid var(--trait); }
+.ligne-nego h3 { overflow-wrap: anywhere; } .ligne-nego small { color: var(--doux); font-size: 0.875rem; display: block; line-height: 1.4; }
 .barre-cout { display: flex; gap: 2px; height: 20px; } .barre-cout i { display: block; min-width: 3px; border-radius: 3px; }
-.ligne-nego .somme { text-align: right; font-weight: 640; font-size: 17px; letter-spacing: -.01em; } .ligne-nego .somme small { font-weight: 400; letter-spacing: 0; }
-.ligne-nego button { width: 40px; padding: 0; background: none; color: var(--doux); }
+.ligne-nego .somme { text-align: right; font-weight: 640; font-size: 1.0625rem; letter-spacing: -.01em; } .ligne-nego .somme small { font-weight: 400; letter-spacing: 0; }
+.ligne-nego button { width: 44px; padding: 0; background: none; color: var(--doux); }
 .paire { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 64px; }
 .constat { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 12px 0; border-top: 1px solid var(--trait); align-items: baseline; } .paire h2 { margin-bottom: 14px; }
-.constat b { font-weight: 620; } .constat span { text-align: right; } .constat small { color: var(--doux); font-size: 13px; grid-column: 1 / -1; }
+.constat b { font-weight: 620; } .constat span { text-align: right; } .constat small { color: var(--doux); font-size: 0.875rem; grid-column: 1 / -1; }
 .suivi .bloc .aide { margin-top: 14px; max-width: 75ch; }
-@media (max-width: 760px) {
+:root.e760 {
   .paire { grid-template-columns: minmax(0, 1fr); }
-  .ligne-nego { grid-template-columns: minmax(0, 1fr) auto 40px; } .ligne-nego .barre-cout { grid-column: 1 / -1; grid-row: 2; height: 14px; }
+  .ligne-nego { grid-template-columns: minmax(0, 1fr) auto 44px; } .ligne-nego .barre-cout { grid-column: 1 / -1; grid-row: 2; height: 14px; }
 }
+:root.e480 { .ligne-nego { grid-template-columns: minmax(0, 1fr) 44px; } .ligne-nego .barre-cout { grid-row: auto; } .ligne-nego .somme { grid-column: 1 / -1; grid-row: 3; text-align: left; } .ligne-nego button { grid-area: 1 / 2; } }
 @media print { .suivi .barre, .suivi .boutons, .ligne-nego button, .suivi #camp, .suivi #qui { display: none; } .ligne-nego, .constat { break-inside: avoid; } .barre-cout i { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+.suivi #faits { margin-top: 28px; }
+/* Aide et affichage, identiques dans les trois outils. Chaque outil relie les cinq couleurs --a-… aux siennes. */
+html[data-taille=grande] { font-size: 120%; }
+html[data-taille=tres-grande] { font-size: 145%; }
+html[data-espace=aere] body { line-height: 1.75; word-spacing: .14em; }
+html[data-espace=aere] :is(h1, h2, h3, p, li, dt, dd, label, button, a, summary, small, span, b, td, th, input, select, textarea) { letter-spacing: .035em !important; }
+html[data-espace=aere] :is(p, li, dd, blockquote) { line-height: 1.75 !important; }
+html[data-espace=aere] p + p { margin-top: .5em; }
+html[data-calme=oui] :is(*, *::before, *::after) { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+
+.passer { position: fixed; z-index: 30; top: 8px; left: 8px; translate: 0 calc(-100% - 24px); background: var(--a-encre); color: var(--a-fond); padding: 12px 18px; border-radius: 14px; font-weight: 600; }
+.passer:focus { translate: 0 0; }
+.vu { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.bouton-aide { flex: none; min-width: 44px; min-height: 44px; padding: 0 10px; border: 0; border-radius: 22px; background: none; color: inherit; font-size: 1.125rem; font-weight: 600; letter-spacing: -.02em; cursor: pointer; }
+.bouton-aide i { font-style: normal; font-size: .75em; }
+.mot { display: inline; min-height: 0; padding: 0; border: 0; border-radius: 3px; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: inherit; cursor: help; text-decoration: underline dotted; text-decoration-thickness: 1.5px; text-underline-offset: 4px; position: relative; }
+@media (pointer: coarse) { .mot::after { content: ""; position: absolute; inset: -11px -6px; } button.lien { min-height: 44px !important; } }
+
+#aide-affichage { border: 0; padding: 0; width: min(640px, 100vw); max-width: none; max-height: min(88dvh, 900px); border-radius: 24px; background: var(--a-fond); color: var(--a-encre); overflow: hidden; }
+#aide-affichage[open] { display: flex; flex-direction: column; }
+#aide-affichage::backdrop { background: rgb(0 0 0 / .5); }
+.aide-tete, #definition > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 16px; }
+.aide-tete { padding: 20px 24px 12px; } .aide-tete h2 { font-size: 1.5rem; line-height: 1.2; } .aide-tete h2:focus { outline: none; }
+.aide-corps { overflow-y: auto; overscroll-behavior: contain; padding: 0 24px calc(28px + env(safe-area-inset-bottom, 0px)); }
+.aide-tete button, #definition button { flex: none; min-height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: var(--a-plan); color: inherit; font: inherit; font-size: 1rem; font-weight: 550; cursor: pointer; }
+.aide-corps h3 { font-size: 1.125rem; margin: 30px 0 10px; }
+.reglages { display: grid; gap: 18px; }
+.reglages fieldset { border: 0; padding: 0; margin: 0; } .reglages legend { padding: 0; margin-bottom: 8px; font-weight: 600; font-size: 1rem; }
+.reglages fieldset > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.reglages label { position: relative; display: inline-flex; cursor: pointer; }
+.reglages input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; opacity: 0; cursor: pointer; }
+.reglages span { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 16px; border-radius: 14px; border: 1.5px solid var(--a-trait); font-size: 1rem; }
+.reglages input:checked + span { border-color: var(--a-encre); background: var(--a-encre); color: var(--a-fond); font-weight: 600; }
+.reglages input:focus-visible + span { outline: 3px solid var(--a-encre); outline-offset: 3px; }
+.aide-etapes { margin: 0; padding-left: 1.3em; list-style: decimal; display: grid; gap: 8px; } .aide-etapes li::marker { font-weight: 600; }
+.aide-mots { margin: 0; display: grid; } .aide-mots div { border-top: 1px solid var(--a-trait); padding: 10px 0; } .aide-mots dt { font-weight: 600; } .aide-mots dd { margin: 2px 0 0; color: var(--a-doux); }
+
+#definition { position: fixed; inset: auto auto calc(20px + env(safe-area-inset-bottom, 0px)) 50%; translate: -50% 0; margin: 0; border: 0; width: min(460px, calc(100vw - 32px)); padding: 12px 14px 18px 20px; border-radius: 20px; background: var(--a-encre); color: var(--a-fond); box-shadow: 0 12px 40px rgb(0 0 0 / .32); }
+#definition b { font-size: 1.125rem; } #definition p { margin: 0; padding-right: 6px; } #definition p:focus { outline: none; }
+#definition button { background: none; color: inherit; padding: 0 8px; font-weight: 500; }
+#definition :focus-visible { outline-color: var(--a-fond); }
+
+html.e620 #aide-affichage { margin: auto 0 0; border-radius: 24px 24px 0 0; max-height: 92dvh; }
+
+/* Couleurs imposées par le système : les états ne doivent plus dépendre d'un fond. */
+@media (forced-colors: active) {
+  button:not(.lien, .mot, [role=tab]), .reglages span, #definition, dialog { border: 1px solid ButtonBorder !important; }
+  mark { background: Mark !important; color: MarkText !important; }
+  [aria-pressed=true], [aria-selected=true], [aria-current]:not([aria-current=false]), .reglages input:checked + span { forced-color-adjust: none; background: Highlight !important; color: HighlightText !important; }
+  [aria-selected=true] * { color: inherit !important; }
+  :focus-visible { outline: 3px solid Highlight !important; }
+}
+@media print { .bouton-aide, .passer, #definition { display: none !important; } }
 </style>
+<script>// Après les styles, avant le premier affichage : les réglages de la personne, puis la largeur réellement disponible.
+// Une requête @media ignore la taille du texte : à texte agrandi, un écran de 1280 px n'en vaut plus que 930, et la page doit
+// passer sur une colonne. Chaque seuil devient donc une classe sur <html>, calculée en tenant compte du texte.
+(() => {
+  const racine = document.documentElement, SEUILS = [340, 480, 520, 620, 720, 760, 820, 860, 940, 979, 1180];
+  let r = {};
+  try { r = JSON.parse(localStorage.getItem('affichage/1') || '{}') || {}; } catch { /* stockage refusé : réglages d'origine */ }
+  for (const k of ['taille', 'espace', 'contraste', 'theme', 'calme']) if (typeof r[k] === 'string' && r[k]) racine.dataset[k] = r[k];
+  const contraste = matchMedia('(prefers-contrast: more)');
+  const mesurer = () => {
+    racine.classList.toggle('contraste', racine.dataset.contraste === 'renforce' || contraste.matches);
+    const largeur = innerWidth / (parseFloat(getComputedStyle(racine).fontSize) / 16);
+    for (const s of SEUILS) racine.classList.toggle(`e${s}`, largeur <= s);
+  };
+  mesurer();
+  addEventListener('resize', mesurer);
+  addEventListener('affichage', mesurer);
+  contraste.addEventListener('change', mesurer);
+})();
+</script>
 </head>
 <body class="suivi">
+<a href="#contenu" class="passer">Aller au contenu</a>
 <header class="barre">
   <a href="./" class="marque" id="retour">DÉBRIEF</a>
-  <span class="pousse"></span>
-  <button id="ouvrir" class="plein">Ouvrir des analyses</button>
+  <button id="ouvrir" class="plein">Ouvrir<span class="large"> des analyses</span></button>
+  <button class="bouton-aide" data-aide aria-label="Affichage et aide" aria-haspopup="dialog">A<i>a</i></button>
 </header>
-<main>
+<main id="contenu" tabindex="-1">
   <section class="verdict">
     <div class="ligne-camp">
-      <div id="camp" class="segments" role="group" aria-label="Côté suivi"></div>
+      <div class="camp"><span id="nom-camp">Côté</span><div id="camp" class="segments" role="group" aria-labelledby="nom-camp"></div></div>
       <select id="qui" aria-label="Personne"></select>
       <p id="provenance"></p>
     </div>
-    <h1 id="titre"></h1>
+    <h1 id="titre" tabindex="-1"></h1>
     <dl id="faits"></dl>
   </section>
   <p id="erreur" role="alert" hidden></p>
@@ -759,12 +871,12 @@ footer p { max-width: 75ch; }
     if (typeof brute !== "string") return { ok: false, code: "citation_absente" };
     const citation = aplatir(brute.normalize("NFC")).texte.replace(/^"\s*|\s*"$/g, "");
     if (!LETTRE.test(citation)) return { ok: false, code: "citation_absente" };
-    const annonce = t.tours.find((x) => x.n === tourAnnonce);
+    const annonce = t.tours.find((x2) => x2.n === tourAnnonce);
     if (annonce) {
       const ici = occurrences(annonce, citation)[0];
       if (ici) return { ok: true, preuve: ici };
     }
-    const partout = t.tours.flatMap((x) => occurrences(x, citation));
+    const partout = t.tours.flatMap((x2) => occurrences(x2, citation));
     if (partout.length === 0) return { ok: false, code: "citation_introuvable" };
     if (partout.length > 1) return { ok: false, code: "citation_vague" };
     return { ok: true, preuve: partout[0] };
@@ -865,9 +977,9 @@ footer p { max-width: 75ch; }
   var arrondi = (n) => Math.round(n * 1e6) / 1e6;
   var cle = (p, e2) => `${p}|${e2}`;
   function utilite(points, v) {
-    if (typeof v === "string") return points.find(([x]) => String(x) === v)?.[1] ?? null;
+    if (typeof v === "string") return points.find(([x2]) => String(x2) === v)?.[1] ?? null;
     if (v === null) return null;
-    const p = points.map(([x, u]) => [Number(x), u]).filter(([x]) => Number.isFinite(x)).sort((a, b) => a[0] - b[0]);
+    const p = points.map(([x2, u]) => [Number(x2), u]).filter(([x2]) => Number.isFinite(x2)).sort((a, b) => a[0] - b[0]);
     if (p.length === 0) return null;
     if (v <= p[0][0]) return p[0][1];
     for (let i = 1; i < p.length; i++) {
@@ -912,8 +1024,8 @@ footer p { max-width: 75ch; }
     for (const c of lignes) {
       c.net = c.cout === null ? null : arrondi(c.cout * c.reste);
       if (c.points !== null) c.points = arrondi(c.points * c.reste);
-      const liees = c.ligne.contre.map((id) => reg.lignes.find((x) => x.id === id)).filter((x) => !!x);
-      c.obtenu = liees.filter((x) => x.ferme);
+      const liees = c.ligne.contre.map((id) => reg.lignes.find((x2) => x2.id === id)).filter((x2) => !!x2);
+      c.obtenu = liees.filter((x2) => x2.ferme);
       if (liees.length > c.obtenu.length) c.alertes.push("La contrepartie n'est pas ferme : elle n'est pas comptée.");
       c.libre = c.compte && c.obtenu.length === 0;
     }
@@ -929,13 +1041,13 @@ footer p { max-width: 75ch; }
   function valoriser(c, lignes, mandat) {
     const p = positionDe(mandat, c.ligne.partie);
     const parts = c.obtenu.map((o) => {
-      const l = lignes.find((x) => x.ligne === o);
-      const nb = lignes.filter((x) => x.compte && x.ligne.partie === c.ligne.partie && x.ligne.contre.includes(o.id)).length || 1;
+      const l = lignes.find((x2) => x2.ligne === o);
+      const nb = lignes.filter((x2) => x2.compte && x2.ligne.partie === c.ligne.partie && x2.ligne.contre.includes(o.id)).length || 1;
       const courbe = l.enjeu && p?.utilites[l.enjeu.id];
       const u0 = courbe ? utilite(courbe, l.avant) : null, u1 = courbe ? utilite(courbe, l.apres) : null;
       return { euros: l.cout === null ? null : l.cout / nb, points: u0 === null || u1 === null ? null : (p.poids[l.enjeu.id] ?? 0) * (u1 - u0) / nb };
     });
-    const somme = (k) => parts.some((x) => x[k] === null) ? null : arrondi(parts.reduce((s, x) => s + x[k], 0));
+    const somme = (k) => parts.some((x2) => x2[k] === null) ? null : arrondi(parts.reduce((s, x2) => s + x2[k], 0));
     c.recu = { euros: somme("euros"), points: somme("points") };
     if (c.recu.points !== null && c.points !== null && c.points > 0) c.rendement = c.recu.points / c.points;
     else if (c.recu.euros !== null && c.net !== null && c.net > 0) c.rendement = c.recu.euros / c.net;
@@ -1061,17 +1173,17 @@ footer p { max-width: 75ch; }
     };
   }
   function tendance(t) {
-    const d = t.slice(1).map((x, i) => Math.sign(arrondi(x - t[i])));
-    if (d.every((x) => x === 0)) return "constantes";
-    if (d.every((x) => x <= 0)) return "en baisse";
-    if (d.every((x) => x >= 0)) return "en hausse";
+    const d = t.slice(1).map((x2, i) => Math.sign(arrondi(x2 - t[i])));
+    if (d.every((x2) => x2 === 0)) return "constantes";
+    if (d.every((x2) => x2 <= 0)) return "en baisse";
+    if (d.every((x2) => x2 >= 0)) return "en hausse";
     return "irrégulières";
   }
   function rythme(lignes, r, t) {
     const faites = lignes.filter((c) => c.compte && c.ligne.partie === r);
     const tours = [...new Set(faites.map((c) => c.ligne.preuve.tour))];
     const temps = tours.map((n) => t.tours[n - 1]?.temps ?? null);
-    const moyenne = (v) => v.length < 2 || v.some((x) => x === null) ? null : (v.at(-1) - v[0]) / (v.length - 1);
+    const moyenne = (v) => v.length < 2 || v.some((x2) => x2 === null) ? null : (v.at(-1) - v[0]) / (v.length - 1);
     let suite = 0, max = 0;
     for (const c of lignes) {
       if (c.compte && c.ligne.partie === r) max = Math.max(max, ++suite);
@@ -1169,7 +1281,7 @@ footer p { max-width: 75ch; }
     clore();
     return trouves;
   }
-  var contientNombre = (texte, n) => nombresDans(texte).some((x) => Math.abs(x - Math.abs(n)) < 1e-9);
+  var contientNombre = (texte, n) => nombresDans(texte).some((x2) => Math.abs(x2 - Math.abs(n)) < 1e-9);
   function lireNombre(v) {
     if (typeof v === "number") return Number.isFinite(v) ? v : null;
     if (typeof v !== "string") return null;
@@ -1191,9 +1303,9 @@ footer p { max-width: 75ch; }
       p.poids ??= {};
       p.utilites ??= {};
       p.limites ??= {};
-      const somme = Object.values(p.poids).reduce((s, x) => s + x, 0);
+      const somme = Object.values(p.poids).reduce((s, x2) => s + x2, 0);
       if (Object.keys(p.poids).length && Math.abs(somme - 1) > 1e-3) avertissements.push(`Les poids de « ${id} » font ${somme.toFixed(3)} au lieu de 1.`);
-      if (!n.parties.some((x) => x.id === id)) avertissements.push(`La position « ${id} » ne correspond à aucune partie.`);
+      if (!n.parties.some((x2) => x2.id === id)) avertissements.push(`La position « ${id} » ne correspond à aucune partie.`);
     }
     return { nego: n, avertissements };
   }
@@ -1211,7 +1323,7 @@ footer p { max-width: 75ch; }
   ];
   function sensDe2(n, id, famille) {
     for (const role2 of ["vendeur", "acheteur"]) {
-      const p = positionDe(n, role2)?.utilites[id]?.filter(([x]) => lireNombre(x) !== null).sort((a, b) => Number(a[0]) - Number(b[0]));
+      const p = positionDe(n, role2)?.utilites[id]?.filter(([x2]) => lireNombre(x2) !== null).sort((a, b) => Number(a[0]) - Number(b[0]));
       if (!p || p.length < 2 || p[0][1] === p.at(-1)[1]) continue;
       const monte = p.at(-1)[1] > p[0][1];
       return monte ? role2 : role2 === "vendeur" ? "acheteur" : "vendeur";
@@ -1220,8 +1332,8 @@ footer p { max-width: 75ch; }
   }
   function completerUnite(unite, libelle) {
     const par = /\bpar (\p{L}+)/iu.exec(libelle)?.[1]?.toLowerCase();
-    const [tete, ...reste] = unite.split("/").map((x) => x.trim());
-    return par && /^(€|eur|euros?)$/i.test(tete) && !reste.some((x) => sansAccent(x) === sansAccent(par)) ? [tete, par, ...reste].join("/") : unite;
+    const [tete, ...reste] = unite.split("/").map((x2) => x2.trim());
+    return par && /^(€|eur|euros?)$/i.test(tete) && !reste.some((x2) => sansAccent(x2) === sansAccent(par)) ? [tete, par, ...reste].join("/") : unite;
   }
   function enjeuxDe(n) {
     return n.enjeux.map((e2) => {
@@ -1280,7 +1392,7 @@ footer p { max-width: 75ch; }
       }
       dernierTour = Math.max(dernierTour, r.preuve.tour);
       for (const [id, v] of entrees) {
-        const e2 = enjeux.find((x) => x.id === id) ?? null;
+        const e2 = enjeux.find((x2) => x2.id === id) ?? null;
         const valeur = e2?.type === "choix" ? String(v) : lireNombre(v);
         const avant = id ? table[partie][id] ?? null : null;
         const type = rupture ? "refus" : typeDe(c.type, e2, partie, avant, valeur, n);
@@ -1311,7 +1423,7 @@ footer p { max-width: 75ch; }
       const n = lireNombre(v);
       return n !== null ? contientNombre(texte, n) : sansAccent(texte).includes(sansAccent(String(v)));
     };
-    const tour = termes.length ? t.tours.find((x) => x.n > apres && roles[x.qui] === partie && termes.every(([, v]) => enonce(x.texte, v))) : void 0;
+    const tour = termes.length ? t.tours.find((x2) => x2.n > apres && roles[x2.qui] === partie && termes.every(([, v]) => enonce(x2.texte, v))) : void 0;
     return tour ? { ok: true, preuve: { tour: tour.n, debut: 0, fin: tour.texte.length, texte: tour.texte } } : { ok: false, code: "citation_absente" };
   }
   function typeDe(coup, e2, partie, avant, valeur, n) {
@@ -1367,9 +1479,9 @@ footer p { max-width: 75ch; }
       if (signes[e2.id] !== void 0 && signes[e2.id] !== null) return { ...base, valeur: signes[e2.id], origine: "accord", preuve: null };
       const lignes = a.lignes.filter((l) => l.enjeu?.id === e2.id && l.ligne.ferme && l.apres !== null && l.ligne.type !== "refus");
       const dernier = (r) => lignes.findLast((l) => l.ligne.partie === r);
-      const [v, x] = [dernier("vendeur"), dernier("acheteur")];
+      const [v, x2] = [dernier("vendeur"), dernier("acheteur")];
       const derniere = lignes.at(-1);
-      if (v && x && v.apres === x.apres) return { ...base, valeur: v.apres, origine: "accord", preuve: derniere.ligne.preuve };
+      if (v && x2 && v.apres === x2.apres) return { ...base, valeur: v.apres, origine: "accord", preuve: derniere.ligne.preuve };
       if (derniere) return { ...base, valeur: derniere.apres, origine: "avance", preuve: derniere.ligne.preuve };
       if (e2.type === "nombre" && e2.unite && !e2.unite.includes("/")) {
         const f = a.lignes.flatMap((l) => l.enjeu?.facteurs ?? []).find((y) => y.preuve && y.unite === e2.unite && [...dimension(y.unite).exposants.keys()][0] !== "EUR");
@@ -1411,7 +1523,7 @@ footer p { max-width: 75ch; }
       const lim = p.limites[e2.id];
       const [a, b] = [Math.max(d[0], lim?.min ?? -Infinity), Math.min(d.at(-1), lim?.max ?? Infinity)];
       const l = d.length > 2 ? d.filter((_, i) => i % Math.max(1, Math.round(d.length / pas)) === 0 || i === d.length - 1) : Array.from({ length: pas + 1 }, (_, i) => rond(a + (b - a) * i / pas, (b - a) / pas));
-      return [.../* @__PURE__ */ new Set([...l, a, b, signe[e2.id]])].filter((v) => v >= a && v <= b).sort((x, y) => x - y);
+      return [.../* @__PURE__ */ new Set([...l, a, b, signe[e2.id]])].filter((v) => v >= a && v <= b).sort((x2, y) => x2 - y);
     });
   }
   function rond(v, pas) {
@@ -1431,7 +1543,7 @@ footer p { max-width: 75ch; }
     return Array.from({ length: VARIANTES }, () => {
       const w = poids.map((p) => p * Math.exp(0.6 * normale()));
       const s = w.reduce((a, b) => a + b, 0) || 1;
-      return w.map((x) => x / s);
+      return w.map((x2) => x2 / s);
     });
   }
   function autopsier(a, mandat, saisis = {}, signes = {}) {
@@ -1462,9 +1574,9 @@ footer p { max-width: 75ch; }
     const ids = mandat.enjeux.map((e2) => e2.id);
     const wp = ids.map((i) => p.poids[i] ?? 0), wq = ids.map((i) => q.poids[i] ?? 0);
     let pas = 20, l = niveaux(mandat, p, signe, pas);
-    while (l.reduce((s, x) => s * x.length, 1) > MAX_ACCORDS && pas > 2) l = niveaux(mandat, p, signe, pas = Math.floor(pas / 1.4));
-    if (l.some((x) => !x.length) || l.reduce((s, x) => s * x.length, 1) > 4 * MAX_ACCORDS) return res;
-    const u = (pos) => l.map((x, i) => x.map((v) => utilite(pos.utilites[ids[i]], v) ?? 0));
+    while (l.reduce((s, x2) => s * x2.length, 1) > MAX_ACCORDS && pas > 2) l = niveaux(mandat, p, signe, pas = Math.floor(pas / 1.4));
+    if (l.some((x2) => !x2.length) || l.reduce((s, x2) => s * x2.length, 1) > 4 * MAX_ACCORDS) return res;
+    const u = (pos) => l.map((x2, i) => x2.map((v) => utilite(pos.utilites[ids[i]], v) ?? 0));
     const up = u(p), uq = u(q);
     const sq = ids.map((i) => utilite(q.utilites[i], signe[i]) ?? 0);
     const candidats = [];
@@ -1477,8 +1589,8 @@ footer p { max-width: 75ch; }
       }
       const t = () => Object.fromEntries(ids.map((id, i2) => [id, l[i2][c[i2]]]));
       const permis = !mandat.contreparties.length || mandat.contreparties.every((k) => {
-        const x = t();
-        return !Object.entries(k.si).every(([id, y]) => satisfait(y, x[id])) || Object.entries(k.alors).every(([id, y]) => satisfait(y, x[id]));
+        const x2 = t();
+        return !Object.entries(k.si).every(([id, y]) => satisfait(y, x2[id])) || Object.entries(k.alors).every(([id, y]) => satisfait(y, x2[id]));
       });
       if (permis) {
         res.possibles++;
@@ -1490,12 +1602,12 @@ footer p { max-width: 75ch; }
     }
     if (!candidats.length) return res;
     const essais = variantes(wq);
-    candidats.sort((x, y) => y.moi - x.moi);
+    candidats.sort((x2, y) => y.moi - x2.moi);
     let note = -1;
     for (const k of candidats.slice(0, 4e3)) {
       if (k.moi - res.moi <= note) break;
       const d = k.c.map((n, i) => uq[i][n] - sq[i]);
-      const tenue = essais.reduce((s, w) => s + (w.reduce((z, x, i) => z + x * d[i], 0) >= -1e-9 ? 1 : 0), 0) / VARIANTES;
+      const tenue = essais.reduce((s, w) => s + (w.reduce((z, x2, i) => z + x2 * d[i], 0) >= -1e-9 ? 1 : 0), 0) / VARIANTES;
       const v = (k.moi - res.moi) * tenue;
       if (v <= note) continue;
       note = v;
@@ -1541,9 +1653,9 @@ footer p { max-width: 75ch; }
   };
   function habitudes(a, role2, t) {
     const l = actives(a.lignes, role2), r = a.rythmes[role2], b = a.bilans[role2];
-    const tours = (x) => [...new Set(x.map((c) => c.ligne.preuve.tour))];
+    const tours = (x2) => [...new Set(x2.map((c) => c.ligne.preuve.tour))];
     const res = [];
-    const dire = (code, bon, constat, essayer, x = []) => res.push({ code, bon, constat, essayer, tours: tours(x) });
+    const dire = (code, bon, constat, essayer, x2 = []) => res.push({ code, bon, constat, essayer, tours: tours(x2) });
     const flous = a.lignes.filter((c) => c.ligne.partie === role2 && c.ligne.type === "concession" && !c.ligne.ferme);
     if (!l.length && !flous.length) return [{ code: "aucune", bon: true, constat: "Aucune concession au registre.", essayer: "Vérifier que rien n'a été cédé à demi-mot.", tours: [] }];
     const libres = l.filter((c) => c.libre);
@@ -1563,7 +1675,7 @@ footer p { max-width: 75ch; }
 
   // src/suivi.ts
   function resumer(s, role2, cle2) {
-    const a = analyser(s.registre, s.transcription, s.mandat), b = a.bilans[role2], x = autopsier(a, s.mandat, s.accord, s.registre.accord);
+    const a = analyser(s.registre, s.transcription, s.mandat), b = a.bilans[role2], x2 = autopsier(a, s.mandat, s.accord, s.registre.accord);
     return {
       cle: cle2,
       titre: s.titre,
@@ -1577,7 +1689,7 @@ footer p { max-width: 75ch; }
       premierePosition: a.rythmes[role2].premierePosition,
       habitudes: [...new Set(habitudes(a, role2, s.transcription).map((h) => h.code))],
       familles: actives(a.lignes, role2).map((c) => ({ famille: c.enjeu?.famille ?? "autre", net: c.net, libre: c.libre })),
-      accord: x && x.partie === role2 && x.moi !== null ? { signe: x.moi, possible: x.mieux?.moi ?? null, reserve: x.reserve } : null
+      accord: x2 && x2.partie === role2 && x2.moi !== null ? { signe: x2.moi, possible: x2.mieux?.moi ?? null, reserve: x2.reserve } : null
     };
   }
   function cumuler(l) {
@@ -1586,11 +1698,11 @@ footer p { max-width: 75ch; }
     for (const r of l) {
       for (const h of r.habitudes) codes.set(h, (codes.get(h) ?? 0) + 1);
       for (const f of r.familles) {
-        const x = fam.get(f.famille) ?? { nb: 0, libres: 0, net: 0 };
-        x.nb++;
-        if (f.libre) x.libres++;
-        x.net += f.net ?? 0;
-        fam.set(f.famille, x);
+        const x2 = fam.get(f.famille) ?? { nb: 0, libres: 0, net: 0 };
+        x2.nb++;
+        if (f.libre) x2.libres++;
+        x2.net += f.net ?? 0;
+        fam.set(f.famille, x2);
       }
     }
     return {
@@ -1602,7 +1714,7 @@ footer p { max-width: 75ch; }
       completes: l.filter((r) => r.nonChiffrables === 0).length,
       nonChiffrables: somme((r) => r.nonChiffrables),
       frequents: [...codes].filter(([c]) => c !== "echange" && c !== "aucune").map(([code, nb]) => ({ code, nb })).sort((a, b) => b.nb - a.nb),
-      familles: [...fam].map(([famille, x]) => ({ famille, ...x })).sort((a, b) => b.net - a.net || b.nb - a.nb)
+      familles: [...fam].map(([famille, x2]) => ({ famille, ...x2 })).sort((a, b) => b.net - a.net || b.nb - a.nb)
     };
   }
   var suiviCsv = (l) => tableau([
@@ -1635,16 +1747,16 @@ footer p { max-width: 75ch; }
     citation_vague: "Cette citation apparaît à plusieurs endroits : impossible de savoir lequel."
   };
   function partieDe(p, t, roles) {
-    return roles[t.tours.find((x) => x.n === p.tour)?.qui ?? ""] ?? null;
+    return roles[t.tours.find((x2) => x2.n === p.tour)?.qui ?? ""] ?? null;
   }
   function verifier(brut, t, roles, origine = "modele") {
     const rejets = [];
-    const racine = objet2(brut) ? brut : {};
+    const racine2 = objet2(brut) ? brut : {};
     const enjeux = [];
-    for (const e2 of liste(racine["enjeux"])) {
+    for (const e2 of liste(racine2["enjeux"])) {
       if (!objet2(e2)) continue;
       const id = chaine(e2["id"]);
-      if (!id || enjeux.some((x) => x.id === id)) continue;
+      if (!id || enjeux.some((x2) => x2.id === id)) continue;
       const libelle = chaine(e2["libelle"]) || id;
       const facteurs = [];
       for (const f of liste(e2["facteurs"])) {
@@ -1679,7 +1791,7 @@ footer p { max-width: 75ch; }
       });
     }
     const lignes = [];
-    const proposees = liste(racine["lignes"]);
+    const proposees = liste(racine2["lignes"]);
     proposees.forEach((l, i) => {
       const nom = `Ligne ${i + 1}`;
       if (!objet2(l)) {
@@ -1689,7 +1801,7 @@ footer p { max-width: 75ch; }
       const type = chaine(l["type"]);
       const partie = role(l["partie"]);
       const citation = chaine(l["citation"]);
-      const enjeu = enjeux.find((x) => x.id === chaine(l["enjeu"])) ?? null;
+      const enjeu = enjeux.find((x2) => x2.id === chaine(l["enjeu"])) ?? null;
       const intitule = `${type || nom}${enjeu ? ` · ${enjeu.libelle}` : ""}`;
       const rejeter = (code, motif) => rejets.push({ code, objet: intitule, citation, motif });
       if (!TYPES_LIGNE.includes(type) || !partie) {
@@ -1706,7 +1818,7 @@ footer p { max-width: 75ch; }
         rejeter("mauvais_interlocuteur", `Ligne attribuée côté ${partie}, mais la phrase est prononcée ${auteur ? `côté ${auteur}` : "par une personne sans rôle"}.`);
         return;
       }
-      if (lignes.some((x) => x.type === type && x.enjeu === (enjeu?.id ?? null) && x.preuve.tour === r.preuve.tour && x.preuve.debut < r.preuve.fin && r.preuve.debut < x.preuve.fin)) {
+      if (lignes.some((x2) => x2.type === type && x2.enjeu === (enjeu?.id ?? null) && x2.preuve.tour === r.preuve.tour && x2.preuve.debut < r.preuve.fin && r.preuve.debut < x2.preuve.fin)) {
         rejeter("doublon", "Cette ligne répète une ligne déjà retenue.");
         return;
       }
@@ -1742,7 +1854,7 @@ footer p { max-width: 75ch; }
         unite: chaine(l["unite"]) || enjeu?.unite || "",
         preuve: r.preuve,
         preuveValeur,
-        contre: liste(l["contre"]).filter((x) => typeof x === "string"),
+        contre: liste(l["contre"]).filter((x2) => typeof x2 === "string"),
         ferme: l["ferme"] !== false,
         implicite: l["implicite"] === true,
         origine,
@@ -1755,7 +1867,7 @@ footer p { max-width: 75ch; }
       vus.add(l.id);
     }
     for (const l of lignes) {
-      const valides = l.contre.filter((id) => estContrepartiePossible(l, lignes.find((x) => x.id === id)));
+      const valides = l.contre.filter((id) => estContrepartiePossible(l, lignes.find((x2) => x2.id === id)));
       if (valides.length < l.contre.length) l.alertes.push("Contrepartie annoncée mais non prouvée : lien retiré.");
       l.contre = [...new Set(valides)];
     }
@@ -1765,6 +1877,81 @@ footer p { max-width: 75ch; }
   var estContrepartiePossible = (l, autre) => !!autre && autre.partie !== l.partie && ["contrepartie", "concession", "engagement"].includes(autre.type);
   function trier(lignes) {
     lignes.sort((a, b) => a.preuve.tour - b.preuve.tour || a.preuve.debut - b.preuve.debut);
+  }
+
+  // src/ui/affichage.ts
+  var REGLAGES = [
+    ["taille", "Taille du texte", [["", "Normale"], ["grande", "Grande"], ["tres-grande", "Très grande"]]],
+    ["espace", "Espacement du texte", [["", "Normal"], ["aere", "Aéré"]]],
+    ["contraste", "Contraste", [["", "Comme l'appareil"], ["renforce", "Renforcé"]]],
+    ["theme", "Couleurs", [["", "Comme l'appareil"], ["light", "Claires"], ["dark", "Sombres"]]],
+    ["calme", "Animations", [["", "Comme l'appareil"], ["oui", "Aucune"]]]
+  ];
+  var CLE = "affichage/1";
+  var x = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  var racine = document.documentElement;
+  function lire() {
+    return Object.fromEntries(REGLAGES.map(([k]) => [k, racine.dataset[k] ?? ""]));
+  }
+  function regler(k, v) {
+    if (v) racine.dataset[k] = v;
+    else delete racine.dataset[k];
+    try {
+      localStorage.setItem(CLE, JSON.stringify(lire()));
+    } catch {
+    }
+    dispatchEvent(new Event("affichage"));
+    dispatchEvent(new Event("resize"));
+  }
+  function installerAide(a) {
+    const d = document.createElement("dialog");
+    d.id = "aide-affichage";
+    d.setAttribute("aria-labelledby", "aide-titre");
+    d.innerHTML = `<div class="aide-tete"><h2 id="aide-titre" tabindex="-1">Affichage et aide</h2><button type="button" data-fermer-aide>Fermer</button></div>
+    <div class="aide-corps">
+    <form class="reglages">${REGLAGES.map(([k, nom, l]) => `<fieldset><legend>${nom}</legend><div>${l.map(([v, t]) => `<label><input type="radio" name="${k}" value="${v}"><span>${t}</span></label>`).join("")}</div></fieldset>`).join("")}</form>
+    <h3>Comment ça marche</h3><ol class="aide-etapes">${a.etapes.map(([t, s]) => `<li><b>${x(t)}.</b> ${x(s)}</li>`).join("")}</ol>
+    <h3>Les mots utiles</h3><dl class="aide-mots">${Object.entries(a.mots).map(([t, s]) => `<div><dt>${x(t.charAt(0).toUpperCase() + t.slice(1))}</dt><dd>${x(s)}</dd></div>`).join("")}</dl>
+    ${a.clavier?.length ? `<h3>Au clavier</h3><dl class="aide-mots">${a.clavier.map(([t, s]) => `<div><dt>${x(t)}</dt><dd>${x(s)}</dd></div>`).join("")}</dl>` : ""}</div>`;
+    document.body.append(d);
+    const f = d.querySelector("form");
+    f.addEventListener("change", (e2) => {
+      const i = e2.target;
+      regler(i.name, i.value);
+    });
+    const ouvrir2 = () => {
+      const r = lire();
+      for (const i of f.querySelectorAll("input")) i.checked = (r[i.name] ?? "") === i.value;
+      d.showModal();
+      d.querySelector("#aide-titre").focus();
+    };
+    const p = document.createElement("div");
+    p.id = "definition";
+    p.setAttribute("popover", "auto");
+    p.setAttribute("role", "dialog");
+    p.setAttribute("aria-labelledby", "definition-mot");
+    document.body.append(p);
+    let origine = null;
+    p.addEventListener("toggle", (e2) => {
+      if (e2.newState === "closed") {
+        const o = origine;
+        origine = null;
+        if (o?.isConnected && p.contains(document.activeElement)) o.focus();
+      }
+    });
+    document.addEventListener("click", (e2) => {
+      const c = e2.target, b = c.closest("[data-mot]");
+      if (c.closest("[data-aide]")) ouvrir2();
+      else if (c.closest("[data-fermer-aide]") || c === d) d.close();
+      else if (c.closest("[data-fermer-mot]")) p.hidePopover();
+      else if (b) {
+        const m = b.dataset["mot"];
+        p.innerHTML = `<div><b id="definition-mot">${x(m.charAt(0).toUpperCase() + m.slice(1))}</b><button type="button" data-fermer-mot>Fermer</button></div><p tabindex="-1">${x(a.mots[m] ?? "")}</p>`;
+        origine = b;
+        p.showPopover();
+        p.querySelector("p").focus();
+      }
+    });
   }
 
   // src/ui/html.ts
@@ -1795,7 +1982,7 @@ footer p { max-width: 75ch; }
     z.textContent = t;
     z.classList.add("on");
     clearTimeout(minuterie);
-    minuterie = window.setTimeout(() => z.classList.remove("on"), 2600);
+    minuterie = window.setTimeout(() => z.classList.remove("on"), 6e3);
   }
   var tous = () => sessions.map((s, i) => resumer(s, camp, String(i))).sort((a, b) => b.date.localeCompare(a.date) || (b.total ?? 0) - (a.total ?? 0));
   var visibles = (l) => qui ? l.filter((r) => r.qui.includes(qui)) : l;
@@ -1806,11 +1993,12 @@ footer p { max-width: 75ch; }
     return part === 0 ? `${euros(b.total)} cédés, tous échangés.` : `${euros(b.total)} cédés, dont ${part} % sans rien en retour.`;
   }
   function afficher() {
+    const actif = document.activeElement?.id;
     const complets = tous();
     const noms = [...new Set(complets.flatMap((r) => r.qui))].sort((a, b2) => a.localeCompare(b2, "fr"));
     if (!noms.includes(qui)) qui = "";
     const l = visibles(complets), b = cumuler(l);
-    $("#camp").innerHTML = ROLES.map((r) => `<button data-camp="${r}" aria-pressed="${camp === r}">${r === "vendeur" ? "Vendeur" : "Acheteur"}</button>`).join("");
+    $("#camp").innerHTML = ROLES.map((r) => `<button id="camp-${r}" data-camp="${r}" aria-pressed="${camp === r}">${r === "vendeur" ? "Vendeur" : "Acheteur"}</button>`).join("");
     $("#qui").innerHTML = options([["", "Tout le monde"], ...noms.map((n) => [n, n])], qui);
     $("#qui").hidden = noms.length < 2;
     $("#provenance").textContent = fictif ? `${pluriel(l.length, "négociation")} fictives, pour l'exemple.` : `${pluriel(l.length, "négociation")}.`;
@@ -1827,10 +2015,11 @@ footer p { max-width: 75ch; }
       const sans = r.sans ?? 0, ech = (r.total ?? 0) - sans;
       const detail = [r.date ? (/* @__PURE__ */ new Date(`${r.date}T12:00`)).toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" }) : "", r.qui.join(", ")].filter(Boolean).join(", ");
       const barre = r.total ? `<div class="barre-cout" role="img" aria-label="${e(euros(sans))} sans contrepartie, ${e(euros(ech))} échangés">${sans > 0 ? `<i class="libre" style="width:${100 * sans / max}%"></i>` : ""}${ech > 0 ? `<i class="echange" style="width:${100 * ech / max}%"></i>` : ""}</div>` : `<div class="barre-cout"><small>${r.concessions ? "Rien de chiffrable" : "Aucune concession"}</small></div>`;
-      return `<article class="ligne-nego"><div><h3>${e(r.titre)}</h3><small>${e(detail)}</small></div>${barre}<div class="somme">${r.total ? euros(r.total) : ""}<small>${r.accord ? `signé ${Math.round(r.accord.signe)}${r.accord.possible ? `, possible ${Math.round(r.accord.possible)}` : ""}` : r.concessions ? `${r.libres} sur ${r.concessions} sans retour` : ""}</small></div><button data-oter="${r.cle}" aria-label="Retirer ${e(r.titre)}">✕</button></article>`;
+      return `<article class="ligne-nego" aria-label="${e(r.titre)}"><div><h3>${e(r.titre)}</h3><small>${e(detail)}</small></div>${barre}<div class="somme">${r.total ? euros(r.total) : ""}<small>${r.accord ? `signé ${Math.round(r.accord.signe)}${r.accord.possible ? `, possible ${Math.round(r.accord.possible)}` : ""}` : r.concessions ? `${r.libres} sur ${r.concessions} sans retour` : ""}</small></div><button data-oter="${r.cle}" aria-label="Retirer ${e(r.titre)}">✕</button></article>`;
     }).join("") || `<p class="aide">Ouvrez des analyses enregistrées depuis DÉBRIEF.</p>`;
     $("#habitudes").innerHTML = b.frequents.map((h) => `<div class="constat"><b>${e(TITRES[h.code])}</b><span>${h.nb} sur ${b.nb}</span></div>`).join("") || `<p class="aide">Rien ne revient.</p>`;
     $("#familles").innerHTML = b.familles.map((f) => `<div class="constat"><b>${FAMILLES2[f.famille]}</b><span>${f.net ? euros(f.net) : "Non chiffré"}</span><small>${pluriel(f.nb, "concession")}, ${f.libres ? `${f.libres} sans contrepartie` : "toutes échangées"}</small></div>`).join("") || `<p class="aide">Aucune concession.</p>`;
+    if (actif) document.getElementById(actif)?.focus({ preventScroll: true });
   }
   async function ouvrir(l) {
     const erreurs = [], neuves = [];
@@ -1848,8 +2037,8 @@ footer p { max-width: 75ch; }
           const { nego } = lireNego(v), { t, roles, registre } = importerJournal(nego, null);
           neuves.push({ schema: "debrief/1", titre: f.name.replace(/(-echange)?(\.nego)?\.json$/i, ""), transcription: t, roles, registre, mandat: Object.keys(nego.positions).length ? nego : null });
         } else throw new Error("ce n'est pas une analyse DÉBRIEF");
-      } catch (x) {
-        erreurs.push(`${f.name} : ${x.message}`);
+      } catch (x2) {
+        erreurs.push(`${f.name} : ${x2.message}`);
       }
     }
     if (neuves.length) {
@@ -1868,8 +2057,10 @@ footer p { max-width: 75ch; }
       camp = d["camp"];
       afficher();
     } else if (d?.["oter"] !== void 0) {
-      sessions.splice(Number(d["oter"]), 1);
+      const [retiree] = sessions.splice(Number(d["oter"]), 1);
       afficher();
+      $("#titre").focus({ preventScroll: true });
+      annoncer(`${retiree.titre} : retirée du suivi. Le fichier n'a pas changé.`);
     }
   });
   $("#qui").addEventListener("change", (ev) => {
@@ -1892,6 +2083,18 @@ footer p { max-width: 75ch; }
   $("#imprimer").addEventListener("click", () => print());
   if (location.protocol === "file:") $("#retour").href = "debrief.html";
   afficher();
+  installerAide({
+    etapes: [
+      ["Enregistrez vos analyses", "Dans DÉBRIEF, onglet « Suite »."],
+      ["Ouvrez-les ensemble", "Ici, d'un seul coup : choisissez plusieurs fichiers ou déposez-les sur la page."],
+      ["Regardez ce qui revient", "Les habitudes à corriger et les sujets sur lesquels vous cédez le plus."]
+    ],
+    mots: {
+      contrepartie: "Ce que l'autre donne en échange de votre concession. Sans elle, vous avez cédé pour rien.",
+      "non chiffrable": "Il manque une donnée pour calculer un coût en euros. Ces concessions restent hors du total.",
+      signé: "Quand un mandat accompagne l'analyse : la valeur de l'accord pour vous, de 0 à 100. « Possible » est le meilleur accord que le mandat permettait."
+    }
+  });
 })();
 </script>
 </body>

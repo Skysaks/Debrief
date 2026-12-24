@@ -5,43 +5,55 @@
   --encre: light-dark(#111114, #f3f3f4);
   --doux: light-dark(#65656c, #a0a0a8);
   --trait: light-dark(#e2e2e6, #2c2c31);
+  --bord: light-dark(#85858e, #74747e);
   --cede: light-dark(#e3371c, #ff5a3c);
   --cede-texte: light-dark(#c72c13, #ff8068);
   --cede-fond: light-dark(#fdeae6, #3a1710);
-  --echange: light-dark(#c6c6cd, #55555e);
+  --echange: light-dark(#84848e, #7d7d88);
   --sortie: cubic-bezier(.2, .8, .2, 1);
 }
+/* Contraste renforcé : 7:1 pour tout le texte, traits visibles. Demandé dans « Affichage » ou par l'appareil. */
+:root.contraste {
+  --fond: light-dark(#fff, #000); --plan: light-dark(#f1f1f3, #1c1c20); --encre: light-dark(#000, #fff);
+  --doux: light-dark(#3a3a40, #d6d6dc); --trait: light-dark(#77777f, #8d8d96); --bord: light-dark(#3a3a40, #d6d6dc);
+  --cede: light-dark(#a81d07, #ff8068); --cede-texte: light-dark(#8a1603, #ffab99); --echange: light-dark(#5c5c65, #a9a9b3);
+}
+:root { --a-encre: var(--encre); --a-fond: var(--fond); --a-doux: var(--doux); --a-trait: var(--bord); --a-plan: var(--plan); }
 :root[data-theme=light] { color-scheme: light; }
 :root[data-theme=dark] { color-scheme: dark; }
 * { box-sizing: border-box; min-width: 0; }
-html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; scroll-padding-top: 24px; }
+html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; scroll-padding-top: 96px; }
 body {
   margin: 0; background: var(--fond); color: var(--encre); overflow-x: clip;
-  font: 16px/1.5 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased;
+  font: 1rem/1.5 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 main, .barre, footer { max-width: 1240px; margin-inline: auto; padding-inline: max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px)); }
 h1, h2, h3, p, dl, dd { margin: 0; }
-h1 { font-size: clamp(34px, 5.6vw, 60px); line-height: 1.04; letter-spacing: -.035em; font-weight: 650; max-width: 17ch; text-wrap: balance; }
-h2 { font-size: 24px; letter-spacing: -.02em; font-weight: 620; line-height: 1.2; }
-h3 { font-size: 16px; font-weight: 620; }
-.aide, #provenance, #controle, .legende { color: var(--doux); font-size: 14px; }
+h1 { font-size: clamp(2.125rem, 1.2rem + 3.6vw, 3.75rem); line-height: 1.04; letter-spacing: -.035em; font-weight: 650; max-width: 17ch; text-wrap: balance; }
+h1:focus, h2:focus, main:focus, .entree:focus, .replique:focus { outline: none; }
+h2 { font-size: 1.5rem; letter-spacing: -.02em; font-weight: 620; line-height: 1.2; }
+h3 { font-size: 1rem; font-weight: 620; }
+.aide, #provenance, #controle, .legende { color: var(--doux); font-size: 0.9375rem; }
+.aide { max-width: 72ch; }
 [hidden] { display: none !important; }
 
 button, select, summary, .puce, [data-aller] { touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-button, select, input, textarea { font: inherit; font-size: 16px; color: inherit; }
-button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: var(--plan); font-weight: 550; font-size: 15px; cursor: pointer; transition: transform .12s var(--sortie), background .12s, opacity .12s; }
+button, select, input, textarea { font: inherit; font-size: 1rem; color: inherit; }
+button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: var(--plan); font-weight: 550; font-size: 0.9375rem; cursor: pointer; transition: transform .12s var(--sortie), background .12s, opacity .12s; }
 button:active { transform: scale(.97); }
 button:disabled { opacity: .38; cursor: default; transform: none; }
 button.plein { background: var(--encre); color: var(--fond); }
 button.discret { background: none; padding-inline: 0; color: var(--doux); font-weight: 500; }
-:focus-visible { outline: 2px solid var(--encre); outline-offset: 2px; }
-textarea, input:not([type=checkbox]), select { width: 100%; border: 1px solid var(--trait); border-radius: 12px; background: var(--fond); padding: 10px 12px; min-height: 44px; }
+button.lien { background: none; padding: 0; border-radius: 6px; font-weight: 500; color: inherit; text-align: left; text-decoration: underline; text-decoration-color: var(--bord); text-underline-offset: 4px; }
+:focus-visible { outline: 3px solid var(--encre); outline-offset: 3px; }
+textarea, input:not([type=checkbox]), select { width: 100%; border: 1px solid var(--bord); border-radius: 12px; background: var(--fond); padding: 10px 12px; min-height: 44px; }
 textarea { resize: vertical; line-height: 1.45; display: block; }
+/* Chiffres alignés là où l'on compare ; ailleurs, ils élargiraient les traits d'union. */
+table, svg text, input, .cout, .gros, .somme, .tour { font-variant-numeric: tabular-nums; }
 .boutons { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-.tete { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-.segments { display: inline-flex; background: var(--plan); border-radius: 22px; padding: 3px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
-.segments button { min-height: 38px; padding: 0 16px; background: none; color: var(--doux); white-space: nowrap; flex: none; position: relative; }
-.segments button::after { content: ""; position: absolute; inset: -3px 0; }
-.segments button[aria-pressed=true] { background: var(--fond); color: var(--encre); box-shadow: 0 1px 3px rgb(0 0 0 / .14); }
+.tete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 16px; } .tete h2 { flex: none; max-width: 100%; }
+.segments { display: inline-flex; flex-wrap: wrap; background: var(--plan); border-radius: 25px; padding: 3px; max-width: 100%; }
+.segments button { padding: 0 18px; background: none; }
+.segments button[aria-pressed=true] { background: var(--encre); color: var(--fond); }
 

@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const PAGE = new URL("../../dist/debrief.html", import.meta.url).href;
+const ACCUEIL = new URL("../../dist/debrief.html", import.meta.url).href, PAGE = `${ACCUEIL}#exemple`;
 const cas = JSON.parse(readFileSync(new URL("../../donnees/cas/05-site-web.json", import.meta.url), "utf8")) as { transcription: string[]; extraction: { enjeux: unknown[]; lignes: unknown[] } };
 const texte = cas.transcription.join("\n");
 
@@ -18,26 +18,36 @@ test.beforeEach(async ({ page }) => {
 test.afterEach(() => expect(erreurs).toEqual([]));
 
 const titre = async (p: Page) => (await p.locator("#titre").innerText()).replace(/\u00a0/g, " ");
+/** Deux adresses qui ne diffèrent que par l'ancre ne rechargent pas la page. */
+const aller = async (p: Page, url = PAGE) => { await p.goto("about:blank"); await p.goto(url); };
+const exemple = async (p: Page, id: string) => { if (await p.isVisible("#nouvelle")) await p.click("#nouvelle"); await p.click(`[data-exemple='${id}']`); };
+const onglet = (p: Page, v: string) => p.click(`#onglet-${v}`);
 const saisir = async (p: Page, sel: string, v: string) => { await p.fill(sel, v); await p.press(sel, "Enter"); };
 
 test("corriger une ligne recalcule aussitôt, et s'annule", async ({ page }) => {
-  await page.goto(PAGE);
+  await aller(page);
   const depart = "12 480 € cédés, dont 9 600 € sans rien en retour.";
   expect(await titre(page)).toBe(depart);
+  await onglet(page, "registre");
   await page.selectOption("#contre-L2", "L6");
   expect(await titre(page)).toBe("12 480 € cédés, dont 5 280 € sans rien en retour.");
+  await expect(page.locator("#vocal")).toContainText("5\u202f280");
+  await page.click("#modifier-L4");
+  await expect(page.locator("#type-L4")).toBeFocused();
   await page.selectOption("#type-L4", "offre");
   expect(await titre(page)).toBe("10 080 € cédés, dont 2 880 € sans rien en retour.");
   await page.click("#annuler");
   await page.click("#annuler");
   expect(await titre(page)).toBe(depart);
+  await page.click("#modifier-L5");
   await saisir(page, "#valeur-L5", "36");
   expect(await titre(page)).toBe("11 040 € cédés, dont 9 600 € sans rien en retour.");
 });
 
 test("une donnée manquante est réclamée, puis le coût apparaît", async ({ page }) => {
-  await page.goto(PAGE);
-  await page.click("[data-exemple='03-transport']");
+  await aller(page);
+  await exemple(page, "03-transport");
+  await onglet(page, "registre");
   await expect(page.locator("#registre .cout.rien")).toHaveCount(3);
   await saisir(page, "#manque-L2-0", "1 200");
   expect(await titre(page)).toBe("4 800 € cédés, sans rien en retour.");
@@ -47,9 +57,10 @@ test("une donnée manquante est réclamée, puis le coût apparaît", async ({ p
 });
 
 test("copier / coller : accord obligatoire, réponse illisible signalée, citation fausse rejetée", async ({ page }) => {
-  await page.goto(PAGE);
+  await aller(page);
   await page.click("#nouvelle");
   await page.fill("#source", texte);
+  await page.click("#bloc-ia > summary");
   await page.click("[data-choix=copie]");
   await expect(page.locator("#copier-prompt")).toBeDisabled();
   await page.check("#accord");
@@ -68,34 +79,37 @@ test("Ollama : le prompt part masqué, le registre revient en clair", async ({ p
     recu = r.request().postData() ?? "";
     return r.fulfill({ headers: cors, json: { message: { content: JSON.stringify(cas.extraction) } } });
   });
-  await page.goto(PAGE);
+  await aller(page);
   await page.click("#nouvelle");
   await page.fill("#source", texte);
+  await page.click("#bloc-ia > summary");
   await page.click("[data-choix=ollama]");
   await page.check("#accord");
   await page.click("#lancer");
-  await expect(page.locator("#saisie")).toBeHidden();
+  await expect(page.locator("#accueil")).toBeHidden();
   expect(await titre(page)).toBe("960 € cédés, sans rien en retour.");
   expect(recu).toContain("T1 VENDEUR");
   expect(recu).not.toMatch(/Théo|Claire/);
 });
 
 test("saisie manuelle seule, avec un texte hostile", async ({ page }) => {
-  await page.goto(PAGE);
+  await aller(page);
   await page.click("#nouvelle");
   await page.fill("#source", 'Anne : <img src=x onerror="document.title=1"> 100 euros & "ok"\nMarc : <script>1</script> oui 90 euros\nAnne : a\nMarc : b');
-  await page.click("[data-choix=main]");
   await page.click("#vide");
+  await onglet(page, "registre");
+  if (await page.isVisible("#montrer-texte")) await page.click("#montrer-texte");
   await page.click("#tour-1 [data-ajouter]");
   await expect(page.locator(".entree")).toHaveCount(1);
   await expect(page.locator("main img, main script")).toHaveCount(0);
-  await expect(page).toHaveTitle(/^DÉBRIEF/);
+  await expect(page).toHaveTitle(/DÉBRIEF$/);
 });
 
 test("fichiers : analyse rouverte, journal MANDAT, mandat, export commun", async ({ page }) => {
   const fichier = (n: string) => new URL(`../../donnees/nego/${n}`, import.meta.url).pathname;
-  await page.goto(PAGE);
+  await aller(page);
   const enregistre = page.waitForEvent("download");
+  await onglet(page, "suite");
   await page.click("[data-export=session]");
   const sortie = join(tmpdir(), `debrief-${test.info().project.name}.json`);
   await (await enregistre).saveAs(sortie);
@@ -105,18 +119,19 @@ test("fichiers : analyse rouverte, journal MANDAT, mandat, export commun", async
   await page.click("#nouvelle");
   await page.setInputFiles("#fichier", fichier("journal-mandat.json"));
   await expect(page.locator("#titre")).toContainText("tous échangés");
-  await page.click("[data-exemple='06-traiteur']");
+  await exemple(page, "06-traiteur");
   await page.click("#nouvelle");
   await page.setInputFiles("#fichier", fichier("mandat-pareto.json"));
   await expect(page.locator("#faits")).toContainText("points d'utilité");
   await expect(page.locator("#moments")).toContainText("le mandat exigeait en échange");
   const exporte = page.waitForEvent("download");
+  await onglet(page, "suite");
   await page.click("[data-export=nego]");
   expect(JSON.parse(readFileSync((await (await exporte).path())!, "utf8")).schema).toBe("nego/1");
 });
 
 test("l'accord signé face au mandat : terme corrigé, recalcul, retour à ce qui a été dit", async ({ page }) => {
-  await page.goto(PAGE);
+  await aller(page);
   await expect(page.locator("#titre-autopsie")).toHaveText(/Signé sous votre réserve, alors qu'un accord à 39 existait/);
   await page.selectOption("#accord-1", "36");
   await expect(page.locator("#titre-autopsie")).not.toHaveText(/Signé sous/);
@@ -124,19 +139,21 @@ test("l'accord signé face au mandat : terme corrigé, recalcul, retour à ce qu
   await page.click("[data-accord-oter=duree]");
   await expect(page.locator("#titre-autopsie")).toHaveText(/Signé sous votre réserve/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await page.click("[data-exemple='03-transport']");
+  await exemple(page, "03-transport");
   await expect(page.locator("#bloc-autopsie")).toBeHidden();
 });
 
 test("un fil d'e-mails collé donne une analyse, un message à envoyer et une fiche", async ({ page }) => {
-  await page.goto(PAGE);
+  await aller(page);
   await expect(page.locator("#compte-rendu")).toHaveValue(/Ce dont nous avons convenu/);
+  await onglet(page, "message");
   await page.click("[data-langue=en]");
   await expect(page.locator("#compte-rendu")).toHaveValue(/What we agreed/);
   await page.click("#nouvelle");
   await page.fill("#source", "D'accord, je signe à 38 euros par licence.\n\nJulien\n\nLe mar. 3 mars 2026 à 10:12, Camille Roux <camille@orvane.example> a écrit :\n\n> Je peux descendre à 40 euros par licence.\n");
   await expect(page.locator("#format")).toContainText("Fil d'e-mails reconnu");
-  await page.goto(PAGE);
+  await aller(page);
+  await onglet(page, "suite");
   await page.fill("#nom", "Orvane, renouvellement");
   await page.press("#nom", "Tab");
   const attente = page.waitForEvent("download");
@@ -149,12 +166,13 @@ test("un fil d'e-mails collé donne une analyse, un message à envoyer et une fi
 });
 
 test("une analyse enregistrée s'ouvre dans le suivi, avec sa date", async ({ page }) => {
-  await page.goto(PAGE);
+  await aller(page);
+  await onglet(page, "suite");
   await page.fill("#date", "2026-12-24");
   const attente = page.waitForEvent("download");
   await page.click("[data-export=session]");
   const f = await (await attente).path();
-  await page.goto(PAGE.replace("debrief.html", "suivi.html"));
+  await page.goto(ACCUEIL.replace("debrief.html", "suivi.html"));
   await expect(page.locator(".ligne-nego")).toHaveCount(8);
   await page.setInputFiles("#fichiers", [{ name: "licences.json", mimeType: "application/json", buffer: readFileSync(f) }, { name: "autre.json", mimeType: "application/json", buffer: Buffer.from("{}") }]);
   await expect(page.locator(".ligne-nego")).toHaveCount(1);
@@ -166,12 +184,13 @@ test("une analyse enregistrée s'ouvre dans le suivi, avec sa date", async ({ pa
 });
 
 test("coller un échange, voir l'analyse, préparer la suivante", async ({ page }) => {
-  await page.goto(PAGE);
+  await aller(page);
   await page.click("#nouvelle");
   await page.fill("#source", "Nora : Le contrat est à 900 euros par mois, sur 24 mois.\nPaul : C'est trop.\nNora : Je peux descendre à 850 euros.\nPaul : 850 euros, ça marche. Nous payons à 60 jours.\nNora : Je vous envoie le contrat demain.");
   await page.click("#regles");
   expect(await titre(page)).toBe("1 200 € cédés, sans rien en retour.");
   const attente = page.waitForEvent("download");
+  await onglet(page, "suite");
   await page.click("#suivante");
   const csv = readFileSync((await (await attente).path())!, "utf8");
   expect(csv).toContain("Prix;€/mois;900;850;5;;");
@@ -190,6 +209,8 @@ test("en ligne : reçoit une négociation du copilote, avec son mandat, une seul
   await page.reload();
   await expect(page.locator("#nom")).not.toHaveValue("Distrimode");
   // Vers PARETO : dépôt puis navigation, sans rien dans l'adresse.
+  await exemple(page, "01-licences");
+  await onglet(page, "suite");
   await page.click("#suivante");
   await page.waitForURL("https://skysaks.github.io/Pareto/");
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem("passage/1")!).pour)).toBe("pareto");

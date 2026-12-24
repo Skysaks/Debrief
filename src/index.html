@@ -18,77 +18,160 @@
 <link rel="stylesheet" href="styles/05-transcription.css" data-bundle="styles">
 <link rel="stylesheet" href="styles/06-saisie.css" data-bundle="styles">
 <link rel="stylesheet" href="styles/07-ecrans.css" data-bundle="styles">
+<link rel="stylesheet" href="styles/20-affichage.css" data-bundle="styles">
+<script src="ui/ecran.js"></script>
 </head>
 <body>
+<a href="#contenu" class="passer">Aller au contenu</a>
 <header class="barre">
-  <a href="#haut" class="marque">DÉBRIEF</a>
-  <nav id="exemples" class="segments" aria-label="Exemples"></nav>
+  <a href="#contenu" class="marque" data-accueil>DÉBRIEF</a>
+  <button id="nouvelle" class="plein" hidden>Nouvelle<span class="large"> analyse</span></button>
   <a href="suivi.html" class="lien-barre">Suivi</a>
-  <button id="nouvelle" class="plein">Nouvelle analyse</button>
+  <button class="bouton-aide" data-aide aria-label="Affichage et aide" aria-haspopup="dialog">A<i>a</i></button>
 </header>
 
-<main id="haut">
-  <section class="verdict">
+<main id="contenu" tabindex="-1">
+<div id="accueil">
+  <div class="intro">
+    <h1 id="titre-accueil" tabindex="-1">Qu'avez-vous cédé, et en échange de quoi ?</h1>
+    <p class="chapeau">Collez un échange avec un client ou un fournisseur. Vous obtenez chaque concession, la phrase exacte où elle a été faite et ce qu'elle a coûté.</p>
+    <button id="revenir" hidden>Revenir à l'analyse en cours</button>
+  </div>
+  <section id="saisie" aria-labelledby="titre-saisie">
+    <h2 id="titre-saisie"><label for="source">Votre échange</label></h2>
+    <p class="aide" id="aide-source">Un fil d'e-mails complet, une discussion WhatsApp, ou une transcription avec une réplique par ligne : « Camille : On est à 42 euros par licence. »</p>
+    <textarea id="source" rows="8" spellcheck="false" aria-describedby="aide-source"></textarea>
+    <div class="boutons">
+      <button id="ouvrir" aria-describedby="aide-fichier">Ouvrir un fichier</button>
+      <span class="aide" id="aide-fichier">Teams ou Google Meet (.docx, .vtt), e-mail (.eml), .txt, .srt, journal MANDAT ou analyse enregistrée (.json)</span>
+    </div>
+    <input type="file" id="fichier" accept=".txt,.vtt,.srt,.md,.docx,.eml,.json,text/plain,application/json" hidden>
+    <p id="format" class="aide" role="status"></p>
+    <p id="erreur" role="alert" hidden></p>
+
+    <div id="suite" hidden>
+      <fieldset id="interlocuteurs"></fieldset>
+      <div class="lancer">
+        <div class="boutons"><button id="regles" class="plein grand">Voir l'analyse</button><button id="vide">Remplir le registre moi-même</button></div>
+        <p class="aide">Rien ne quitte cette page. Sur six échanges fictifs mis à l'écart, la lecture automatique a retrouvé 15 concessions sur 18 et n'en a inventé aucune. Un vrai échange est moins propre : relisez.</p>
+      </div>
+      <details id="bloc-ia"><summary>Faire lire l'échange par une IA</summary>
+        <div class="ia">
+          <div id="modes" class="segments" role="group" aria-label="Où tourne l'IA"></div>
+          <div class="avertissement">
+            <h3>Avant de confier un vrai échange à une IA</h3>
+            <p>Une voix, un nom, une phrase sont des données personnelles. Les participants doivent savoir que l'échange est enregistré, transcrit et analysé, pourquoi, combien de temps, et pouvoir s'y opposer. Le masquage réduit le risque sans rendre le texte anonyme au sens du RGPD.</p>
+            <label class="case"><input type="checkbox" id="accord"> <span>Les participants sont informés, ou cette transcription est fictive.</span></label>
+          </div>
+          <details id="bloc-masques"><summary id="resume-masques"></summary>
+            <p class="aide">Touchez un élément pour le masquer ou le laisser en clair.</p>
+            <div id="masques" class="puces"></div>
+            <div class="boutons"><label class="vu" for="ajout-masque">Autre mot à masquer</label><input id="ajout-masque" placeholder="Autre mot à masquer" autocapitalize="none" autocorrect="off" enterkeyhint="done"><button id="masquer-aussi">Masquer</button></div>
+          </details>
+          <div data-mode="ollama" class="mode">
+            <p>Le modèle tourne sur votre ordinateur, avec Ollama. Rien ne sort.</p>
+            <div class="boutons"><select id="modele" aria-label="Modèle"></select><button id="lancer" class="plein" data-accord>Analyser</button></div>
+            <p id="etat-ollama" class="aide" role="status"></p>
+          </div>
+          <div data-mode="copie" class="mode">
+            <p>Vous choisissez l'assistant. S'il est en ligne, la transcription masquée part chez lui.</p>
+            <button id="copier-prompt" class="plein" data-accord>1. Copier la consigne</button>
+            <label for="reponse">2. Coller sa réponse ici : l'analyse démarre aussitôt</label>
+            <textarea id="reponse" rows="4" spellcheck="false" data-accord></textarea>
+          </div>
+        </div>
+      </details>
+      <details><summary>Si l'échange est réel : vos obligations</summary><p class="aide">Même quand rien ne sort de la page, analyser les propos de personnes identifiables est un traitement de données personnelles. Informez-les avant, dites pourquoi et combien de temps, et permettez-leur de s'y opposer.</p></details>
+    </div>
+  </section>
+  <section class="essai" aria-labelledby="titre-essai">
+    <h2 id="titre-essai">Ou voir d'abord un exemple</h2>
+    <p class="aide">Trois échanges fictifs, déjà analysés.</p>
+    <div id="exemples"></div>
+    <p class="aide">Vous avez déjà des analyses enregistrées ? <a href="suivi.html">Suivez-les ensemble</a> pour voir ce qui revient d'une négociation à l'autre.</p>
+  </section>
+</div>
+
+<div id="analyse" hidden>
+  <div class="verdict">
     <div class="ligne-camp">
-      <div id="camp" class="segments" role="group" aria-label="Côté analysé"></div>
+      <div class="camp"><span id="nom-camp">Côté</span><div id="camp" class="segments" role="group" aria-labelledby="nom-camp"></div></div>
       <p id="provenance"></p>
     </div>
-    <h1 id="titre"></h1>
-    <dl id="faits"></dl>
-    <div id="frise"></div>
-    <p id="legende" class="legende"></p>
-  </section>
-
-  <section id="bloc-moments">
-    <h2>Les moments les plus coûteux</h2>
-    <div id="moments"></div>
-  </section>
-
-  <section id="bloc-autopsie" hidden>
-    <h2 id="titre-autopsie"></h2>
-    <div id="autopsie"></div>
-  </section>
-
-  <div class="deux">
-    <section>
-      <div class="tete">
-        <h2>Registre</h2>
-        <button id="annuler" class="discret">Annuler la dernière correction</button>
-      </div>
-      <p id="controle"></p>
-      <div id="registre"></div>
-      <details id="bloc-enjeux"><summary>Enjeux et données de chiffrage</summary><div id="enjeux"></div></details>
-    </section>
-    <aside>
-      <h2>Transcription</h2>
-      <p class="aide">Touchez + pour ajouter une ligne au registre. Sélectionnez un passage pour ne citer que lui.</p>
-      <div id="transcription"></div>
-    </aside>
+    <h1 id="titre" tabindex="-1"></h1>
+  </div>
+  <div class="onglets" role="tablist" aria-label="Parties de l'analyse">
+    <button role="tab" id="onglet-resultat" aria-controls="vue-resultat" data-vue="resultat">Résultat</button>
+    <button role="tab" id="onglet-registre" aria-controls="vue-registre" data-vue="registre">Registre</button>
+    <button role="tab" id="onglet-message" aria-controls="vue-message" data-vue="message">Message</button>
+    <button role="tab" id="onglet-suite" aria-controls="vue-suite" data-vue="suite">Suite</button>
   </div>
 
-  <section class="sorties">
-    <div class="tete"><h2>À envoyer à l'autre partie</h2><div id="langue" class="segments" role="group" aria-label="Langue du message"></div></div>
-    <p class="aide" id="aide-cr"></p>
-    <textarea id="compte-rendu" rows="14" aria-label="Message de récapitulation"></textarea>
-    <div class="boutons"><button id="copier-cr" class="plein">Copier le message</button><a id="mail-cr" class="bouton" href="mailto:">Ouvrir dans ma messagerie</a></div>
+  <div id="vue-resultat" role="tabpanel" aria-labelledby="onglet-resultat">
+    <section aria-label="Chiffres clés et frise">
+      <dl id="faits"></dl>
+      <div id="frise"></div>
+      <div class="sous-frise"><p id="legende" class="legende"></p>
+        <details id="bloc-tableau"><summary>Voir la frise en tableau</summary><div id="tableau-frise"></div></details></div>
+    </section>
+    <section id="bloc-autopsie" hidden>
+      <h2 id="titre-autopsie"></h2>
+      <div id="autopsie"></div>
+    </section>
+    <section id="bloc-moments">
+      <h2>Les moments les plus coûteux</h2>
+      <div id="moments"></div>
+    </section>
+    <nav class="ensuite" aria-label="Étapes suivantes"><button data-vers="registre" class="plein">Vérifier le registre</button><button data-vers="message">Écrire le message</button></nav>
+  </div>
 
-    <h2>La prochaine fois</h2>
+  <div id="vue-registre" role="tabpanel" aria-labelledby="onglet-registre" hidden>
+    <div class="cote segments" role="group" aria-label="Afficher"><button id="montrer-registre" data-cote="registre">Registre</button><button id="montrer-texte" data-cote="texte">Transcription</button></div>
+    <div class="deux">
+      <section>
+        <div class="tete">
+          <h2 id="titre-registre" tabindex="-1">Registre</h2>
+          <button id="annuler" class="discret">Annuler la dernière correction</button>
+        </div>
+        <div id="controle"></div>
+        <div id="registre"></div>
+        <details id="bloc-enjeux"><summary>Enjeux et données de chiffrage</summary><div id="enjeux"></div></details>
+      </section>
+      <section class="texte">
+        <h2>Transcription</h2>
+        <p class="aide">Touchez + pour ajouter une ligne au registre. Sélectionnez un passage pour ne citer que lui.</p>
+        <div id="transcription"></div>
+      </section>
+    </div>
+    <button id="citer" hidden>Ajouter ce passage</button>
+  </div>
+
+  <div id="vue-message" role="tabpanel" aria-labelledby="onglet-message" class="sorties" hidden>
+    <div class="tete"><h2><label for="compte-rendu">À envoyer à l'autre partie</label></h2><div id="langue" class="segments" role="group" aria-label="Langue du message"></div></div>
+    <p class="aide" id="aide-cr"></p>
+    <textarea id="compte-rendu" rows="16" aria-describedby="aide-cr"></textarea>
+    <div class="boutons"><button id="copier-cr" class="plein">Copier le message</button><a id="mail-cr" class="bouton" href="mailto:">Ouvrir dans ma messagerie</a></div>
+  </div>
+
+  <div id="vue-suite" role="tabpanel" aria-labelledby="onglet-suite" class="sorties" hidden>
+    <h2>Garder cette analyse</h2>
+    <p class="aide">Rien n'est enregistré tout seul : fermer la page efface l'analyse.</p>
+    <div class="etiquette"><label>Nom de la négociation<input id="nom" maxlength="90" autocomplete="off"></label><label>Date<input id="date" type="date"></label></div>
+    <div class="actions">
+      <div><button data-export="session" class="plein" aria-describedby="d-session">Enregistrer l'analyse</button><p id="d-session">Un fichier à rouvrir ici, ou dans le <a href="suivi.html">suivi</a> avec d'autres négociations.</p></div>
+      <div><button data-export="fiche" aria-describedby="d-fiche">Fiche de progression</button><p id="d-fiche">Une page à relire avant la prochaine négociation, ou à montrer à votre responsable.</p></div>
+      <div><button data-export="csv" aria-describedby="d-csv">Tableau Excel</button><p id="d-csv">Le registre, une ligne par mouvement.</p></div>
+      <div><button data-export="md" aria-describedby="d-md">Copier le registre</button><p id="d-md">En texte, pour une note ou un CRM.</p></div>
+      <div><button data-export="nego" aria-describedby="d-nego">Fichier nego/1</button><p id="d-nego">Le format commun à PARETO et MANDAT.</p></div>
+    </div>
+    <h2>Préparer la prochaine</h2>
     <p class="aide">Ce que vous aviez demandé devient l'objectif, ce que vous avez signé devient la limite. Vous corrigez dans PARETO.</p>
     <div class="boutons"><button id="suivante">Préparer la prochaine négociation</button></div>
-
-    <h2>À garder pour vous</h2>
-    <div class="etiquette"><label>Nom de la négociation<input id="nom" maxlength="90" autocomplete="off"></label><label>Date<input id="date" type="date"></label></div>
-    <div class="boutons">
-      <button data-export="fiche">Fiche de progression</button>
-      <button data-export="session">Enregistrer l'analyse</button>
-      <button data-export="csv">Tableau Excel</button>
-      <button data-export="md">Copier le registre</button>
-      <button data-export="nego">Format commun nego/1</button>
-      <button id="ajouter-mandat">Ajouter un mandat PARETO</button>
-    </div>
+    <h2>Comparer à ce qui était possible</h2>
     <p id="etat-mandat" class="aide"></p>
-    <p class="aide">Les analyses enregistrées s'ouvrent ensemble dans le <a href="suivi.html">suivi</a>, pour voir ce qui revient d'une négociation à l'autre.</p>
-  </section>
+    <div class="boutons"><button id="ajouter-mandat">Ajouter un mandat PARETO</button></div>
+  </div>
+</div>
 </main>
 
 <footer>
@@ -96,56 +179,8 @@
   <p>Rien n'est enregistré ni envoyé par cette page. La fermer efface tout.</p>
   <p>© <span id="annee">2026</span> Florian Iglesias – All rights reserved</p>
 </footer>
-
-<dialog id="saisie" aria-labelledby="saisie-titre">
-  <form method="dialog" class="tete"><h2 id="saisie-titre">Nouvelle analyse</h2><button class="discret" aria-label="Fermer">Fermer</button></form>
-  <label for="source">Transcription, fil d'e-mails ou discussion</label>
-  <textarea id="source" rows="8" spellcheck="false" placeholder="Camille : On est à 42 euros par licence.&#10;Julien : C'est trop.&#10;&#10;Ou collez un fil d'e-mails complet, ou l'export d'une discussion WhatsApp."></textarea>
-  <div class="boutons">
-    <button id="ouvrir">Ouvrir un fichier</button>
-    <span class="aide">Teams ou Google Meet (.docx, .vtt), e-mail (.eml), .txt, .srt, journal MANDAT ou analyse (.json)</span>
-  </div>
-  <input type="file" id="fichier" accept=".txt,.vtt,.srt,.md,.docx,.eml,.json,text/plain,application/json" hidden>
-  <p id="format" class="aide" role="status" hidden></p>
-  <p id="erreur" role="alert" hidden></p>
-
-  <div id="suite" hidden>
-    <h3>Qui est de quel côté ?</h3>
-    <div id="interlocuteurs" class="puces"></div>
-
-    <div class="avertissement">
-      <h3>Avant d'analyser un vrai appel</h3>
-      <p>Une voix, un nom, une phrase sont des données personnelles. Les participants doivent savoir que l'échange est enregistré, transcrit et analysé, pourquoi, combien de temps, et pouvoir s'y opposer. Le masquage ci-dessous réduit le risque sans rendre le texte anonyme au sens du RGPD.</p>
-      <label class="case" id="case-accord"><input type="checkbox" id="accord"> <span>Les participants sont informés, ou cette transcription est fictive.</span></label>
-    </div>
-
-    <details id="bloc-masques"><summary id="resume-masques"></summary>
-      <p class="aide">Touchez un élément pour le masquer ou le laisser en clair.</p>
-      <div id="masques" class="puces"></div>
-      <div class="boutons"><input id="ajout-masque" aria-label="Autre mot à masquer" placeholder="Autre mot à masquer" autocapitalize="none" autocorrect="off" enterkeyhint="done"><button id="masquer-aussi">Masquer</button></div>
-    </details>
-
-    <div id="modes" class="segments" role="group" aria-label="Méthode d'extraction"></div>
-    <div data-mode="ollama" class="mode">
-      <p>Le modèle tourne sur votre ordinateur. Rien ne sort.</p>
-      <div class="boutons"><select id="modele" aria-label="Modèle"></select><button id="lancer" class="plein" data-accord>Analyser</button></div>
-      <p id="etat-ollama" class="aide" role="status"></p>
-    </div>
-    <div data-mode="copie" class="mode">
-      <p>Vous choisissez l'assistant. S'il est en ligne, la transcription masquée part chez lui.</p>
-      <button id="copier-prompt" class="plein" data-accord>Copier le prompt</button>
-      <label for="reponse">Réponse du modèle</label>
-      <textarea id="reponse" rows="4" spellcheck="false" placeholder="Collez la réponse ici : l'analyse démarre aussitôt." data-accord></textarea>
-    </div>
-    <div data-mode="main" class="mode">
-      <p>Immédiat, et rien ne sort de cette page. Sur six échanges fictifs mis à l'écart, les règles ont retrouvé 15 concessions sur 18 et n'en ont inventé aucune. Un vrai appel est moins propre : relisez.</p>
-      <div class="boutons"><button id="regles" class="plein">Voir l'analyse</button><button id="vide">Partir d'un registre vide</button></div>
-    </div>
-  </div>
-</dialog>
-
-<button id="citer" hidden>Ajouter ce passage</button>
 <div id="annonce" role="status" aria-live="polite"></div>
+<div id="vocal" class="vu" aria-live="polite"></div>
 <script src="ui/app.ts"></script>
 </body>
 </html>

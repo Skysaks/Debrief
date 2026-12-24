@@ -1,37 +1,43 @@
-.verdict { padding-top: clamp(20px, 4vw, 48px); }
+.verdict { padding: clamp(12px, 3vw, 36px) 0 clamp(18px, 3vw, 32px); } .verdict h1 { max-width: 24ch; }
+/* Hors du résultat, le verdict reste visible mais laisse la place au travail en cours. */
+#analyse:not([data-ouvert=resultat]) .verdict { padding-block: 4px 12px; } #analyse:not([data-ouvert=resultat]) h1 { font-size: 1.5rem; letter-spacing: -.02em; line-height: 1.2; max-width: none; } #analyse:not([data-ouvert=resultat]) #provenance { display: none; } #analyse:not([data-ouvert=resultat]) .ligne-camp { margin-bottom: 12px; }
 .ligne-camp { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-bottom: 20px; }
-#faits { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 18px 28px; margin-block: 28px 36px; }
+#faits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 18px 28px; margin-block: 0 36px; }
 #faits div { border-top: 1px solid var(--trait); padding-top: 10px; }
-#faits dt { color: var(--doux); font-size: 14px; }
-#faits dd { font-size: 18px; font-weight: 560; letter-spacing: -.01em; line-height: 1.3; }
+#faits dt { color: var(--doux); font-size: 0.9375rem; }
+.camp { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 12px; font-weight: 550; }
+#faits dd { font-size: 1.125rem; font-weight: 560; letter-spacing: -.01em; line-height: 1.3; }
 #frise { width: 100%; }
 #frise svg { display: block; }
 .strate { stroke: var(--fond); stroke-width: 2; cursor: pointer; transition: opacity .15s; }
-.strate.libre { fill: var(--cede); } .strate.echange { fill: var(--echange); }
+.strate.libre { fill: var(--cede); } .strate.echange { fill: url(#hachures); }
 .ouverture { stroke: var(--encre); stroke-width: 2; } .fil { stroke: var(--trait); }
-svg .nom { fill: var(--doux); font-size: 13px; }
-svg .montant { fill: var(--encre); font-size: 16px; font-weight: 620; } svg .montant.libre { fill: var(--cede-texte); }
+svg .nom { fill: var(--doux); font-size: 0.875rem; }
+svg .montant { fill: var(--encre); font-size: 1rem; font-weight: 620; } svg .montant.libre { fill: var(--cede-texte); }
 .repere { cursor: pointer; outline-offset: -4px; }
-.glyphe.libre { fill: var(--cede); } .glyphe.echange { fill: var(--echange); } .glyphe.nulle { fill: none; stroke: var(--echange); stroke-width: 1.5; }
+.glyphe .moitie { fill: none; stroke: none; } .glyphe.libre { fill: var(--cede); } .glyphe.echange { fill: var(--fond); stroke: var(--encre); stroke-width: 1.5; } .glyphe.echange .moitie { fill: var(--encre); } .glyphe.nulle { fill: none; stroke: var(--echange); stroke-width: 1.5; }
 .glyphe.ambigu { fill: var(--fond); stroke: var(--cede); stroke-width: 1.5; stroke-dasharray: 3 2; }
-.legende { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 14px; font-size: 13px; }
+.legende { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 14px; }
+#bloc-tableau { margin-top: 14px; } #bloc-tableau summary, .sous-frise summary { font-weight: 550; }
+.defile { overflow-x: auto; } .defile table { width: 100%; border-collapse: collapse; } .defile :is(th, td) { text-align: left; padding: 8px 16px 8px 0; border-top: 1px solid var(--trait); vertical-align: baseline; } .defile th { color: var(--doux); font-weight: 500; font-size: 0.9375rem; } .defile td:last-child { min-width: 8em; }
+.ensuite { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(40px, 6vw, 64px); }
 .legende span { display: inline-flex; align-items: center; gap: 6px; }
 
-#bloc-moments, .deux, .sorties { margin-top: clamp(48px, 7vw, 88px); }
+#bloc-moments { margin-top: clamp(48px, 7vw, 88px); }
 #moments { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 28px 32px; margin-top: 20px; }
 .moment { display: flex; flex-direction: column; gap: 10px; border-top: 2px solid var(--encre); padding-top: 14px; }
 .moment.libre { border-color: var(--cede); }
-.moment .gros { font-size: 34px; font-weight: 640; letter-spacing: -.03em; line-height: 1.1; }
-.moment blockquote { margin: 0; font-size: 17px; line-height: 1.4; }
-.moment .piste { background: var(--plan); border-radius: 14px; padding: 12px 14px; font-size: 15px; margin-top: auto; }
-.moment .piste small, .moment > small { color: var(--doux); font-size: 13px; display: block; }
+.moment .gros { font-size: 2.125rem; font-weight: 640; letter-spacing: -.03em; line-height: 1.1; }
+.moment blockquote { margin: 0; font-size: 1.0625rem; line-height: 1.4; }
+.moment .piste { background: var(--plan); border-radius: 14px; padding: 12px 14px; font-size: 0.9375rem; margin-top: auto; }
+.moment .piste small, .moment > small { color: var(--doux); font-size: 0.875rem; display: block; } .moment .piste small { margin-top: 6px; } .moment .lien { align-self: start; }
 
 
 .sorties h2:not(:first-child) { margin-top: clamp(40px, 6vw, 64px); }
-.sorties > * + * { margin-top: 14px; } .sorties .tete { flex-wrap: wrap; }
+.sorties > * + * { margin-top: 14px; } .sorties .tete { flex-wrap: wrap; } .sorties { max-width: 860px; }
+.actions { border-bottom: 1px solid var(--trait); margin-block: 24px; } .actions > div { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 8px 24px; align-items: center; border-top: 1px solid var(--trait); padding: 12px 0; } .actions p { color: var(--doux); }
 #compte-rendu { padding: 18px 20px; border-radius: 16px; background: var(--plan); border-color: transparent; }
-a.bouton { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 22px; background: var(--plan); font-weight: 550; font-size: 15px; text-decoration: none; color: inherit; }
-.etiquette { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 12px; } .etiquette label { display: grid; gap: 5px; font-size: 14px; color: var(--doux); } .etiquette input { color: var(--encre); }
-.lien-barre { color: inherit; font-weight: 550; font-size: 15px; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; padding: 0 4px; }
-.aide a { color: inherit; }
-@media (max-width: 760px) { .etiquette { grid-template-columns: 1fr; } .sorties .boutons a.bouton { flex: 1 1 100%; } .barre .lien-barre { margin-left: auto; } .barre .lien-barre + #nouvelle { margin-left: 0; } }
+a.bouton { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 22px; background: var(--plan); font-weight: 550; font-size: 0.9375rem; text-decoration: none; color: inherit; }
+.etiquette { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 12px; } .etiquette label { display: grid; gap: 5px; font-size: 0.875rem; color: var(--doux); } .etiquette input { color: var(--encre); }
+.aide a, .actions a { color: inherit; }
+:root.e760 { .etiquette { grid-template-columns: 1fr; } .sorties .boutons a.bouton { flex: 1 1 100%; } .actions > div { grid-template-columns: minmax(0, 1fr); } .actions button { justify-self: stretch; } }

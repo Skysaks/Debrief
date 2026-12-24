@@ -1,29 +1,29 @@
 /* L'accord signé, face à ce que le mandat permettait. */
 #bloc-autopsie { margin-top: clamp(48px, 7vw, 88px); }
-#titre-autopsie { font-size: clamp(26px, 3.4vw, 38px); letter-spacing: -.03em; line-height: 1.1; max-width: 26ch; text-wrap: balance; }
+#titre-autopsie { font-size: clamp(1.625rem, 1.1rem + 2.1vw, 2.375rem); letter-spacing: -.03em; line-height: 1.1; max-width: 26ch; text-wrap: balance; }
 #autopsie { display: grid; gap: 26px; margin-top: 24px; }
-.echelle { position: relative; height: 92px; margin-inline: 4px; }
-.echelle::before { content: ""; position: absolute; inset: 44px 0 auto; height: 4px; border-radius: 2px; background: var(--trait); }
-.echelle .gain { position: absolute; top: 44px; height: 4px; background: var(--cede); }
-.echelle span { position: absolute; top: 46px; width: 0; }
+.echelle { position: relative; height: 5.75rem; margin-inline: 4px; }
+.echelle::before { content: ""; position: absolute; inset: 2.75rem 0 auto; height: 4px; border-radius: 2px; background: var(--trait); }
+.echelle .gain { position: absolute; top: 2.75rem; height: 4px; background: var(--cede); }
+.echelle span { position: absolute; top: 2.875rem; width: 0; }
 .echelle span::before { content: ""; position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%; background: var(--encre); box-shadow: 0 0 0 3px var(--fond); }
 .echelle .possible::before { background: var(--cede); }
 .echelle .seuil::before { left: -1px; top: -15px; width: 2px; height: 30px; border-radius: 1px; background: var(--doux); box-shadow: none; }
-.echelle b { position: absolute; left: 0; transform: translateX(-50%); white-space: nowrap; font-size: 15px; font-weight: 620; top: -40px; }
-.echelle .seuil b { top: 20px; color: var(--doux); font-weight: 500; font-size: 14px; }
+.echelle b { position: absolute; left: 0; transform: translateX(-50%); white-space: nowrap; font-size: 0.9375rem; font-weight: 620; top: -2.5rem; }
+.echelle .seuil b { top: 1.25rem; color: var(--doux); font-weight: 500; font-size: 0.875rem; }
 .echelle .gauche b { transform: translateX(calc(-100% + 9px)); } .echelle .droite b { transform: translateX(-9px); }
 .termes { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .termes th, .termes td { text-align: left; vertical-align: top; padding: 12px 14px 12px 0; border-top: 1px solid var(--trait); overflow-wrap: anywhere; }
-.termes thead th { border: 0; color: var(--doux); font-size: 14px; font-weight: 500; padding-block: 0 8px; }
+.termes thead th { border: 0; color: var(--doux); font-size: 0.875rem; font-weight: 500; padding-block: 0 8px; }
 .termes th[scope=row] { font-weight: 560; }
-.termes small { display: block; color: var(--doux); font-size: 13px; line-height: 1.35; margin-top: 4px; }
-#autopsie button.lien { min-height: 0; padding: 6px 0; background: none; border-radius: 0; font-size: 13px; font-weight: 500; color: var(--doux); text-align: left; text-decoration: underline; text-decoration-color: var(--trait); text-underline-offset: 3px; }
-.termes select, .termes input { min-height: 40px; padding: 6px 10px; max-width: 260px; }
+.termes small { display: block; color: var(--doux); font-size: 0.875rem; line-height: 1.35; margin-top: 4px; }
+#autopsie button.lien { min-height: 32px; font-size: 0.875rem; color: var(--doux); }
+.termes select, .termes input { padding: 6px 10px; max-width: 260px; }
 .termes .vide select, .termes .vide input { border-color: var(--cede); }
 .termes td b { font-weight: 640; } .termes .bouge b { color: var(--cede-texte); }
 .termes tfoot td, .termes tfoot th { font-weight: 640; }
 .ecarts { margin: 0; padding: 14px 18px 14px 34px; background: var(--cede-fond); border-radius: 14px; display: grid; gap: 4px; }
-@media (max-width: 760px) {
+:root.e760 {
   .termes, .termes thead, .termes tbody, .termes tfoot { display: block; }
   .termes tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--trait); padding-block: 12px; }
   .termes thead tr { border: 0; padding: 0; } .termes thead th:first-child { display: none; }

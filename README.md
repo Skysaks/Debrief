@@ -9,7 +9,7 @@
 | **[Analyser un échange](https://skysaks.github.io/Debrief/)** | Fichier autonome : [`dist/debrief.html`](dist/debrief.html), à télécharger et ouvrir hors ligne |
 | **[Suivre plusieurs négociations](https://skysaks.github.io/Debrief/suivi.html)** | Ce qui revient d'une affaire à l'autre. Fichier : [`dist/suivi.html`](dist/suivi.html) |
 
-**[Guide d'utilisation](docs/GUIDE.md)** · [Méthode, résultats et échecs](docs/METHODE.md) · [Journal des modifications](CHANGELOG.md)
+**[Guide d'utilisation](docs/GUIDE.md)** · [Méthode, résultats et échecs](docs/METHODE.md) · [Accessibilité](docs/ACCESSIBILITE.md) · [Journal des modifications](CHANGELOG.md)
 
 ![DÉBRIEF sur ordinateur : 12 480 € cédés, dont 9 600 € sans contrepartie, et la frise en escalier](docs/captures/index-bureau.png)
 
@@ -37,12 +37,12 @@ Après une négociation, on se souvient du prix signé. On oublie la formation o
 ## Commencer en trois minutes
 
 1. **Ouvrez [DÉBRIEF](https://skysaks.github.io/Debrief/)** et parcourez les trois exemples fictifs.
-2. **« Nouvelle analyse »** : collez l'échange ou déposez le fichier. Vérifiez qui vend et qui achète.
+2. **Collez votre échange**, ou déposez le fichier. Vérifiez qui vend et qui achète.
 3. **« Voir l'analyse »** : immédiat, sans IA, et rien ne sort de la page.
-4. **Corrigez.** Tout se modifie d'un geste, tout se recalcule, tout s'annule.
+4. **Relisez le registre.** Dites contre quoi chaque concession a été faite, « Modifier » pour le reste. Tout se recalcule, tout s'annule.
 5. **Envoyez le message, gardez l'analyse**, et préparez la négociation suivante : vos enjeux partent dans [PARETO](https://github.com/Skysaks/Pareto) en un clic.
 
-Pour un échange long ou embrouillé, un modèle fait le repérage à la place des règles, au choix : *Ollama* sur votre machine, ou *Copier / coller* dans l'assistant que vous voulez, noms masqués. Le contrôle est le même.
+Pour un échange long ou embrouillé, un modèle fait le repérage à la place des règles, au choix : « Sur mon ordinateur » avec Ollama, ou « Dans mon assistant », par copier-coller, noms masqués. Le contrôle est le même.
 
 Pas à pas, avec les pièges : [docs/GUIDE.md](docs/GUIDE.md).
 
@@ -72,6 +72,12 @@ npm run lot -- appels/ --sans-ia           # par règles, immédiat, à relire
 
 Calcul, tableaux et échecs constatés : [docs/METHODE.md](docs/METHODE.md).
 
+## Pour tout le monde
+
+Bouton **Aa** : texte jusqu'à 145 %, espacement, contraste renforcé, clair ou sombre, sans animation. Tout se fait au clavier, et la frise existe aussi en tableau. La CI contrôle chaque écran avec axe-core, jusqu'à 320 px de large.
+
+Aucun lecteur d'écran réel n'a encore été essayé, donc aucune conformité n'est déclarée. Détail : [docs/ACCESSIBILITE.md](docs/ACCESSIBILITE.md).
+
 ## Limites
 
 - **Des échanges fictifs sont plus propres que de vrais appels.** Pas d'hésitations, de coupures ni d'erreurs de reconnaissance vocale. Attendez-vous à de moins bons résultats sur du réel. Les fils d'e-mails et discussions ont été testés sur des exemples écrits pour ces tests.
@@ -87,7 +93,7 @@ Calcul, tableaux et échecs constatés : [docs/METHODE.md](docs/METHODE.md).
 ## Données personnelles
 
 - **La page n'enregistre rien.** Sa politique de sécurité n'autorise qu'une adresse : l'Ollama de la machine. Fermer la page efface tout. Seule exception, demandée par vous : passer à PARETO, ou venir du copilote, dépose l'échange dans ce navigateur, le temps d'ouvrir l'autre page, qui l'efface aussitôt. Les fichiers que vous enregistrez contiennent l'échange complet : rangez-les comme tel.
-- **Le masquage est une pseudonymisation.** Le contenu d'une négociation peut suffire à reconnaître une affaire. Un nom peut lui échapper : l'interface liste les mots douteux avant l'envoi. En mode « Copier / coller », le texte masqué part chez l'assistant que vous choisissez.
+- **Le masquage est une pseudonymisation.** Le contenu d'une négociation peut suffire à reconnaître une affaire. Un nom peut lui échapper : l'interface liste les mots douteux avant l'envoi. En mode « Dans mon assistant », le texte masqué part chez l'assistant que vous choisissez.
 - **Avant d'analyser un vrai appel**, informez les participants de l'enregistrement, de la transcription, de l'analyse, de leur but et de leur durée de conservation, et permettez-leur de s'y opposer. Voir la [CNIL](https://www.cnil.fr/fr/lecoute-et-lenregistrement-des-appels-sur-le-lieu-de-travail).
 - **Suivre un salarié** ajoute des obligations : information préalable, consultation des représentants du personnel, finalité et durée définies. La fiche décrit un échange, pas une personne. Elle n'est pas faite pour fonder une évaluation ou une sanction.
 
@@ -102,7 +108,7 @@ npm ci
 npm run dev        # http://localhost:5173, reconstruit à chaque modification de src/
 npm run build      # src/ → dist/debrief.html et dist/suivi.html, autonomes
 npm run verify     # aucune ressource externe, budget de taille, aucune donnée personnelle
-npm test           # typage, citations, calcul, formats, message, suivi, parcours bureau et mobile
+npm test           # typage, citations, calcul, formats, message, suivi, parcours et accessibilité, bureau et mobile
 npm run extraire -- appel.docx   # un échange, registre en Markdown
 npm run lot -- appels/           # un dossier entier
 npm run banc       # banc d'essai ; --modele et --lot en option
@@ -120,7 +126,7 @@ donnees/                18 échanges fictifs et leur registre de référence, un
 resultats/              mesures du banc d'essai
 scripts/                build, vérification, lot, extraction, banc d'essai, captures
 tests/                  citations, calcul, formats, message, intégrité, parcours de bout en bout
-docs/                   guide, méthode, architecture, format
+docs/                   guide, méthode, architecture, format, accessibilité
 ```
 
 Architecture : [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Format commun aux trois outils : [docs/FORMAT.md](docs/FORMAT.md). Contributions : [CONTRIBUTING.md](CONTRIBUTING.md).

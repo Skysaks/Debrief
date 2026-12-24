@@ -14,6 +14,7 @@ import { TITRES } from "../habitudes.ts";
 import { ROLES, type Famille, type Role } from "../types.ts";
 import { euros } from "../unites.ts";
 import { verifier } from "../verifier.ts";
+import { installerAide } from "./affichage.ts";
 import { $, e, enregistrer, options } from "./html.ts";
 
 const FAMILLES: Record<Famille, string> = { prix: "Prix", remise: "Remise", paiement: "Paiement", duree: "Durée", volume: "Volume", delai: "Délai", service: "Service offert", garantie: "Garantie", exclusivite: "Exclusivité", visibilite: "Référence, visibilité", autre: "Autre" };
@@ -29,7 +30,7 @@ let qui = "";
 
 const pluriel = (n: number, mot: string) => `${n}\u00a0${mot}${n > 1 ? "s" : ""}`;
 let minuterie = 0;
-function annoncer(t: string): void { const z = $("#annonce"); z.textContent = t; z.classList.add("on"); clearTimeout(minuterie); minuterie = window.setTimeout(() => z.classList.remove("on"), 2600); }
+function annoncer(t: string): void { const z = $("#annonce"); z.textContent = t; z.classList.add("on"); clearTimeout(minuterie); minuterie = window.setTimeout(() => z.classList.remove("on"), 6000); }
 
 const tous = (): Resume[] => sessions.map((s, i) => resumer(s, camp, String(i))).sort((a, b) => b.date.localeCompare(a.date) || (b.total ?? 0) - (a.total ?? 0));
 const visibles = (l: Resume[]) => (qui ? l.filter((r) => r.qui.includes(qui)) : l);
@@ -42,11 +43,12 @@ function titre(b: ReturnType<typeof cumuler>): string {
 }
 
 function afficher(): void {
+  const actif = document.activeElement?.id;
   const complets = tous();
   const noms = [...new Set(complets.flatMap((r) => r.qui))].sort((a, b) => a.localeCompare(b, "fr"));
   if (!noms.includes(qui)) qui = "";
   const l = visibles(complets), b = cumuler(l);
-  $("#camp").innerHTML = ROLES.map((r) => `<button data-camp="${r}" aria-pressed="${camp === r}">${r === "vendeur" ? "Vendeur" : "Acheteur"}</button>`).join("");
+  $("#camp").innerHTML = ROLES.map((r) => `<button id="camp-${r}" data-camp="${r}" aria-pressed="${camp === r}">${r === "vendeur" ? "Vendeur" : "Acheteur"}</button>`).join("");
   $("#qui").innerHTML = options([["", "Tout le monde"], ...noms.map((n) => [n, n] as [string, string])], qui);
   $("#qui").hidden = noms.length < 2;
   $("#provenance").textContent = fictif ? `${pluriel(l.length, "négociation")} fictives, pour l'exemple.` : `${pluriel(l.length, "négociation")}.`;
@@ -63,10 +65,11 @@ function afficher(): void {
     const sans = r.sans ?? 0, ech = (r.total ?? 0) - sans;
     const detail = [r.date ? new Date(`${r.date}T12:00`).toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" }) : "", r.qui.join(", ")].filter(Boolean).join(", ");
     const barre = r.total ? `<div class="barre-cout" role="img" aria-label="${e(euros(sans))} sans contrepartie, ${e(euros(ech))} échangés">${sans > 0 ? `<i class="libre" style="width:${(100 * sans) / max}%"></i>` : ""}${ech > 0 ? `<i class="echange" style="width:${(100 * ech) / max}%"></i>` : ""}</div>` : `<div class="barre-cout"><small>${r.concessions ? "Rien de chiffrable" : "Aucune concession"}</small></div>`;
-    return `<article class="ligne-nego"><div><h3>${e(r.titre)}</h3><small>${e(detail)}</small></div>${barre}<div class="somme">${r.total ? euros(r.total) : ""}<small>${r.accord ? `signé ${Math.round(r.accord.signe)}${r.accord.possible ? `, possible ${Math.round(r.accord.possible)}` : ""}` : r.concessions ? `${r.libres} sur ${r.concessions} sans retour` : ""}</small></div><button data-oter="${r.cle}" aria-label="Retirer ${e(r.titre)}">✕</button></article>`;
+    return `<article class="ligne-nego" aria-label="${e(r.titre)}"><div><h3>${e(r.titre)}</h3><small>${e(detail)}</small></div>${barre}<div class="somme">${r.total ? euros(r.total) : ""}<small>${r.accord ? `signé ${Math.round(r.accord.signe)}${r.accord.possible ? `, possible ${Math.round(r.accord.possible)}` : ""}` : r.concessions ? `${r.libres} sur ${r.concessions} sans retour` : ""}</small></div><button data-oter="${r.cle}" aria-label="Retirer ${e(r.titre)}">✕</button></article>`;
   }).join("") || `<p class="aide">Ouvrez des analyses enregistrées depuis DÉBRIEF.</p>`;
   $("#habitudes").innerHTML = b.frequents.map((h) => `<div class="constat"><b>${e(TITRES[h.code])}</b><span>${h.nb} sur ${b.nb}</span></div>`).join("") || `<p class="aide">Rien ne revient.</p>`;
   $("#familles").innerHTML = b.familles.map((f) => `<div class="constat"><b>${FAMILLES[f.famille]}</b><span>${f.net ? euros(f.net) : "Non chiffré"}</span><small>${pluriel(f.nb, "concession")}, ${f.libres ? `${f.libres} sans contrepartie` : "toutes échangées"}</small></div>`).join("") || `<p class="aide">Aucune concession.</p>`;
+  if (actif) document.getElementById(actif)?.focus({ preventScroll: true });
 }
 
 async function ouvrir(l: FileList | File[]): Promise<void> {
@@ -94,7 +97,7 @@ async function ouvrir(l: FileList | File[]): Promise<void> {
 document.addEventListener("click", (ev) => {
   const d = (ev.target as Element).closest<HTMLElement>("button")?.dataset;
   if (d?.["camp"]) { camp = d["camp"] as Role; afficher(); }
-  else if (d?.["oter"] !== undefined) { sessions.splice(Number(d["oter"]), 1); afficher(); }
+  else if (d?.["oter"] !== undefined) { const [retiree] = sessions.splice(Number(d["oter"]), 1); afficher(); $("#titre").focus({ preventScroll: true }); annoncer(`${retiree!.titre} : retirée du suivi. Le fichier n'a pas changé.`); }
 });
 $("#qui").addEventListener("change", (ev) => { qui = (ev.target as HTMLSelectElement).value; afficher(); });
 const champ = $<HTMLInputElement>("#fichiers");
@@ -106,3 +109,15 @@ $("#csv").addEventListener("click", () => void enregistrer("suivi-negociations.c
 $("#imprimer").addEventListener("click", () => print());
 if (location.protocol === "file:") $<HTMLAnchorElement>("#retour").href = "debrief.html";
 afficher();
+installerAide({
+  etapes: [
+    ["Enregistrez vos analyses", "Dans DÉBRIEF, onglet « Suite »."],
+    ["Ouvrez-les ensemble", "Ici, d'un seul coup : choisissez plusieurs fichiers ou déposez-les sur la page."],
+    ["Regardez ce qui revient", "Les habitudes à corriger et les sujets sur lesquels vous cédez le plus."],
+  ],
+  mots: {
+    contrepartie: "Ce que l'autre donne en échange de votre concession. Sans elle, vous avez cédé pour rien.",
+    "non chiffrable": "Il manque une donnée pour calculer un coût en euros. Ces concessions restent hors du total.",
+    signé: "Quand un mandat accompagne l'analyse : la valeur de l'accord pour vous, de 0 à 100. « Possible » est le meilleur accord que le mandat permettait.",
+  },
+});

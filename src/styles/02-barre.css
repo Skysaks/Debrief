@@ -1,4 +1,23 @@
-.barre { display: flex; align-items: center; gap: 20px; padding-block: calc(16px + env(safe-area-inset-top, 0px)) 16px; }
-.marque { font-weight: 720; font-size: 19px; letter-spacing: -.01em; color: inherit; text-decoration: none; }
-.barre #exemples { margin-inline: auto; }
+.barre { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px 18px; padding-block: calc(12px + env(safe-area-inset-top, 0px)) 8px; }
+.marque { font-weight: 720; font-size: 1.1875rem; letter-spacing: -.01em; color: inherit; text-decoration: none; margin-right: auto; flex: none; display: inline-flex; align-items: center; min-height: 44px; }
+.lien-barre { color: inherit; font-weight: 550; font-size: 0.9375rem; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; padding: 0 8px; }
+:root.e520 { .barre { gap: 4px 8px; } .barre .large { display: none; } }
 
+/* Les quatre parties de l'analyse restent à portée pendant le défilement. */
+.onglets { position: sticky; top: 0; z-index: 4; display: flex; flex-wrap: wrap; gap: 0 28px; background: var(--fond); border-bottom: 1px solid var(--trait); }
+.onglets button { min-height: 52px; padding: 0; border-radius: 0; background: none; color: var(--doux); font-size: 1.0625rem; font-weight: 550; box-shadow: inset 0 0 var(--fond); }
+.onglets button[aria-selected=true] { color: var(--encre); box-shadow: inset 0 -3px var(--encre); }
+.onglets button:active { transform: none; }
+.onglets .nombre { font-weight: 500; font-size: 0.875rem; color: var(--doux); margin-left: 3px; }
+[role=tabpanel] { padding-top: clamp(24px, 4vw, 44px); }
+:root.e520 { .onglets { gap: 0; margin-inline: -20px; padding-inline: 8px; } .onglets button { flex: 1 1 auto; padding-inline: 8px; font-size: 1rem; } }
+@media (max-height: 480px) { .onglets { position: static; } html { scroll-padding-top: 24px; } }
+
+/* Accueil : l'échange d'abord, un exemple ensuite. */
+#accueil { padding-top: clamp(20px, 5vw, 56px); display: grid; gap: clamp(28px, 4vw, 44px); }
+.intro h1 { max-width: 20ch; } .chapeau { font-size: 1.1875rem; line-height: 1.45; max-width: 52ch; margin-top: 18px; color: var(--doux); } .intro button { margin-top: 20px; }
+#saisie { display: grid; gap: 12px; } #saisie > * { max-width: 860px; } #saisie .boutons { gap: 10px 14px; }
+#source { font-size: 1.0625rem; border-radius: 18px; padding: 16px 18px; }
+#exemples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; margin-block: 16px 18px; }
+#exemples button { display: grid; gap: 4px; align-content: start; text-align: left; padding: 16px 18px; border-radius: 18px; font-weight: 400; } #exemples b { font-size: 1.0625rem; font-weight: 620; } #exemples span { color: var(--doux); }
+.essai { border-top: 1px solid var(--trait); padding-top: 28px; }

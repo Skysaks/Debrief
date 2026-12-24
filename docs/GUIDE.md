@@ -28,17 +28,21 @@ Après une longue discussion, gardez la partie où l'on négocie. Le modèle loc
 
 ## 2. Lancer l'analyse
 
-**« Nouvelle analyse »**, collez ou déposez. La page annonce ce qu'elle a reconnu et le nombre de messages. Vérifiez **qui vend et qui achète** : tout le calcul en dépend.
+![L'accueil : coller un échange ou voir un exemple](captures/accueil.png)
+
+Collez ou déposez l'échange. La page annonce ce qu'elle a reconnu et le nombre de messages. Vérifiez **qui vend et qui achète** : tout le calcul en dépend.
 
 Trois méthodes, dans cet ordre :
 
 - **Sans IA.** « Voir l'analyse » : des règles suivent la position de chacun, enjeu par enjeu. Immédiat, et rien ne sort. Elles connaissent prix, remise, acompte, délais, durée, garantie, volume et services offerts ; un enjeu plus rare est à ajouter à la main. C'est le bon départ dans presque tous les cas.
-- **Ollama.** Un modèle sur votre machine, pour un échange long ou embrouillé. Rien ne sort. Il faut lancer l'outil depuis le dépôt (`npm run dev`) : la version en ligne n'a pas le droit de joindre votre machine.
-- **Copier / coller.** La page masque noms, e-mails, téléphones et comptes. Relisez la liste des mots masqués et des mots douteux. Copiez la demande, collez-la dans votre assistant, rapportez sa réponse. Elle est contrôlée comme celle d'Ollama.
+- **« Sur mon ordinateur ».** Dans « Faire lire l'échange par une IA » : un modèle Ollama, pour un échange long ou embrouillé. Rien ne sort. Il faut lancer l'outil depuis le dépôt (`npm run dev`) : la version en ligne n'a pas le droit de joindre votre machine.
+- **« Dans mon assistant ».** La page masque noms, e-mails, téléphones et comptes. Relisez la liste des mots masqués et des mots douteux. Copiez la consigne, collez-la dans votre assistant, rapportez sa réponse. Elle est contrôlée comme celle d'Ollama.
 
 ## 3. Relire et corriger
 
 ![Le registre et l'échange côte à côte](captures/registre.png)
+
+Onglet **Registre**. Chaque ligne se lit d'abord : qui, quoi, combien, et la phrase citée. « En échange » se règle directement ; « Modifier » ouvre le reste ; « Voir dans l'échange » montre la réplique.
 
 Commencez par les lignes les plus chères. Pour chacune :
 
@@ -52,7 +56,7 @@ Il manque une ligne ? Sélectionnez la phrase dans l'échange, « Ajouter ce pas
 
 ![Le message à envoyer](captures/message.png)
 
-Section **« À envoyer à l'autre partie »**. Le message distingue ce qui est **convenu** et ce qui reste **à confirmer**, puis rappelle les engagements avec les mots de chacun. Il ne contient aucun coût, aucune analyse.
+Onglet **Message**. Le message distingue ce qui est **convenu** et ce qui reste **à confirmer**, puis rappelle les engagements avec les mots de chacun. Il ne contient aucun coût, aucune analyse.
 
 Le code reste prudent : un terme que seule une partie a énoncé est « à confirmer ». Avec un mandat chargé, confirmez les termes signés dans l'autopsie, et ils passent en « convenu ».
 
@@ -62,7 +66,7 @@ Envoyez-le le jour même. Une divergence se règle mieux à chaud.
 
 ## 5. En tirer quelque chose
 
-**« Fiche de progression »** produit une page à imprimer : ce qui a marché, ce qui peut changer avec les phrases en cause, les trois moments les plus coûteux, et une ligne vide : *une seule chose à changer la prochaine fois*.
+Onglet **Suite**. **« Fiche de progression »** produit une page à imprimer : ce qui a marché, ce qui peut changer avec les phrases en cause, les trois moments les plus coûteux, et une ligne vide : *une seule chose à changer la prochaine fois*.
 
 Pour un point à deux, laissez la personne lire la fiche d'abord et choisir elle-même cette ligne. Commencez par ce qui a marché. Comparez une personne à elle-même, jamais à une autre : les montants dépendent de la position d'ouverture.
 
@@ -87,7 +91,7 @@ Moins de cinq négociations ne disent rien d'une habitude.
 
 ## 7. Comparer avec ce qui était possible
 
-Préparez la négociation dans [PARETO](https://github.com/Skysaks/Pareto), exportez-la, puis « Ajouter un mandat PARETO » dans l'analyse. DÉBRIEF compare l'accord signé à tous ceux que ce mandat permettait, et en retient un meilleur pour vous sans perte estimée pour l'autre, s'il existe.
+Préparez la négociation dans [PARETO](https://github.com/Skysaks/Pareto), exportez-la, puis « Ajouter un mandat PARETO », onglet Suite. DÉBRIEF compare l'accord signé à tous ceux que ce mandat permettait, et en retient un meilleur pour vous sans perte estimée pour l'autre, s'il existe.
 
 Vous négociez avec le copilote de [MANDAT](https://github.com/Skysaks/Mandat) ? « Analyser dans DÉBRIEF » apporte l'échange et le mandat ensemble : la comparaison s'affiche aussitôt.
 
@@ -115,7 +119,7 @@ Une date au début du nom, comme `2026-11-03 Orvane.docx`, devient la date de la
 - [ ] Ils peuvent s'y opposer.
 - [ ] En entreprise : l'information a été donnée avant, et les représentants du personnel consultés s'il y en a.
 - [ ] Vous savez où seront rangés les fichiers, et quand vous les supprimerez.
-- [ ] En mode « Copier / coller », vous avez le droit d'envoyer ce contenu à l'assistant choisi.
+- [ ] En mode « Dans mon assistant », vous avez le droit d'envoyer ce contenu à l'assistant choisi.
 
 Rappel de travail, pas un avis juridique. La [CNIL](https://www.cnil.fr/fr/lecoute-et-lenregistrement-des-appels-sur-le-lieu-de-travail) détaille le cas des appels au travail.
 

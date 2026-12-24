@@ -16,21 +16,24 @@
 <link rel="stylesheet" href="styles/05-transcription.css" data-bundle="styles">
 <link rel="stylesheet" href="styles/07-ecrans.css" data-bundle="styles">
 <link rel="stylesheet" href="styles/09-suivi.css" data-bundle="styles">
+<link rel="stylesheet" href="styles/20-affichage.css" data-bundle="styles">
+<script src="ui/ecran.js"></script>
 </head>
 <body class="suivi">
+<a href="#contenu" class="passer">Aller au contenu</a>
 <header class="barre">
   <a href="./" class="marque" id="retour">DÉBRIEF</a>
-  <span class="pousse"></span>
-  <button id="ouvrir" class="plein">Ouvrir des analyses</button>
+  <button id="ouvrir" class="plein">Ouvrir<span class="large"> des analyses</span></button>
+  <button class="bouton-aide" data-aide aria-label="Affichage et aide" aria-haspopup="dialog">A<i>a</i></button>
 </header>
-<main>
+<main id="contenu" tabindex="-1">
   <section class="verdict">
     <div class="ligne-camp">
-      <div id="camp" class="segments" role="group" aria-label="Côté suivi"></div>
+      <div class="camp"><span id="nom-camp">Côté</span><div id="camp" class="segments" role="group" aria-labelledby="nom-camp"></div></div>
       <select id="qui" aria-label="Personne"></select>
       <p id="provenance"></p>
     </div>
-    <h1 id="titre"></h1>
+    <h1 id="titre" tabindex="-1"></h1>
     <dl id="faits"></dl>
   </section>
   <p id="erreur" role="alert" hidden></p>

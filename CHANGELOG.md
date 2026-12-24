@@ -2,6 +2,28 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions datées.
 
+## [1.4.0] — 2026-12-24
+
+### Ajouté
+
+- Bouton **Aa** : taille et espacement du texte, contraste renforcé, couleurs, animations, étapes d'utilisation et définitions des mots du métier. Réglages communs à PARETO, MANDAT et DÉBRIEF en ligne.
+- Accueil : on colle l'échange directement dans la page.
+- La frise en tableau, avec un lien vers chaque ligne du registre.
+- Demande de confirmation avant de fermer une analyse non enregistrée.
+- Contrôles d'accessibilité dans la CI (axe-core, 320 px, texte à 145 %, contraste renforcé, clavier seul) et [état des lieux](docs/ACCESSIBILITE.md).
+
+### Modifié
+
+- L'analyse tient en quatre onglets : résultat, registre, message, suite. Le verdict reste visible pendant la correction.
+- Une ligne du registre se lit comme une phrase ; « Modifier » ouvre ses réglages. « En échange » reste réglable directement.
+- Sur téléphone, registre et transcription s'affichent l'un ou l'autre.
+- L'IA et ses avertissements n'apparaissent que si on la demande.
+- Concessions échangées hachurées sur la frise et dans le suivi : la couleur ne porte plus seule l'information.
+
+### Corrigé
+
+- Couleurs imposées par le système : les passages cités de la transcription étaient invisibles.
+
 ## [1.3.0] — 2026-12-24
 
 ### Ajouté
