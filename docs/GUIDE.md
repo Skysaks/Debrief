@@ -5,7 +5,7 @@
 - [3. Relire et corriger](#3-relire-et-corriger)
 - [4. Envoyer le compte rendu](#4-envoyer-le-compte-rendu)
 - [5. En tirer quelque chose](#5-en-tirer-quelque-chose)
-- [6. Suivre plusieurs négociations](#6-suivre-plusieurs-négociations)
+- [6. Préparer la suivante, suivre l'ensemble](#6-préparer-la-suivante-suivre-lensemble)
 - [7. Comparer avec ce qui était possible](#7-comparer-avec-ce-qui-était-possible)
 - [Traiter un dossier entier](#traiter-un-dossier-entier)
 - [Avant d'analyser un vrai échange](#avant-danalyser-un-vrai-échange)
@@ -30,11 +30,11 @@ Après une longue discussion, gardez la partie où l'on négocie. Le modèle loc
 
 **« Nouvelle analyse »**, collez ou déposez. La page annonce ce qu'elle a reconnu et le nombre de messages. Vérifiez **qui vend et qui achète** : tout le calcul en dépend.
 
-Trois méthodes :
+Trois méthodes, dans cet ordre :
 
-- **Ollama.** Un modèle sur votre machine, rien ne sort. Il faut lancer l'outil depuis le dépôt (`npm run dev`) : la version en ligne n'a pas le droit de joindre votre machine.
+- **Sans IA.** « Voir l'analyse » : des règles suivent la position de chacun, enjeu par enjeu. Immédiat, et rien ne sort. Elles connaissent prix, remise, acompte, délais, durée, garantie, volume et services offerts ; un enjeu plus rare est à ajouter à la main. C'est le bon départ dans presque tous les cas.
+- **Ollama.** Un modèle sur votre machine, pour un échange long ou embrouillé. Rien ne sort. Il faut lancer l'outil depuis le dépôt (`npm run dev`) : la version en ligne n'a pas le droit de joindre votre machine.
 - **Copier / coller.** La page masque noms, e-mails, téléphones et comptes. Relisez la liste des mots masqués et des mots douteux. Copiez la demande, collez-la dans votre assistant, rapportez sa réponse. Elle est contrôlée comme celle d'Ollama.
-- **Sans IA.** Un brouillon par règles, ou un registre vide. Le brouillon oublie près de la moitié des concessions sur nos cas fictifs : c'est un point de départ.
 
 ## 3. Relire et corriger
 
@@ -68,7 +68,10 @@ Pour un point à deux, laissez la personne lire la fiche d'abord et choisir elle
 
 Les règles exactes de chaque constat sont dans [METHODE.md](METHODE.md#les-habitudes-relevées).
 
-## 6. Suivre plusieurs négociations
+## 6. Préparer la suivante, suivre l'ensemble
+
+**« Préparer la prochaine négociation »** ouvre PARETO avec vos enjeux déjà remplis : votre première demande devient l'objectif, ce que vous avez signé devient la limite. Corrigez les deux, puis réglez l'importance de chaque enjeu : elle ne se lit pas dans un échange, elle part à 5 sur 10. Hors ligne, un fichier CSV remplace le passage direct.
+
 
 ![Le suivi](captures/suivi-bureau.png)
 
@@ -86,7 +89,7 @@ Moins de cinq négociations ne disent rien d'une habitude.
 
 Préparez la négociation dans [PARETO](https://github.com/Skysaks/Pareto), exportez-la, puis « Ajouter un mandat PARETO » dans l'analyse. DÉBRIEF compare l'accord signé à tous ceux que ce mandat permettait, et en retient un meilleur pour vous sans perte estimée pour l'autre, s'il existe.
 
-Vous négociez avec [MANDAT](https://github.com/Skysaks/Mandat) ? Son « Échange pour DÉBRIEF » s'ouvre directement.
+Vous négociez avec le copilote de [MANDAT](https://github.com/Skysaks/Mandat) ? « Analyser dans DÉBRIEF » apporte l'échange et le mandat ensemble : la comparaison s'affiche aussitôt.
 
 ## Traiter un dossier entier
 
@@ -98,7 +101,7 @@ Pour chaque fichier, dans `appels/analyses/` : l'analyse (`.debrief.json`), le r
 
 | Option | Effet |
 |---|---|
-| `--sans-ia` | brouillon par règles, sans modèle |
+| `--sans-ia` | repérage par règles, sans modèle |
 | `--vendeur "Nom"` | qui vend, répétable ; sinon le rôle est deviné |
 | `--cote acheteur` | côté résumé dans `suivi.csv` |
 | `--sortie dossier/` | autre destination |
@@ -115,6 +118,10 @@ Une date au début du nom, comme `2026-11-03 Orvane.docx`, devient la date de la
 - [ ] En mode « Copier / coller », vous avez le droit d'envoyer ce contenu à l'assistant choisi.
 
 Rappel de travail, pas un avis juridique. La [CNIL](https://www.cnil.fr/fr/lecoute-et-lenregistrement-des-appels-sur-le-lieu-de-travail) détaille le cas des appels au travail.
+
+## Installer sur son téléphone
+
+Ouvrez [DÉBRIEF](https://skysaks.github.io/Debrief/), puis « Sur l'écran d'accueil » dans le menu de partage (iPhone) ou « Installer » (Android, Chrome). L'outil s'ouvre ensuite comme une application, même sans réseau.
 
 ## Questions fréquentes
 

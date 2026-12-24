@@ -44,19 +44,20 @@ Les seuils sont des choix tirés des usages de la négociation, pas des mesures.
 
 ## Le message à l'autre partie
 
-Un terme est annoncé comme **convenu** si les deux parties ont dit la même valeur, s'il a été ferme et échangé contre autre chose, ou si vous l'avez confirmé à la main dans l'autopsie. Tout le reste est **à confirmer**. Le module ne reçoit ni coût, ni analyse : un test vérifie, sur les douze cas et dans les deux langues, que chaque nombre du message vient d'un terme ou d'une citation.
+Un terme est annoncé comme **convenu** si les deux parties ont dit la même valeur, s'il a été ferme et échangé contre autre chose, ou si vous l'avez confirmé à la main dans l'autopsie. Tout le reste est **à confirmer**. Le module ne reçoit ni coût, ni analyse : un test vérifie, sur les dix-huit cas et dans les deux langues, que chaque nombre du message vient d'un terme ou d'une citation.
 
 ## Résultats
 
 ### Extraction
 
-Douze transcriptions fictives, chacune avec un registre de référence. Huit servent au réglage, quatre sont restées à l'écart jusqu'au test final.
+Dix-huit transcriptions fictives, chacune avec un registre de référence. Douze ont servi à régler les règles, dont quatre avaient jugé les précédentes. Six forment le lot témoin : écrites et enregistrées avant la réécriture des règles, passées une seule fois, et plus rien n'a été changé ensuite.
 
 | Moteur | Lot | Précision, concessions | Rappel, concessions | Précision, toutes lignes | Rappel, toutes lignes | Citations rejetées | Coûts exacts |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Règles sans IA | réglage (8) | 86 % (12/14) | 63 % (12/19) | 89 % | 69 % | 0 % | 1 cas sur 8 |
-| Règles sans IA | test (4) | 75 % (3/4) | 38 % (3/8) | 88 % | 54 % | 0 % | 1 cas sur 4 |
-| `gemma4:12b` | les deux | **non mesuré** | | | | | |
+| **Règles 1.3** | **témoin (6)** | **100 % (15/15)** | **83 % (15/18)** | 96 % | 86 % | 0 % | 4 cas sur 6 |
+| Règles 1.0 à 1.2 | témoin (6) | 90 % (9/10) | 50 % (9/18) | 88 % | 42 % | 0 % | 0 cas sur 6 |
+| Règles 1.3 | réglage (12) | 100 % (27/27) | 100 % (27/27) | 96 % | 96 % | 0 % | 11 cas sur 12 |
+| `gemma4:12b` | tous | **non mesuré** | | | | | |
 
 **Aucun modèle de langage n'a encore été mesuré.** L'environnement de développement n'avait pas accès à Ollama. Les règles sans IA sont le plancher : un modèle qui ne les dépasse pas ne sert à rien. Leur 0 % de citations rejetées ne prouve rien, puisqu'elles recopient la transcription. Pour remplir la ligne manquante :
 
@@ -72,9 +73,9 @@ Le détail, erreur par erreur, est écrit dans `resultats/`. Une concession ambi
 
 | Vérification | Résultat |
 | --- | --- |
-| Citations de référence falsifiées (mot altéré, supprimé, ajouté, nombre changé) | 302 rejetées sur 302 |
+| Citations de référence falsifiées (mot altéré, supprimé, ajouté, nombre changé) | 490 rejetées sur 490 |
 | Lignes attribuées à la mauvaise partie | toutes rejetées |
-| Totaux des 12 cas, posés sans passer par le code | 12 retrouvés sur 12 |
+| Totaux des 18 cas, posés sans passer par le code | 18 retrouvés sur 18 |
 | Meilleur accord, comparé à une énumération écrite à part | même liste d'accords permis, mêmes valeurs |
 | Chaîne complète : mandat PARETO, négocié par MANDAT, relu ici | termes signés retrouvés |
 
@@ -82,12 +83,14 @@ Le détail, erreur par erreur, est écrit dans `resultats/`. Une concession ambi
 
 ## Échecs constatés
 
-Ceux des règles sans IA, sur les cas pièges :
+Seul le lot témoin dit quelque chose : 100 % sur le réglage montre surtout que les règles ont appris ces douze cas. Sur le témoin, elles ont manqué :
 
-- **Fausse concession** : « je vous offre le déplacement », déjà compris dans le prix, est compté comme un cadeau (cas 04), et les places de gala aussi (cas 09).
-- **Concession implicite** : « On fera comme vous avez l'habitude » (05) et « Alors on fera pareil » (10) passent inaperçus.
-- **Retour en arrière** : « Je ne peux pas maintenir 8 800, on repart sur 9 200 » est lu comme un refus (10).
-- **Coûts** : presque toujours faux, car les règles ne relèvent ni quantités ni durées.
+- **Un enjeu qu'elles ne connaissent pas** : les jours de télétravail (cas 16), la franchise d'assurance (17). Ces lignes sont à ajouter à la main.
+- **Un accord sous condition dans la même phrase** : « 44 000 euros, vendu, si vous commencez le 1er février » est lu comme une offre (16).
+
+Et sur le réglage, « on en fait toujours 4 », sans unité, reste invisible (05).
+
+Les six cas témoins viennent de la même main que les règles, et les règles étaient déjà esquissées quand ils ont été écrits. Un vrai appel, avec ses hésitations et ses phrases coupées, donnera moins bien.
 
 Un bug trouvé par les totaux de référence : la part restante après une reprise était arrondie avant multiplication, d'où 979,9998 € au lieu de 980 €. Corrigé.
 

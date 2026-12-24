@@ -56,7 +56,8 @@
             ]
           }
         ]
-      }
+      },
+      "nom": "Analyser un échange"
     },
     {
       "src": "src/suivi.html",
@@ -89,7 +90,8 @@
             ]
           }
         ]
-      }
+      },
+      "nom": "Suivre plusieurs négociations"
     }
   ],
   "card": {

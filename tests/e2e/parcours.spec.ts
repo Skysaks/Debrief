@@ -71,6 +71,7 @@ test("Ollama : le prompt part masqué, le registre revient en clair", async ({ p
   await page.goto(PAGE);
   await page.click("#nouvelle");
   await page.fill("#source", texte);
+  await page.click("[data-choix=ollama]");
   await page.check("#accord");
   await page.click("#lancer");
   await expect(page.locator("#saisie")).toBeHidden();
@@ -162,4 +163,34 @@ test("une analyse enregistrée s'ouvre dans le suivi, avec sa date", async ({ pa
   expect((await page.locator("#titre").innerText()).replace(/\u00a0/g, " ")).toBe("12 480 € cédés, dont 77 % sans rien en retour.");
   await page.click("[data-oter]");
   await expect(page.locator(".ligne-nego")).toHaveCount(0);
+});
+
+test("coller un échange, voir l'analyse, préparer la suivante", async ({ page }) => {
+  await page.goto(PAGE);
+  await page.click("#nouvelle");
+  await page.fill("#source", "Nora : Le contrat est à 900 euros par mois, sur 24 mois.\nPaul : C'est trop.\nNora : Je peux descendre à 850 euros.\nPaul : 850 euros, ça marche. Nous payons à 60 jours.\nNora : Je vous envoie le contrat demain.");
+  await page.click("#regles");
+  expect(await titre(page)).toBe("1 200 € cédés, sans rien en retour.");
+  const attente = page.waitForEvent("download");
+  await page.click("#suivante");
+  const csv = readFileSync((await (await attente).path())!, "utf8");
+  expect(csv).toContain("Prix;€/mois;900;850;5;;");
+});
+
+test("en ligne : reçoit une négociation du copilote, avec son mandat, une seule fois", async ({ page }) => {
+  const html = readFileSync(new URL("../../dist/debrief.html", import.meta.url), "utf8");
+  await page.route("https://skysaks.github.io/**", (r) => r.fulfill({ contentType: "text/html", body: html }));
+  const lire = (f: string) => JSON.parse(readFileSync(new URL(`../../donnees/nego/${f}`, import.meta.url), "utf8")) as unknown;
+  await page.goto("https://skysaks.github.io/Debrief/");
+  await page.evaluate(([echange, mandat]) => localStorage.setItem("passage/1", JSON.stringify({ pour: "debrief", le: Date.now(), contenu: { titre: "Distrimode", echange, mandat } })), [lire("journal-mandat.json"), lire("mandat-licences.json")]);
+  await page.reload();
+  await expect(page.locator("#nom")).toHaveValue("Distrimode");
+  await expect(page.locator("#etat-mandat")).toContainText("Mandat chargé");
+  expect(await page.evaluate(() => localStorage.getItem("passage/1"))).toBeNull();
+  await page.reload();
+  await expect(page.locator("#nom")).not.toHaveValue("Distrimode");
+  // Vers PARETO : dépôt puis navigation, sans rien dans l'adresse.
+  await page.click("#suivante");
+  await page.waitForURL("https://skysaks.github.io/Pareto/");
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("passage/1")!).pour)).toBe("pareto");
 });

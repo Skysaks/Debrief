@@ -23,6 +23,7 @@ After a negotiation you remember the signed price. You forget the training you t
 |---|---|
 | **Understand a negotiation** | Every concession, its cost, what it was traded for if anything, and its quote |
 | **Write the recap** | A message ready to send: what is agreed, what is still to confirm, next steps |
+| **Prepare the next one** | What you asked for becomes the goal, what you signed becomes the limit |
 | **Improve, or help someone improve** | A printable sheet: what worked, what could change, the costliest moments |
 | **See your habits** | Several negotiations side by side: what you give up, on what, and what keeps coming back |
 | **Know whether a better deal existed** | The signed deal compared with every deal your [PARETO](https://github.com/Skysaks/Pareto) mandate allowed |
@@ -37,9 +38,11 @@ After a negotiation you remember the signed price. You forget the training you t
 
 1. **Open [DÉBRIEF](https://skysaks.github.io/Debrief/)** and look through the three fictional examples.
 2. **"Nouvelle analyse"** (new analysis): paste the exchange or drop the file. Check who sells and who buys.
-3. **Choose how concessions are spotted**: *Ollama*, a model on your own machine; *copy / paste*, where the page masks names and you use any assistant; or *Sans IA* (no AI), from a rule-based draft you correct.
+3. **"Voir l'analyse"** (see the analysis): immediate, no AI, and nothing leaves the page.
 4. **Correct.** Everything can be edited, recomputed and undone.
-5. **Send the message, keep the analysis.**
+5. **Send the message, keep the analysis**, and prepare the next negotiation: your issues move to [PARETO](https://github.com/Skysaks/Pareto) in one click.
+
+For a long or tangled exchange, a model can do the spotting instead of the rules: *Ollama* on your machine, or *copy / paste* into any assistant, with names masked. The checks are the same.
 
 **With a local model** ([Ollama](https://ollama.com)), from this repository:
 
@@ -52,15 +55,16 @@ npm ci && npm run dev      # http://localhost:5173
 
 ```bash
 npm run lot -- calls/ --modele gemma4:12b
-npm run lot -- calls/ --sans-ia            # rule-based draft, to be reviewed
+npm run lot -- calls/ --sans-ia            # rule-based, immediate, to be reviewed
 ```
 
 ## Why you can trust it, and how far
 
 - **AI spots, code checks and computes.** Every line carries a quote found word for word in the exchange, said by the right party. Otherwise it is rejected and flagged.
 - **No estimates.** Missing data? The line says it cannot be priced, and what is missing.
-- **302 falsified quotes out of 302 are rejected**, and the totals of the twelve cases, worked out by hand, are matched.
-- **No language model has been measured yet.** The development environment had no access to Ollama. The rules without AI find only 63% of concessions on the tuning cases and 38% on the test cases: a draft, nothing more. To measure: `npm run banc -- --modele gemma4:12b`.
+- **490 falsified quotes out of 490 are rejected**, and the totals of the eighteen cases, worked out by hand, are matched.
+- **Without AI, the rules found 15 concessions out of 18** on six fictional exchanges kept aside, and invented none. The previous version found 9. These exchanges are cleaner than a real call: always review.
+- **No language model has been measured yet.** The development environment had no access to Ollama. To measure: `npm run banc -- --modele gemma4:12b`.
 
 ![The signed deal is worth 23, below the reserve of 30; a deal at 39 was possible](docs/captures/autopsie.png)
 
@@ -80,7 +84,7 @@ Computation, tables and observed failures: [docs/METHOD.en.md](docs/METHOD.en.md
 
 ## Personal data
 
-- **The page stores nothing.** Its security policy allows a single address: the machine's own Ollama. Closing the page erases everything. The files you save contain the full exchange: store them accordingly.
+- **The page stores nothing.** Its security policy allows a single address: the machine's own Ollama. Closing the page erases everything. One exception, at your request: moving to PARETO, or arriving from the copilot, leaves the exchange in this browser for the time it takes to open the other page, which erases it at once. The files you save contain the full exchange: store them accordingly.
 - **Masking is pseudonymisation.** The content of a negotiation can be enough to recognise a deal, and a name can slip through: the interface lists doubtful words before anything is sent. In copy / paste mode, the masked text goes to the assistant you choose.
 - **Before analysing a real call**, tell participants about the recording, the transcript, the analysis, its purpose and retention period, and let them object.
 - **Tracking an employee** adds obligations, which vary by country: prior notice, staff representatives, a defined purpose and duration. The sheet describes an exchange, not a person. It is not meant to support an evaluation or a sanction.

@@ -11,6 +11,8 @@ import { transcriptionDuCas, type Cas } from "../cas.ts";
 import { ecrireCompteRendu, resumerAccord, type Langue } from "../compte-rendu.ts";
 import { registreCsv } from "../csv.ts";
 import { pageProgression } from "../fiche.ts";
+import { remettre, reprendre } from "../passage.ts";
+import { enjeuxSuivants, tableauSuivant } from "../suite.ts";
 import { lireOctets, lireSource as lireTexte, type Format } from "../formats.ts";
 import { enMarkdown } from "../markdown.ts";
 import { reperer } from "../reperage.ts";
@@ -431,7 +433,7 @@ const source = $<HTMLTextAreaElement>("#source");
 const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === "file:";
 type ModeSaisie = "ollama" | "copie" | "main";
 let brouillon: { t: Transcription; roles: Roles; anon: Anonymisation; ajouts: string[]; gardes: string[] } | null = null;
-let mode: ModeSaisie = LOCAL ? "ollama" : "copie";
+let mode: ModeSaisie = "main";
 let enCours: AbortController | null = null;
 
 const signaler = (texte: string) => { $("#erreur").textContent = texte; $("#erreur").hidden = !texte; if (texte) $("#erreur").scrollIntoView({ block: "nearest" }); };
@@ -456,11 +458,13 @@ function afficherSuite(): void {
   $("#resume-masques").textContent = `${pluriel(anon.masques.length, "élément")} masqué${anon.masques.length > 1 ? "s" : ""} avant tout envoi${anon.douteux.length ? `, ${anon.douteux.length} à vérifier` : ""}`;
   $("#masques").innerHTML = anon.masques.map((m) => `<button class="puce" aria-pressed="true" data-demasquer="${e(m.original)}">${e(m.original)} <span>${e(m.jeton)}</span></button>`).join("")
     + [...anon.douteux, ...gardes].map((d) => `<button class="puce" aria-pressed="false" data-masquer="${e(d)}">${e(d)} <span>en clair</span></button>`).join("");
-  $("#modes").innerHTML = ([["ollama", "Ollama, en local"], ["copie", "Copier / coller"], ["main", "Sans IA"]] as [ModeSaisie, string][])
+  $("#modes").innerHTML = ([["main", "Sans IA"], ["ollama", "Ollama, en local"], ["copie", "Copier / coller"]] as [ModeSaisie, string][])
     .map(([m, l]) => `<button data-choix="${m}" aria-pressed="${mode === m}">${l}</button>`).join("");
   for (const z of document.querySelectorAll<HTMLElement>("[data-mode]")) z.hidden = z.dataset["mode"] !== mode;
   const accord = $<HTMLInputElement>("#accord").checked;
   for (const z of document.querySelectorAll<HTMLButtonElement | HTMLTextAreaElement>("[data-accord]")) z.disabled = !accord || (mode === "ollama" && !LOCAL);
+  $("#bloc-masques").hidden = mode === "main"; // rien ne part : rien à masquer
+  $("#case-accord").hidden = mode === "main";
   if (mode === "ollama") void chercherModeles();
 }
 
@@ -681,7 +685,7 @@ $("#reponse").addEventListener("input", (ev) => {
   try { recevoir(z.value, "Registre proposé par un modèle, à relire."); z.value = ""; signaler(""); }
   catch (x) { signaler((x as Error).message); }
 });
-$("#regles").addEventListener("click", () => { const b = brouillon!; finir(verifier(reperer(b.t, b.roles), b.t, b.roles, "regles"), "Brouillon par règles, sans IA : à corriger."); });
+$("#regles").addEventListener("click", () => { const b = brouillon!; finir(verifier(reperer(b.t, b.roles), b.t, b.roles, "regles"), "Repérage par règles, sans IA : à relire."); });
 $("#vide").addEventListener("click", () => finir({ enjeux: [], lignes: [], rejets: [], proposees: 0 }, "Registre tenu à la main."));
 
 const nomFichier = () => etat.titre.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50) || "negociation";
@@ -703,3 +707,25 @@ const observateur = new ResizeObserver(([z]) => { const l = Math.round(z!.conten
 afficher();
 observateur.observe($("#frise"));
 if (location.hash === "#journal") chargerNego(structuredClone(journalExemple));
+
+/* ---------- D'un outil à l'autre ---------- */
+
+$("#suivante").addEventListener("click", () => {
+  if (!enjeuxSuivants(analyse, camp).length) { annoncer("Aucun enjeu n'a bougé : rien à préparer à partir de cet échange."); return; }
+  const csv = tableauSuivant(analyse, camp);
+  if (!remettre("pareto", { titre: etat.titre, role: camp, tableau: csv })) void enregistrer(`${nomFichier()}-enjeux.csv`, csv, "text/csv").then(() => annoncer("Ouvrez ce fichier dans PARETO, menu « Ouvrir un fichier »."), () => annoncer("Enregistrement annulé."));
+});
+{
+  // Depuis le copilote de MANDAT : l'échange, et le mandat qui permet de comparer l'accord signé à ce qui était possible.
+  const recu = reprendre("debrief");
+  if (recu) try {
+    chargerNego(recu["echange"]);
+    if (typeof recu["titre"] === "string" && recu["titre"].trim()) etat.titre = recu["titre"].slice(0, 90);
+    if (recu["mandat"]) chargerNego(recu["mandat"]);
+    // On montre d'abord le camp de la personne : celui dont le mandat déclare la position.
+    const mien = Object.entries(etat.mandat?.positions ?? {}).find(([, p]) => p.source !== "estime")?.[0], role = etat.mandat?.parties.find((p) => p.id === mien)?.role;
+    if (role === "vendeur" || role === "acheteur") camp = role;
+    afficher();
+    annoncer("Négociation reçue du copilote.");
+  } catch (x) { annoncer(x instanceof Error ? x.message : "Échange illisible."); }
+}

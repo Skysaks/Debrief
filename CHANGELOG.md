@@ -2,6 +2,17 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions datées.
 
+## [1.3.0] — 2026-12-24
+
+### Ajouté
+
+- « Voir l'analyse » : repérage immédiat, sans IA, désormais proposé en premier.
+- Repérage par règles réécrit : positions suivies enjeu par enjeu, propositions conditionnelles, reprises, services offerts et leur prix. Sur six cas mis à l'écart : 15 concessions sur 18, contre 9 avec les règles précédentes.
+- « Préparer la prochaine négociation » : les enjeux passent dans PARETO, objectifs et limites remplis.
+- Réception directe depuis le copilote de MANDAT, échange et mandat ensemble.
+- Version en ligne installable sur téléphone et utilisable hors ligne.
+- Six cas de référence de plus. Fichiers à télécharger dans les versions publiées.
+
 ## [1.2.0] — 2026-12-24
 
 ### Ajouté

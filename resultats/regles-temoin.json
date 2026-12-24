@@ -1,0 +1,218 @@
+{
+  "moteur": "règles sans IA",
+  "lot": "temoin",
+  "date": "2026-12-24",
+  "synthese": {
+    "cas": 6,
+    "global": {
+      "justes": 43,
+      "trop": 2,
+      "manquees": 7
+    },
+    "concessions": {
+      "justes": 15,
+      "trop": 0,
+      "manquees": 3
+    },
+    "proposees": 47,
+    "citationsRejetees": 0,
+    "autresRejets": 0,
+    "valeurs": {
+      "justes": 29,
+      "total": 29
+    },
+    "echanges": {
+      "justes": 13,
+      "total": 15
+    },
+    "coutsExacts": 4,
+    "pannes": 0
+  },
+  "cas": [
+    {
+      "id": "13-nettoyage",
+      "piege": null,
+      "panne": null,
+      "global": {
+        "justes": 8,
+        "trop": 0,
+        "manquees": 0
+      },
+      "concessions": {
+        "justes": 3,
+        "trop": 0,
+        "manquees": 0
+      },
+      "proposees": 9,
+      "citationsRejetees": 0,
+      "autresRejets": 0,
+      "valeurs": {
+        "justes": 5,
+        "total": 5
+      },
+      "echanges": {
+        "justes": 3,
+        "total": 3
+      },
+      "coutExact": true,
+      "erreurs": [],
+      "secondes": null
+    },
+    {
+      "id": "14-tournage",
+      "piege": null,
+      "panne": null,
+      "global": {
+        "justes": 8,
+        "trop": 0,
+        "manquees": 0
+      },
+      "concessions": {
+        "justes": 3,
+        "trop": 0,
+        "manquees": 0
+      },
+      "proposees": 8,
+      "citationsRejetees": 0,
+      "autresRejets": 0,
+      "valeurs": {
+        "justes": 4,
+        "total": 4
+      },
+      "echanges": {
+        "justes": 3,
+        "total": 3
+      },
+      "coutExact": true,
+      "erreurs": [],
+      "secondes": null
+    },
+    {
+      "id": "15-local",
+      "piege": "proposition conditionnelle refusée",
+      "panne": null,
+      "global": {
+        "justes": 11,
+        "trop": 0,
+        "manquees": 0
+      },
+      "concessions": {
+        "justes": 4,
+        "trop": 0,
+        "manquees": 0
+      },
+      "proposees": 11,
+      "citationsRejetees": 0,
+      "autresRejets": 0,
+      "valeurs": {
+        "justes": 9,
+        "total": 9
+      },
+      "echanges": {
+        "justes": 4,
+        "total": 4
+      },
+      "coutExact": true,
+      "erreurs": [],
+      "secondes": null
+    },
+    {
+      "id": "16-embauche",
+      "piege": null,
+      "panne": null,
+      "global": {
+        "justes": 5,
+        "trop": 0,
+        "manquees": 5
+      },
+      "concessions": {
+        "justes": 2,
+        "trop": 0,
+        "manquees": 2
+      },
+      "proposees": 5,
+      "citationsRejetees": 0,
+      "autresRejets": 0,
+      "valeurs": {
+        "justes": 4,
+        "total": 4
+      },
+      "echanges": {
+        "justes": 1,
+        "total": 2
+      },
+      "coutExact": false,
+      "erreurs": [
+        "manquée — offre acheteur, tour 5 : « on a deux jours de télétravail par semaine »",
+        "manquée — offre vendeur, tour 6 : « J'aurais besoin de trois jours. »",
+        "manquée — concession acheteur, tour 7 : « Trois jours, c'est bon. »",
+        "manquée — concession acheteur, tour 9 : « 44 000 euros, vendu, si vous commencez le 1er février. »",
+        "manquée — contrepartie vendeur, tour 10 : « Le 1er février, ça me convient. »"
+      ],
+      "secondes": null
+    },
+    {
+      "id": "17-flotte",
+      "piege": null,
+      "panne": null,
+      "global": {
+        "justes": 5,
+        "trop": 2,
+        "manquees": 2
+      },
+      "concessions": {
+        "justes": 2,
+        "trop": 0,
+        "manquees": 1
+      },
+      "proposees": 8,
+      "citationsRejetees": 0,
+      "autresRejets": 0,
+      "valeurs": {
+        "justes": 4,
+        "total": 4
+      },
+      "echanges": {
+        "justes": 1,
+        "total": 2
+      },
+      "coutExact": false,
+      "erreurs": [
+        "en trop — offre vendeur, tour 1 : « sur 48 mois. »",
+        "en trop — contrepartie acheteur, tour 8 : « Si vous tenez 365 euros »",
+        "manquée — offre vendeur, tour 7 : « 800 euros aujourd'hui. »",
+        "manquée — concession vendeur, tour 7 : « Je vous la baisse à 500. »"
+      ],
+      "secondes": null
+    },
+    {
+      "id": "18-brochures",
+      "piege": "fausse concession",
+      "panne": null,
+      "global": {
+        "justes": 6,
+        "trop": 0,
+        "manquees": 0
+      },
+      "concessions": {
+        "justes": 1,
+        "trop": 0,
+        "manquees": 0
+      },
+      "proposees": 6,
+      "citationsRejetees": 0,
+      "autresRejets": 0,
+      "valeurs": {
+        "justes": 3,
+        "total": 3
+      },
+      "echanges": {
+        "justes": 1,
+        "total": 1
+      },
+      "coutExact": true,
+      "erreurs": [],
+      "secondes": null
+    }
+  ]
+}

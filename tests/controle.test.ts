@@ -16,7 +16,7 @@ import { lireReponse, verifier } from "../src/verifier.ts";
 const dossier = new URL("../donnees/cas/", import.meta.url);
 const cas = readdirSync(dossier).sort().map((f) => JSON.parse(readFileSync(new URL(f, dossier), "utf8")) as Cas);
 /** Nombre publié dans le README : le test échoue s'il change. */
-const NB_FALSIFICATIONS = 302;
+const NB_FALSIFICATIONS = 490;
 type LigneBrute = { citation: string; valeur: unknown; partie: string; tour: number; type: string; contre?: string[] };
 const lignesDe = (c: Cas) => structuredClone(c.extraction.lignes) as LigneBrute[];
 

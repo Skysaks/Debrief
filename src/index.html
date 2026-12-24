@@ -72,6 +72,10 @@
     <textarea id="compte-rendu" rows="14" aria-label="Message de récapitulation"></textarea>
     <div class="boutons"><button id="copier-cr" class="plein">Copier le message</button><a id="mail-cr" class="bouton" href="mailto:">Ouvrir dans ma messagerie</a></div>
 
+    <h2>La prochaine fois</h2>
+    <p class="aide">Ce que vous aviez demandé devient l'objectif, ce que vous avez signé devient la limite. Vous corrigez dans PARETO.</p>
+    <div class="boutons"><button id="suivante">Préparer la prochaine négociation</button></div>
+
     <h2>À garder pour vous</h2>
     <div class="etiquette"><label>Nom de la négociation<input id="nom" maxlength="90" autocomplete="off"></label><label>Date<input id="date" type="date"></label></div>
     <div class="boutons">
@@ -112,7 +116,7 @@
     <div class="avertissement">
       <h3>Avant d'analyser un vrai appel</h3>
       <p>Une voix, un nom, une phrase sont des données personnelles. Les participants doivent savoir que l'échange est enregistré, transcrit et analysé, pourquoi, combien de temps, et pouvoir s'y opposer. Le masquage ci-dessous réduit le risque sans rendre le texte anonyme au sens du RGPD.</p>
-      <label class="case"><input type="checkbox" id="accord"> <span>Les participants sont informés, ou cette transcription est fictive.</span></label>
+      <label class="case" id="case-accord"><input type="checkbox" id="accord"> <span>Les participants sont informés, ou cette transcription est fictive.</span></label>
     </div>
 
     <details id="bloc-masques"><summary id="resume-masques"></summary>
@@ -134,8 +138,8 @@
       <textarea id="reponse" rows="4" spellcheck="false" placeholder="Collez la réponse ici : l'analyse démarre aussitôt." data-accord></textarea>
     </div>
     <div data-mode="main" class="mode">
-      <p>Le repérage par règles prépare un brouillon à corriger. Sur nos 12 cas fictifs, il a manqué 12 concessions sur 27.</p>
-      <div class="boutons"><button id="regles" class="plein">Préparer un brouillon</button><button id="vide">Partir d'un registre vide</button></div>
+      <p>Immédiat, et rien ne sort de cette page. Sur six échanges fictifs mis à l'écart, les règles ont retrouvé 15 concessions sur 18 et n'en ont inventé aucune. Un vrai appel est moins propre : relisez.</p>
+      <div class="boutons"><button id="regles" class="plein">Voir l'analyse</button><button id="vide">Partir d'un registre vide</button></div>
     </div>
   </div>
 </dialog>

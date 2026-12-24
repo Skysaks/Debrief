@@ -46,7 +46,9 @@ La réponse d'un modèle n'atteint l'interface qu'à travers `verifier.ts`. Règ
 | `csv.ts` | tableaux pour Excel, cellules désamorcées |
 | `pistes.ts` | contreparties à demander : mandat d'abord, usages ensuite |
 | `nego.ts`, `session.ts` | fichiers lus et écrits |
-| `naif.ts` | repérage par expressions régulières : brouillon hors ligne et plancher du banc d'essai |
+| `reperage.ts` | repérage par règles : analyse immédiate hors ligne, et plancher du banc d'essai |
+| `suite.ts` | enjeux de la négociation suivante |
+| `passage.ts` | d'un outil à l'autre, sans fichier |
 | `evaluer.ts`, `cas.ts` | comparaison à la référence |
 | `ui/` | interface, sans framework ; `frise.ts` dessine l'escalier en SVG |
 
@@ -68,9 +70,28 @@ Une ligne ambiguë ne change ni les positions ni les totaux. Un retrait reprend 
 
 ## Reconnaître un fil d'e-mails
 
-Un message commence à un en-tête « De : », à « Le … a écrit : » ou à leurs équivalents anglais, y compris quand la messagerie a coupé la ligne en deux. Les chevrons, signatures et mentions légales sont retirés, puis l'ordre est inversé : le plus récent est en haut. Il faut au moins deux auteurs, sinon le texte est lu comme une transcription. Les douze cas du dépôt, qui sont des transcriptions, ne sont jamais pris pour un fil (testé).
+Un message commence à un en-tête « De : », à « Le … a écrit : » ou à leurs équivalents anglais, y compris quand la messagerie a coupé la ligne en deux. Les chevrons, signatures et mentions légales sont retirés, puis l'ordre est inversé : le plus récent est en haut. Il faut au moins deux auteurs, sinon le texte est lu comme une transcription. Les cas du dépôt, qui sont des transcriptions, ne sont jamais pris pour un fil (testé).
 
 Un .docx est une archive : seul `word/document.xml` est extrait, avec une taille maximale après décompression.
+
+## Repérer sans IA
+
+`reperage.ts` tient la position de chaque partie sur chaque enjeu. L'unité d'un nombre et les mots voisins disent de quel enjeu il s'agit. Ensuite :
+
+- un chiffre qui bouge vers l'autre est une concession, un chiffre qui revient en arrière une reprise ;
+- le chiffre de l'autre accompagné d'un refus (« 40 euros, non ») n'est pas une position ;
+- « si vous…, je… » reste en attente jusqu'à la réponse : concession si l'autre accepte, offre sinon ;
+- un chiffre rapporté (concurrent, an dernier) ne compte pas, et offrir ce qui était « déjà compris » non plus.
+
+La sortie suit le même contrôle que celle d'un modèle.
+
+## D'un outil à l'autre
+
+PARETO, MANDAT et DÉBRIEF en ligne partagent le site `skysaks.github.io`, donc le même stockage. `passage.ts`, identique dans les trois dépôts, y dépose un contenu, change de page, et l'autre outil le lit puis l'efface. Un dépôt vaut cinq minutes et pour un seul destinataire. Rien ne passe par l'adresse de la page, qui se retrouve dans les historiques. Ailleurs, un fichier prend le relais.
+
+## Installable
+
+`scripts/site.mjs` ajoute à la version en ligne un manifeste, des icônes et un cache. Le réseau passe d'abord, donc la dernière version s'affiche toujours ; le cache ne sert que hors ligne. Le fichier de `dist/` n'a pas besoin de tout cela.
 
 ## Cumuler sans tromper
 
@@ -84,8 +105,8 @@ Chaque correction copie le registre dans l'historique, le modifie, puis recalcul
 
 | Fichier | Vérifie |
 |---|---|
-| `reference.test.ts` | les 12 cas : citations de référence valides, totaux posés à part retrouvés |
-| `controle.test.ts` | 302 falsifications rejetées, attribution, nombres, unités, formats, masquage |
+| `reference.test.ts` | les 18 cas : citations de référence valides, totaux posés à part retrouvés |
+| `controle.test.ts` | 490 falsifications rejetées, attribution, nombres, unités, formats, masquage |
 | `nego.test.ts` | mandat PARETO, journal MANDAT avec et sans citations, chaîne complète des trois outils, export et relecture |
 | `autopsie.test.ts` | accord signé, meilleur accord comparé à une seconde énumération, contreparties symboliques |
 | `travail.test.ts` | formats reçus, message sans fuite, habitudes, tableaux, suivi, traitement d'un dossier |

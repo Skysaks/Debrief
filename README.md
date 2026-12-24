@@ -23,6 +23,7 @@ Après une négociation, on se souvient du prix signé. On oublie la formation o
 |---|---|
 | **Comprendre une négociation** | Chaque concession, son coût, sa contrepartie ou son absence, et sa citation |
 | **Écrire le compte rendu** | Un message prêt à envoyer : ce qui est convenu, ce qui reste à confirmer, les prochaines étapes |
+| **Préparer la suivante** | Ce que vous aviez demandé devient l'objectif, ce que vous avez signé devient la limite |
 | **Progresser, ou faire progresser quelqu'un** | Une fiche à imprimer : ce qui a marché, ce qui peut changer, les moments les plus coûteux |
 | **Voir vos habitudes** | Plusieurs négociations côte à côte : ce que vous cédez, sur quoi, et ce qui revient |
 | **Savoir si un meilleur accord existait** | La comparaison de l'accord signé avec tous ceux que votre mandat [PARETO](https://github.com/Skysaks/Pareto) permettait |
@@ -37,12 +38,11 @@ Après une négociation, on se souvient du prix signé. On oublie la formation o
 
 1. **Ouvrez [DÉBRIEF](https://skysaks.github.io/Debrief/)** et parcourez les trois exemples fictifs.
 2. **« Nouvelle analyse »** : collez l'échange ou déposez le fichier. Vérifiez qui vend et qui achète.
-3. **Choisissez comment repérer les concessions** :
-   - *Ollama*, un modèle sur votre machine. Rien ne sort. Demande une installation, voir ci-dessous.
-   - *Copier / coller* : la page masque les noms, vous collez la demande dans l'assistant de votre choix, puis sa réponse ici.
-   - *Sans IA* : la page prépare un brouillon par règles, vous le corrigez. Aucune IA.
+3. **« Voir l'analyse »** : immédiat, sans IA, et rien ne sort de la page.
 4. **Corrigez.** Tout se modifie d'un geste, tout se recalcule, tout s'annule.
-5. **Envoyez le message, gardez l'analyse.**
+5. **Envoyez le message, gardez l'analyse**, et préparez la négociation suivante : vos enjeux partent dans [PARETO](https://github.com/Skysaks/Pareto) en un clic.
+
+Pour un échange long ou embrouillé, un modèle fait le repérage à la place des règles, au choix : *Ollama* sur votre machine, ou *Copier / coller* dans l'assistant que vous voulez, noms masqués. Le contrôle est le même.
 
 Pas à pas, avec les pièges : [docs/GUIDE.md](docs/GUIDE.md).
 
@@ -57,15 +57,16 @@ npm ci && npm run dev      # http://localhost:5173
 
 ```bash
 npm run lot -- appels/ --modele gemma4:12b
-npm run lot -- appels/ --sans-ia           # brouillon par règles, à relire
+npm run lot -- appels/ --sans-ia           # par règles, immédiat, à relire
 ```
 
 ## Pourquoi on peut s'y fier, et jusqu'où
 
 - **L'IA repère, le code vérifie et calcule.** Chaque ligne porte une citation retrouvée mot pour mot dans l'échange, prononcée par la bonne partie. Sinon elle est rejetée et signalée.
 - **Aucune estimation.** Une donnée manque ? La ligne affiche « non chiffrable » et dit laquelle.
-- **302 citations falsifiées sur 302 sont rejetées**, et les totaux des douze cas, posés à la main, sont retrouvés.
-- **Aucun modèle de langage n'a encore été mesuré.** L'environnement de développement n'avait pas accès à Ollama. Les règles sans IA, elles, ne retrouvent que 63 % des concessions sur les cas de réglage et 38 % sur les cas de test : un brouillon, rien de plus. Pour mesurer : `npm run banc -- --modele gemma4:12b`.
+- **490 citations falsifiées sur 490 sont rejetées**, et les totaux des dix-huit cas, posés à la main, sont retrouvés.
+- **Sans IA, les règles ont retrouvé 15 concessions sur 18** sur six échanges fictifs mis à l'écart, sans en inventer aucune. La version précédente en trouvait 9. Ces échanges sont plus propres qu'un vrai appel : relisez toujours.
+- **Aucun modèle de langage n'a encore été mesuré.** L'environnement de développement n'avait pas accès à Ollama. Pour mesurer : `npm run banc -- --modele gemma4:12b`.
 
 ![L'accord signé vaut 23, sous la réserve de 30 ; un accord à 39 était possible](docs/captures/autopsie.png)
 
@@ -85,7 +86,7 @@ Calcul, tableaux et échecs constatés : [docs/METHODE.md](docs/METHODE.md).
 
 ## Données personnelles
 
-- **La page n'enregistre rien.** Sa politique de sécurité n'autorise qu'une adresse : l'Ollama de la machine. Fermer la page efface tout. Les fichiers que vous enregistrez contiennent l'échange complet : rangez-les comme tel.
+- **La page n'enregistre rien.** Sa politique de sécurité n'autorise qu'une adresse : l'Ollama de la machine. Fermer la page efface tout. Seule exception, demandée par vous : passer à PARETO, ou venir du copilote, dépose l'échange dans ce navigateur, le temps d'ouvrir l'autre page, qui l'efface aussitôt. Les fichiers que vous enregistrez contiennent l'échange complet : rangez-les comme tel.
 - **Le masquage est une pseudonymisation.** Le contenu d'une négociation peut suffire à reconnaître une affaire. Un nom peut lui échapper : l'interface liste les mots douteux avant l'envoi. En mode « Copier / coller », le texte masqué part chez l'assistant que vous choisissez.
 - **Avant d'analyser un vrai appel**, informez les participants de l'enregistrement, de la transcription, de l'analyse, de leur but et de leur durée de conservation, et permettez-leur de s'y opposer. Voir la [CNIL](https://www.cnil.fr/fr/lecoute-et-lenregistrement-des-appels-sur-le-lieu-de-travail).
 - **Suivre un salarié** ajoute des obligations : information préalable, consultation des représentants du personnel, finalité et durée définies. La fiche décrit un échange, pas une personne. Elle n'est pas faite pour fonder une évaluation ou une sanction.
@@ -115,7 +116,7 @@ src/
   *.ts                  lecture, masquage, contrôle, unités, calcul, message, fiche, suivi, nego/1
   ui/                   interface de l'analyse et du suivi, sans framework
 dist/                   debrief.html et suivi.html, autonomes
-donnees/                12 échanges fictifs et leur registre de référence, un mandat et un journal
+donnees/                18 échanges fictifs et leur registre de référence, un mandat et un journal
 resultats/              mesures du banc d'essai
 scripts/                build, vérification, lot, extraction, banc d'essai, captures
 tests/                  citations, calcul, formats, message, intégrité, parcours de bout en bout

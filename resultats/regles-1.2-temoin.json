@@ -1,0 +1,245 @@
+{
+  "moteur": "règles sans IA",
+  "lot": "temoin",
+  "date": "2026-12-24",
+  "synthese": {
+    "cas": 6,
+    "global": {
+      "justes": 21,
+      "trop": 3,
+      "manquees": 29
+    },
+    "concessions": {
+      "justes": 9,
+      "trop": 1,
+      "manquees": 9
+    },
+    "proposees": 26,
+    "citationsRejetees": 0,
+    "autresRejets": 0,
+    "valeurs": {
+      "justes": 16,
+      "total": 16
+    },
+    "echanges": {
+      "justes": 5,
+      "total": 9
+    },
+    "coutsExacts": 0,
+    "pannes": 0
+  },
+  "cas": [
+    {
+      "id": "13-nettoyage",
+      "piege": null,
+      "panne": null,
+      "global": {
+        "justes": 3,
+        "trop": 0,
+        "manquees": 5
+      },
+      "concessions": {
+        "justes": 1,
+        "trop": 0,
+        "manquees": 2
+      },
+      "proposees": 4,
+      "citationsRejetees": 0,
+      "autresRejets": 0,
+      "valeurs": {
+        "justes": 2,
+        "total": 2
+      },
+      "echanges": {
+        "justes": 1,
+        "total": 1
+      },
+      "coutExact": false,
+      "erreurs": [
+        "manquée — concession vendeur, tour 5 : « Allez, je les inclus. »",
+        "manquée — offre acheteur, tour 6 : « Nous, c'est 45 jours fin de mois. »",
+        "manquée — offre vendeur, tour 7 : « Nos factures sont à 30 jours. »",
+        "manquée — concession acheteur, tour 8 : « va pour 30 jours si vous démarrez le 2 janvier »",
+        "manquée — contrepartie vendeur, tour 9 : « Le 2 janvier, aucun souci. »"
+      ],
+      "secondes": null
+    },
+    {
+      "id": "14-tournage",
+      "piege": null,
+      "panne": null,
+      "global": {
+        "justes": 4,
+        "trop": 0,
+        "manquees": 4
+      },
+      "concessions": {
+        "justes": 2,
+        "trop": 0,
+        "manquees": 1
+      },
+      "proposees": 4,
+      "citationsRejetees": 0,
+      "autresRejets": 0,
+      "valeurs": {
+        "justes": 2,
+        "total": 2
+      },
+      "echanges": {
+        "justes": 1,
+        "total": 2
+      },
+      "coutExact": false,
+      "erreurs": [
+        "manquée — offre acheteur, tour 2 : « On avait 3 000 en tête. »",
+        "manquée — refus vendeur, tour 3 : « À 3 000, je perds de l'argent. »",
+        "manquée — contrepartie acheteur, tour 4 : « si on vous laisse utiliser le film pour votre promo »",
+        "manquée — concession acheteur, tour 8 : « Marché conclu à 3 500. »"
+      ],
+      "secondes": null
+    },
+    {
+      "id": "15-local",
+      "piege": "proposition conditionnelle refusée",
+      "panne": null,
+      "global": {
+        "justes": 4,
+        "trop": 2,
+        "manquees": 7
+      },
+      "concessions": {
+        "justes": 2,
+        "trop": 1,
+        "manquees": 2
+      },
+      "proposees": 6,
+      "citationsRejetees": 0,
+      "autresRejets": 0,
+      "valeurs": {
+        "justes": 4,
+        "total": 4
+      },
+      "echanges": {
+        "justes": 2,
+        "total": 2
+      },
+      "coutExact": false,
+      "erreurs": [
+        "en trop — concession vendeur, tour 5 : « Si vous vous engagez sur 72 mois, je peux aller jusqu'à 1 740 €. »",
+        "en trop — contrepartie acheteur, tour 8 : « C'est d'accord pour nous à 1 760 €. »",
+        "manquée — offre vendeur, tour 1 : « avec un bail de 36 mois minimum »",
+        "manquée — offre vendeur, tour 5 : « Si vous vous engagez sur 72 mois, je peux aller jusqu'à 1 740 €. »",
+        "manquée — refus acheteur, tour 6 : « 72 mois, c'est trop long pour une jeune société. »",
+        "manquée — contrepartie acheteur, tour 6 : « 48 mois, oui. »",
+        "manquée — concession vendeur, tour 7 : « 1 760 € par mois »",
+        "manquée — concession acheteur, tour 8 : « C'est d'accord pour nous à 1 760 €. »",
+        "manquée — engagement vendeur, tour 9 : « Je vous transmets le projet de bail jeudi. »"
+      ],
+      "secondes": null
+    },
+    {
+      "id": "16-embauche",
+      "piege": null,
+      "panne": null,
+      "global": {
+        "justes": 4,
+        "trop": 0,
+        "manquees": 6
+      },
+      "concessions": {
+        "justes": 2,
+        "trop": 0,
+        "manquees": 2
+      },
+      "proposees": 4,
+      "citationsRejetees": 0,
+      "autresRejets": 0,
+      "valeurs": {
+        "justes": 4,
+        "total": 4
+      },
+      "echanges": {
+        "justes": 0,
+        "total": 2
+      },
+      "coutExact": false,
+      "erreurs": [
+        "manquée — concession acheteur, tour 3 : « Je peux monter à 43 000, pas plus. »",
+        "manquée — offre acheteur, tour 5 : « on a deux jours de télétravail par semaine »",
+        "manquée — offre vendeur, tour 6 : « J'aurais besoin de trois jours. »",
+        "manquée — concession acheteur, tour 7 : « Trois jours, c'est bon. »",
+        "manquée — contrepartie vendeur, tour 10 : « Le 1er février, ça me convient. »",
+        "manquée — engagement acheteur, tour 11 : « Je vous fais suivre la promesse d'embauche demain. »"
+      ],
+      "secondes": null
+    },
+    {
+      "id": "17-flotte",
+      "piege": null,
+      "panne": null,
+      "global": {
+        "justes": 4,
+        "trop": 0,
+        "manquees": 3
+      },
+      "concessions": {
+        "justes": 2,
+        "trop": 0,
+        "manquees": 1
+      },
+      "proposees": 5,
+      "citationsRejetees": 0,
+      "autresRejets": 0,
+      "valeurs": {
+        "justes": 3,
+        "total": 3
+      },
+      "echanges": {
+        "justes": 1,
+        "total": 2
+      },
+      "coutExact": false,
+      "erreurs": [
+        "manquée — offre vendeur, tour 7 : « 800 euros aujourd'hui. »",
+        "manquée — concession vendeur, tour 7 : « Je vous la baisse à 500. »",
+        "manquée — contrepartie acheteur, tour 8 : « je prends 20 véhicules au lieu de 15 »"
+      ],
+      "secondes": null
+    },
+    {
+      "id": "18-brochures",
+      "piege": "fausse concession",
+      "panne": null,
+      "global": {
+        "justes": 2,
+        "trop": 1,
+        "manquees": 4
+      },
+      "concessions": {
+        "justes": 0,
+        "trop": 0,
+        "manquees": 1
+      },
+      "proposees": 3,
+      "citationsRejetees": 0,
+      "autresRejets": 0,
+      "valeurs": {
+        "justes": 1,
+        "total": 1
+      },
+      "echanges": {
+        "justes": 0,
+        "total": 0
+      },
+      "coutExact": false,
+      "erreurs": [
+        "en trop — offre acheteur, tour 2 : « L'an dernier, vous m'aviez fait 1 900 euros. »",
+        "manquée — refus vendeur, tour 3 : « Je reste à 2 100 euros. »",
+        "manquée — offre acheteur, tour 6 : « Moi, je règle à 60 jours. »",
+        "manquée — concession acheteur, tour 8 : « Bon, très bien, 30 jours. »",
+        "manquée — engagement acheteur, tour 10 : « Je vous la renvoie le jour même. »"
+      ],
+      "secondes": null
+    }
+  ]
+}
