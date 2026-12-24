@@ -1,189 +1,129 @@
-# DÉBRIEF — l'autopsie d'une négociation
+# DÉBRIEF — ce que vous avez cédé, quand, et contre quoi
 
 [![CI](https://github.com/Skysaks/Debrief/actions/workflows/ci.yml/badge.svg)](https://github.com/Skysaks/Debrief/actions/workflows/ci.yml)
 
-> **EN** — A post-mortem for negotiations: a transcript goes in, a concession ledger comes out — who gave up what, when, in exchange for what, at what cost. AI spots, code checks every quote and does all the maths. Full English version: [README.en.md](README.en.md).
+> **EN** — A post-mortem for negotiations: a transcript, an email thread or a chat goes in; a concession ledger comes out, with a proven quote on every line, a recap to send and a coaching sheet. AI spots, code checks and does all the maths. Full English version: [README.en.md](README.en.md).
 
-**Démonstration** : [skysaks.github.io/Debrief](https://skysaks.github.io/Debrief/) · fichier autonome : [`dist/debrief.html`](dist/debrief.html) (à télécharger et ouvrir, hors ligne, sans installation).
+| | |
+|---|---|
+| **[Analyser un échange](https://skysaks.github.io/Debrief/)** | Fichier autonome : [`dist/debrief.html`](dist/debrief.html), à télécharger et ouvrir hors ligne |
+| **[Suivre plusieurs négociations](https://skysaks.github.io/Debrief/suivi.html)** | Ce qui revient d'une affaire à l'autre. Fichier : [`dist/suivi.html`](dist/suivi.html) |
+
+**[Guide d'utilisation](docs/GUIDE.md)** · [Méthode, résultats et échecs](docs/METHODE.md) · [Journal des modifications](CHANGELOG.md)
 
 ![DÉBRIEF sur ordinateur : 12 480 € cédés, dont 9 600 € sans contrepartie, et la frise en escalier](docs/captures/index-bureau.png)
 
 > © 2026 Florian Iglesias — Tous droits réservés. Dépôt public à titre de portfolio uniquement : aucune licence n'est concédée. Voir [LICENSE](LICENSE).
 
-## Le principe
+## À quoi ça sert
 
-Les outils d'analyse d'appels notent le vendeur. DÉBRIEF chiffre ce qui a été cédé sans contrepartie, et refuse d'afficher ce qu'il ne peut pas prouver.
+Après une négociation, on se souvient du prix signé. On oublie la formation offerte au onzième échange, et les deux remises accordées de suite. DÉBRIEF les retrouve, les chiffre et cite la phrase.
 
-- **L'IA repère, le code vérifie et calcule.** Chaque ligne doit porter une citation retrouvée mot pour mot dans la transcription, prononcée par la bonne partie. Sinon elle est rejetée et signalée.
-- **Aucune estimation.** Une donnée manque ? La ligne affiche « non chiffrable » et dit laquelle.
-- **Un meilleur accord existait-il ?** Avec un mandat [PARETO](https://github.com/Skysaks/Pareto), l'outil compare l'accord signé à tous ceux qui étaient permis.
-- **Tout se corrige en un geste**, avec recalcul immédiat et annulation.
-
-| Ordinateur | Téléphone |
+| Vous voulez | Vous obtenez |
 |---|---|
-| ![Le registre et la transcription côte à côte](docs/captures/registre.png) | <img src="docs/captures/index-mobile.png" alt="DÉBRIEF sur téléphone" width="260"> |
+| **Comprendre une négociation** | Chaque concession, son coût, sa contrepartie ou son absence, et sa citation |
+| **Écrire le compte rendu** | Un message prêt à envoyer : ce qui est convenu, ce qui reste à confirmer, les prochaines étapes |
+| **Progresser, ou faire progresser quelqu'un** | Une fiche à imprimer : ce qui a marché, ce qui peut changer, les moments les plus coûteux |
+| **Voir vos habitudes** | Plusieurs négociations côte à côte : ce que vous cédez, sur quoi, et ce qui revient |
+| **Savoir si un meilleur accord existait** | La comparaison de l'accord signé avec tous ceux que votre mandat [PARETO](https://github.com/Skysaks/Pareto) permettait |
 
-![L'accord signé vaut 23, sous la réserve de 30 ; un accord à 39 était possible](docs/captures/autopsie.png)
+**Ce qu'il accepte** : transcription Teams ou Google Meet (.docx, .vtt), fil d'e-mails collé ou .eml, discussion WhatsApp exportée, .srt, texte simple, journal [MANDAT](https://github.com/Skysaks/Mandat).
 
-## Essayer
+| Le message à envoyer | Le suivi |
+|---|---|
+| ![Message de récapitulation, sans aucun coût](docs/captures/message.png) | ![Huit négociations fictives côte à côte](docs/captures/suivi-bureau.png) |
 
-La démonstration contient trois négociations fictives. Les exemples, la saisie manuelle et tous les calculs fonctionnent hors ligne.
+## Commencer en trois minutes
 
-Pour l'extraction par un modèle local, avec [Ollama](https://ollama.com) :
+1. **Ouvrez [DÉBRIEF](https://skysaks.github.io/Debrief/)** et parcourez les trois exemples fictifs.
+2. **« Nouvelle analyse »** : collez l'échange ou déposez le fichier. Vérifiez qui vend et qui achète.
+3. **Choisissez comment repérer les concessions** :
+   - *Ollama*, un modèle sur votre machine. Rien ne sort. Demande une installation, voir ci-dessous.
+   - *Copier / coller* : la page masque les noms, vous collez la demande dans l'assistant de votre choix, puis sa réponse ici.
+   - *Sans IA* : la page prépare un brouillon par règles, vous le corrigez. Aucune IA.
+4. **Corrigez.** Tout se modifie d'un geste, tout se recalcule, tout s'annule.
+5. **Envoyez le message, gardez l'analyse.**
+
+Pas à pas, avec les pièges : [docs/GUIDE.md](docs/GUIDE.md).
+
+**Avec un modèle local** ([Ollama](https://ollama.com)), depuis ce dépôt :
 
 ```bash
 ollama pull gemma4:12b     # 8 Go ; gemma4:e4b (6,6 Go) si le Mac sature
-npm ci
-npm run dev                # http://localhost:5173
+npm ci && npm run dev      # http://localhost:5173
 ```
 
-La version en ligne ne peut pas joindre Ollama. Le mode « Copier / coller » y prépare le prompt masqué et accepte la réponse de n'importe quel assistant, sans clé API.
-
-En ligne de commande : `npm run extraire -- appel.txt --modele gemma4:12b`
-
-## Comment ça marche
-
-| Étape | Qui | Fichier |
-| --- | --- | --- |
-| Lire la transcription (texte, WebVTT, SRT), attribuer les rôles | code | `src/texte.ts` |
-| Masquer noms, e-mails, téléphones, comptes, adresses | code | `src/anonymiser.ts` |
-| Repérer offres, concessions, contreparties, refus, engagements, retraits | modèle | `src/prompt.ts` |
-| Contrôler citations, auteurs et nombres | code | `src/verifier.ts` |
-| Vérifier que les unités se réduisent à des euros | code | `src/unites.ts` |
-| Calculer coûts, reprises, part sans contrepartie, vitesse, taille | code | `src/calcul.ts` |
-| Proposer une contrepartie qui aurait pu être demandée | règles | `src/pistes.ts` |
-| Comparer l'accord signé aux accords permis par le mandat | code | `src/autopsie.ts` |
-
-**Le contrôle des citations.** Seules les différences de saisie sont tolérées : forme des apostrophes, guillemets et tirets, nombre d'espaces. Casse, accents, ponctuation et mots doivent être identiques. Le texte affiché est découpé dans la transcription, jamais recopié depuis la réponse du modèle. Un nombre absent de la citation est effacé.
-
-**Le coût d'une concession.** Écart avec la position précédente de la même partie, multiplié par des facteurs cités ou saisis : 3 € × 120 licences × 12 mois = 4 320 €. Si le produit ne donne pas des euros, il n'y a pas de montant.
-
-**Un retour en arrière** reprend d'abord la dernière concession faite sur le même enjeu.
-
-**La valeur d'une contrepartie.** Ce qui a été obtenu est compté dans la même unité que ce qui a été cédé : en points si un mandat le permet, sinon en euros. Sous un quart de la valeur cédée, la contrepartie est signalée comme symbolique.
-
-**L'autopsie de l'accord.** Chaque terme signé est lu dans l'échange, avec sa citation, ou saisi. Le code énumère ensuite tous les accords que le mandat autorisait et garde ceux qui valaient mieux pour vous sans valoir moins pour l'autre. Comme les priorités de l'autre sont une estimation, chaque candidat est rejoué sur 200 variantes de ces priorités : l'outil retient celui dont le gain résiste le mieux, et affiche dans quelle part des variantes il lui convenait encore.
-
-## Résultats
-
-### Extraction
-
-Douze transcriptions fictives, chacune avec un registre de référence. Huit servent au réglage, quatre sont restées à l'écart jusqu'au test final.
-
-| Moteur | Lot | Précision, concessions | Rappel, concessions | Précision, toutes lignes | Rappel, toutes lignes | Citations rejetées | Coûts exacts |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Règles sans IA | réglage (8) | 86 % (12/14) | 63 % (12/19) | 89 % | 69 % | 0 % | 1 cas sur 8 |
-| Règles sans IA | test (4) | 75 % (3/4) | 38 % (3/8) | 88 % | 54 % | 0 % | 1 cas sur 4 |
-| `gemma4:12b` | les deux | **non mesuré** | | | | | |
-
-**Aucun modèle de langage n'a encore été mesuré.** L'environnement de développement n'avait pas accès à Ollama. Les règles sans IA sont le plancher : un modèle qui ne les dépasse pas ne sert à rien. Leur 0 % de citations rejetées ne prouve rien, puisqu'elles recopient la transcription. Pour remplir la ligne manquante :
+**Un dossier entier d'un coup** : une analyse, un registre Excel et un message par échange, plus un tableau de suivi.
 
 ```bash
-npm ci
-npm run banc -- --modele gemma4:12b               # réglage, à répéter
-npm run banc -- --modele gemma4:12b --lot test    # une seule fois, prompt figé
+npm run lot -- appels/ --modele gemma4:12b
+npm run lot -- appels/ --sans-ia           # brouillon par règles, à relire
 ```
 
-Le détail, erreur par erreur, est écrit dans `resultats/`. Une concession ambiguë prise pour ferme compte comme une erreur. Les lectures défendables, listées dans chaque cas avant tout essai (`toleres`), ne comptent ni pour ni contre.
+## Pourquoi on peut s'y fier, et jusqu'où
 
-### Contrôle et calcul
+- **L'IA repère, le code vérifie et calcule.** Chaque ligne porte une citation retrouvée mot pour mot dans l'échange, prononcée par la bonne partie. Sinon elle est rejetée et signalée.
+- **Aucune estimation.** Une donnée manque ? La ligne affiche « non chiffrable » et dit laquelle.
+- **302 citations falsifiées sur 302 sont rejetées**, et les totaux des douze cas, posés à la main, sont retrouvés.
+- **Aucun modèle de langage n'a encore été mesuré.** L'environnement de développement n'avait pas accès à Ollama. Les règles sans IA, elles, ne retrouvent que 63 % des concessions sur les cas de réglage et 38 % sur les cas de test : un brouillon, rien de plus. Pour mesurer : `npm run banc -- --modele gemma4:12b`.
 
-| Vérification | Résultat |
-| --- | --- |
-| Citations de référence falsifiées (mot altéré, supprimé, ajouté, nombre changé) | 302 rejetées sur 302 |
-| Lignes attribuées à la mauvaise partie | toutes rejetées |
-| Totaux des 12 cas, posés sans passer par le code | 12 retrouvés sur 12 |
-| Meilleur accord, comparé à une énumération écrite à part | même liste d'accords permis, mêmes valeurs |
-| Chaîne complète : mandat PARETO, négocié par MANDAT, relu ici | termes signés retrouvés |
+![L'accord signé vaut 23, sous la réserve de 30 ; un accord à 39 était possible](docs/captures/autopsie.png)
 
-`npm test` rejoue tout.
-
-## Échecs constatés
-
-Ceux des règles sans IA, sur les cas pièges :
-
-- **Fausse concession** : « je vous offre le déplacement », déjà compris dans le prix, est compté comme un cadeau (cas 04), et les places de gala aussi (cas 09).
-- **Concession implicite** : « On fera comme vous avez l'habitude » (05) et « Alors on fera pareil » (10) passent inaperçus.
-- **Retour en arrière** : « Je ne peux pas maintenir 8 800, on repart sur 9 200 » est lu comme un refus (10).
-- **Coûts** : presque toujours faux, car les règles ne relèvent ni quantités ni durées.
-
-Un bug trouvé par les totaux de référence : la part restante après une reprise était arrondie avant multiplication, d'où 979,9998 € au lieu de 980 €. Corrigé.
+Calcul, tableaux et échecs constatés : [docs/METHODE.md](docs/METHODE.md).
 
 ## Limites
 
-- **Des transcriptions fictives sont plus propres que de vrais appels.** Pas d'hésitations, de coupures, de paroles superposées ni d'erreurs de reconnaissance vocale. Attendez-vous à de moins bons résultats sur du réel.
-- **Douze cas, c'est peu.** Sur le lot de test, une seule concession change le rappel de 12 points.
-- **Même source pour les cas, le prompt et les règles.** Le lot de test est donc moins indépendant qu'il ne le paraît. Une relecture des registres par une seconde personne manque encore.
+- **Des échanges fictifs sont plus propres que de vrais appels.** Pas d'hésitations, de coupures ni d'erreurs de reconnaissance vocale. Attendez-vous à de moins bons résultats sur du réel. Les fils d'e-mails et discussions ont été testés sur des exemples écrits pour ces tests.
 - **Une citation exacte ne prouve pas l'interprétation.** Le contrôle garantit que la phrase existe et qui l'a dite, pas qu'il s'agit d'une concession. D'où la correction manuelle.
-- **Le coût n'est pas une perte de marge.** Il part de la position d'ouverture : ouvrir plus haut gonfle les montants cédés.
-- **Les coûts se calculent un par un.** Si le volume change en cours de route, le total peut s'écarter du contrat final.
-- **Le lien concession / contrepartie reste binaire dans les totaux.** Une contrepartie symbolique sort encore une concession du « sans contrepartie », mais elle est signalée dès que sa valeur est calculable.
-- **« Un meilleur accord existait » ne veut pas dire « il aurait été accepté ».** Le calcul repose sur votre mandat et sur une estimation de l'autre. Sans estimation dans le mandat, l'outil n'annonce rien.
-- **Les pistes sont des usages de négociation**, pas des prédictions.
-- **Longueur** : environ 26 000 caractères en local, soit une demi-heure d'échange. Au-delà, l'outil refuse plutôt que de tronquer.
+- **Le coût n'est pas une perte de marge.** Il part de la position d'ouverture : ouvrir plus haut gonfle les montants cédés. Comparez-vous à vous-même, pas à un collègue qui ouvre autrement.
+- **« Un meilleur accord existait » ne veut pas dire « il aurait été accepté ».** Le calcul repose sur votre mandat et sur une estimation de l'autre. Sans estimation, l'outil n'annonce rien.
+- **Les pistes et les habitudes sont des usages de négociation**, pas des prédictions, ni une note.
+- **Le message peut oublier un terme** que l'analyse n'a pas relevé. Relisez-le avant de l'envoyer.
+- **Longueur** : environ 26 000 caractères avec un modèle local, soit une demi-heure d'échange. Au-delà, l'outil refuse plutôt que de tronquer.
 - **Euros uniquement.**
 - **Tests automatiques sur Chromium** (bureau et mobile émulé) ; Safari et Firefox ne sont pas couverts par la CI.
 
-## Données et RGPD
+## Données personnelles
 
-- Aucun vrai appel dans ce dépôt ni dans la démo. `.gitignore` écarte les fichiers de transcription.
-- La page n'enregistre rien. Sa politique de sécurité n'autorise qu'une adresse : l'Ollama de la machine.
-- Le masquage est une **pseudonymisation**. Le contenu d'une négociation peut suffire à reconnaître une affaire : le texte masqué reste une donnée personnelle.
-- Il repose sur des règles : un nom en début de phrase peut lui échapper. L'interface liste les mots douteux avant l'envoi.
-- En mode « Copier / coller », la transcription masquée part chez l'assistant que vous choisissez.
-- **Avant d'analyser un vrai appel**, informez les participants de l'enregistrement, de la transcription, de l'analyse, de leur but et de leur durée de conservation, et permettez-leur de s'y opposer. En entreprise, les représentants du personnel sont consultés avant. Voir la [CNIL](https://www.cnil.fr/fr/lecoute-et-lenregistrement-des-appels-sur-le-lieu-de-travail). Ce rappel n'est pas un avis juridique.
+- **La page n'enregistre rien.** Sa politique de sécurité n'autorise qu'une adresse : l'Ollama de la machine. Fermer la page efface tout. Les fichiers que vous enregistrez contiennent l'échange complet : rangez-les comme tel.
+- **Le masquage est une pseudonymisation.** Le contenu d'une négociation peut suffire à reconnaître une affaire. Un nom peut lui échapper : l'interface liste les mots douteux avant l'envoi. En mode « Copier / coller », le texte masqué part chez l'assistant que vous choisissez.
+- **Avant d'analyser un vrai appel**, informez les participants de l'enregistrement, de la transcription, de l'analyse, de leur but et de leur durée de conservation, et permettez-leur de s'y opposer. Voir la [CNIL](https://www.cnil.fr/fr/lecoute-et-lenregistrement-des-appels-sur-le-lieu-de-travail).
+- **Suivre un salarié** ajoute des obligations : information préalable, consultation des représentants du personnel, finalité et durée définies. La fiche décrit un échange, pas une personne. Elle n'est pas faite pour fonder une évaluation ou une sanction.
 
-## Format nego/1
+Aucun vrai échange ne figure dans ce dépôt ni dans la démonstration. Ces rappels ne sont pas un avis juridique. Signalement des failles : [SECURITY.md](SECURITY.md).
 
-DÉBRIEF lit et écrit le format commun à MANDAT (agent de négociation) et PARETO (concepteur d'offres), sans clé ajoutée.
-
-- Un **mandat PARETO** ajoute un coût en points d'utilité, les dépassements de limites, les contreparties que le mandat exigeait et l'autopsie de l'accord.
-- Un **journal MANDAT** devient un registre. Depuis la version 1.1, MANDAT y joint ses propres messages. Dans un journal plus ancien, collez aussi la transcription : le code y retrouve les phrases, sinon ces lignes sont rejetées.
-
-La lecture retenue, point par point, et ce que le format ne transporte pas : [docs/FORMAT.md](docs/FORMAT.md).
-
-## Hypothèses retenues
-
-- Une proposition « si vous…, je… » acceptée est une concession ; refusée, elle reste une offre.
-- Accepter un chiffre moins bon que sa dernière position est une concession.
-- Les trois moments les plus coûteux incluent les concessions échangées.
-- Un mois vaut un douzième d'année, un jour 1/365.
-
-## Construire et tester
+## Développement
 
 Node 22.18 ou plus (voir `.nvmrc`). Aucune dépendance d'exécution ; TypeScript, esbuild et Playwright ne servent qu'au développement.
 
 ```bash
 npm ci
 npm run dev        # http://localhost:5173, reconstruit à chaque modification de src/
-npm run build      # src/ → dist/debrief.html (fichier unique, police embarquée)
+npm run build      # src/ → dist/debrief.html et dist/suivi.html, autonomes
 npm run verify     # aucune ressource externe, budget de taille, aucune donnée personnelle
-npm test           # typage, citations, calcul, format, parcours bureau et mobile
+npm test           # typage, citations, calcul, formats, message, suivi, parcours bureau et mobile
+npm run extraire -- appel.docx   # un échange, registre en Markdown
+npm run lot -- appels/           # un dossier entier
 npm run banc       # banc d'essai ; --modele et --lot en option
 npm run captures   # régénère docs/captures/
 ```
 
 La CI rejoue tout à chaque push, banc d'essai excepté : `dist/` doit correspondre exactement aux sources, sinon elle échoue.
 
-## Structure du dépôt
-
 ```
 src/
-  index.html            gabarit : en-tête, coquille de l'interface, feuilles et point d'entrée
-  *.ts                  lecture, masquage, contrôle, unités, calcul, pistes, nego/1
-  ui/                   interface, sans framework
-  styles/ fonts/        feuilles de style, police Inter (woff2, sous-ensemble latin)
-dist/debrief.html       fichier construit, autonome
-donnees/cas/            12 transcriptions fictives et leur registre de référence
-donnees/nego/           un mandat et un journal fictifs
+  *.ts                  lecture, masquage, contrôle, unités, calcul, message, fiche, suivi, nego/1
+  ui/                   interface de l'analyse et du suivi, sans framework
+dist/                   debrief.html et suivi.html, autonomes
+donnees/                12 échanges fictifs et leur registre de référence, un mandat et un journal
 resultats/              mesures du banc d'essai
-scripts/                build, vérification, serveur, captures, site GitHub Pages, banc d'essai
-tests/                  citations, calcul, format, intégrité du build, parcours de bout en bout
-docs/                   architecture, format, captures, licence de la police
+scripts/                build, vérification, lot, extraction, banc d'essai, captures
+tests/                  citations, calcul, formats, message, intégrité, parcours de bout en bout
+docs/                   guide, méthode, architecture, format
 ```
 
-Détail des modules et du calcul : [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+Architecture : [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Format commun aux trois outils : [docs/FORMAT.md](docs/FORMAT.md). Contributions : [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 
-© 2026 Florian Iglesias — Tous droits réservés / All rights reserved ([LICENSE](LICENSE)). La police Inter reste sous SIL Open Font License 1.1 ([docs/licences/](docs/licences/)). Signalement des failles : [SECURITY.md](SECURITY.md). Contributions : [CONTRIBUTING.md](CONTRIBUTING.md).
+© 2026 Florian Iglesias — Tous droits réservés / All rights reserved ([LICENSE](LICENSE)). La police Inter reste sous SIL Open Font License 1.1 ([docs/licences/](docs/licences/)).

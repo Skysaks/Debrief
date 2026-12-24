@@ -1,15 +1,17 @@
 # Architecture
 
-DÉBRIEF est une application monopage en TypeScript, sans dépendance d'exécution, livrée en un seul fichier HTML.
+DÉBRIEF est une application en TypeScript, sans dépendance d'exécution, livrée en deux fichiers HTML autonomes : l'analyse et le suivi.
 
 ## De `src/` à `dist/`
 
 ```
 src/index.html ──┐
-src/styles/*.css ├─ scripts/build.mjs ──► dist/debrief.html (≈ 230 Ko, autonome)
+src/styles/*.css ├─ scripts/build.mjs ──► dist/debrief.html (≈ 250 Ko, autonome)
 src/fonts/*.woff2┤     • <link rel="stylesheet"> → <style> (police → data:font/woff2)
 src/ui/app.ts ───┘     • <script src> → modules assemblés par esbuild, non minifiés
 ```
+
+Une seconde page, `src/suivi.html` et `src/ui/suivi.ts`, donne `dist/suivi.html` par le même chemin. Elle partage le calcul, pas l'interface.
 
 - `npm run build -- --check` reconstruit en mémoire et compare octet par octet avec `dist/` ; la CI échoue au moindre écart.
 - `scripts/lib.mjs` porte aussi les contrôles : ressources externes et données personnelles.
@@ -29,6 +31,7 @@ La réponse d'un modèle n'atteint l'interface qu'à travers `verifier.ts`. Règ
 | Fichier | Rôle |
 |---|---|
 | `types.ts` | vocabulaire commun, dont le format nego/1 |
+| `formats.ts` | fils d'e-mails, WhatsApp, .docx, .eml ; tout finit en transcription ordinaire |
 | `texte.ts` | lecture des transcriptions, rôles, recherche d'une citation |
 | `nombres.ts` | nombres en chiffres et en toutes lettres |
 | `anonymiser.ts` | un jeton par forme écrite, pour un retour exact |
@@ -37,6 +40,10 @@ La réponse d'un modèle n'atteint l'interface qu'à travers `verifier.ts`. Règ
 | `unites.ts` | analyse dimensionnelle : le produit doit donner des euros |
 | `calcul.ts` | positions, écarts, reprises, bilans, rythme, points du mandat |
 | `autopsie.ts` | accord signé, énumération des accords permis, meilleur accord et sa solidité |
+| `compte-rendu.ts` | message à l'autre partie ; son type ne contient ni coût ni analyse |
+| `habitudes.ts`, `fiche.ts` | constats par règles, fiche de progression sans script |
+| `suivi.ts` | résumé d'une analyse et cumul de plusieurs |
+| `csv.ts` | tableaux pour Excel, cellules désamorcées |
 | `pistes.ts` | contreparties à demander : mandat d'abord, usages ensuite |
 | `nego.ts`, `session.ts` | fichiers lus et écrits |
 | `naif.ts` | repérage par expressions régulières : brouillon hors ligne et plancher du banc d'essai |
@@ -59,6 +66,16 @@ Une ligne ambiguë ne change ni les positions ni les totaux. Un retrait reprend 
 3. Le tri : au moins 2 points de mieux pour moi, au-dessus de ma réserve, et pas moins pour l'autre.
 4. La solidité : 200 variantes des priorités de l'autre, chacune multipliée ou divisée au hasard (écart type de 0,6 en logarithme, graine fixe). L'accord retenu maximise gain × part des variantes où il lui convient encore. Le facteur 0,6 est un choix de conception, pas une mesure.
 
+## Reconnaître un fil d'e-mails
+
+Un message commence à un en-tête « De : », à « Le … a écrit : » ou à leurs équivalents anglais, y compris quand la messagerie a coupé la ligne en deux. Les chevrons, signatures et mentions légales sont retirés, puis l'ordre est inversé : le plus récent est en haut. Il faut au moins deux auteurs, sinon le texte est lu comme une transcription. Les douze cas du dépôt, qui sont des transcriptions, ne sont jamais pris pour un fil (testé).
+
+Un .docx est une archive : seul `word/document.xml` est extrait, avec une taille maximale après décompression.
+
+## Cumuler sans tromper
+
+Un total n'additionne que des concessions chiffrées, et l'écran compte à côté celles qui ne le sont pas. Une habitude se compte en nombre de négociations, pas en nombre de lignes : une affaire bavarde ne pèse pas plus qu'une autre.
+
 ## Corriger
 
 Chaque correction copie le registre dans l'historique, le modifie, puis recalcule tout. Le registre est petit : aucun calcul incrémental n'est nécessaire.
@@ -71,6 +88,7 @@ Chaque correction copie le registre dans l'historique, le modifie, puis recalcul
 | `controle.test.ts` | 302 falsifications rejetées, attribution, nombres, unités, formats, masquage |
 | `nego.test.ts` | mandat PARETO, journal MANDAT avec et sans citations, chaîne complète des trois outils, export et relecture |
 | `autopsie.test.ts` | accord signé, meilleur accord comparé à une seconde énumération, contreparties symboliques |
+| `travail.test.ts` | formats reçus, message sans fuite, habitudes, tableaux, suivi, traitement d'un dossier |
 | `ollama.test.ts` | échange avec un faux serveur, erreurs |
 | `build.test.mjs` | `dist/` à jour, autonome, complet, sans trace personnelle |
 | `e2e/` | parcours réels sur le fichier construit, en 1440 × 900 et en 390 × 844 tactile |

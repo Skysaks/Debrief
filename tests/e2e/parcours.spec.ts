@@ -126,3 +126,40 @@ test("l'accord signé face au mandat : terme corrigé, recalcul, retour à ce qu
   await page.click("[data-exemple='03-transport']");
   await expect(page.locator("#bloc-autopsie")).toBeHidden();
 });
+
+test("un fil d'e-mails collé donne une analyse, un message à envoyer et une fiche", async ({ page }) => {
+  await page.goto(PAGE);
+  await expect(page.locator("#compte-rendu")).toHaveValue(/Ce dont nous avons convenu/);
+  await page.click("[data-langue=en]");
+  await expect(page.locator("#compte-rendu")).toHaveValue(/What we agreed/);
+  await page.click("#nouvelle");
+  await page.fill("#source", "D'accord, je signe à 38 euros par licence.\n\nJulien\n\nLe mar. 3 mars 2026 à 10:12, Camille Roux <camille@orvane.example> a écrit :\n\n> Je peux descendre à 40 euros par licence.\n");
+  await expect(page.locator("#format")).toContainText("Fil d'e-mails reconnu");
+  await page.goto(PAGE);
+  await page.fill("#nom", "Orvane, renouvellement");
+  await page.press("#nom", "Tab");
+  const attente = page.waitForEvent("download");
+  await page.click("[data-export=fiche]");
+  const f = await attente;
+  expect(f.suggestedFilename()).toBe("orvane-renouvellement-progression.html");
+  await page.goto("about:blank");
+  await page.setContent(readFileSync((await f.path())!, "utf8"));
+  await expect(page.locator("h1")).toContainText("sans rien en retour");
+});
+
+test("une analyse enregistrée s'ouvre dans le suivi, avec sa date", async ({ page }) => {
+  await page.goto(PAGE);
+  await page.fill("#date", "2026-12-24");
+  const attente = page.waitForEvent("download");
+  await page.click("[data-export=session]");
+  const f = await (await attente).path();
+  await page.goto(PAGE.replace("debrief.html", "suivi.html"));
+  await expect(page.locator(".ligne-nego")).toHaveCount(8);
+  await page.setInputFiles("#fichiers", [{ name: "licences.json", mimeType: "application/json", buffer: readFileSync(f) }, { name: "autre.json", mimeType: "application/json", buffer: Buffer.from("{}") }]);
+  await expect(page.locator(".ligne-nego")).toHaveCount(1);
+  await expect(page.locator(".ligne-nego")).toContainText("24 déc. 2026");
+  await expect(page.locator("#erreur")).toContainText("autre.json");
+  expect((await page.locator("#titre").innerText()).replace(/\u00a0/g, " ")).toBe("12 480 € cédés, dont 77 % sans rien en retour.");
+  await page.click("[data-oter]");
+  await expect(page.locator(".ligne-nego")).toHaveCount(0);
+});

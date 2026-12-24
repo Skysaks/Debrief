@@ -2,6 +2,19 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions datées.
 
+## [1.2.0] — 2026-12-24
+
+### Ajouté
+
+- Fils d'e-mails, discussions WhatsApp, fichiers .docx (Teams, Google Meet) et .eml, reconnus sans réglage.
+- Message de récapitulation à envoyer à l'autre partie, en français ou en anglais, sans aucun coût ni commentaire.
+- Fiche de progression à imprimer : habitudes relevées par des règles lisibles, citations, moments les plus coûteux.
+- Page de suivi : plusieurs analyses côte à côte, ce qui revient, sur quoi l'on cède, par personne et par côté.
+- Registre et suivi pour Excel.
+- `npm run lot` : un dossier entier, avec reprise.
+- Nom et date enregistrés avec l'analyse. Les fichiers antérieurs s'ouvrent toujours.
+- Guide d'utilisation, et méthode séparée du README.
+
 ## [1.1.0] — 2026-12-24
 
 ### Ajouté

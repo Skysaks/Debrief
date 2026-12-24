@@ -25,6 +25,17 @@ prive/
 *.txt
 !docs/licences/*.txt
 *.vtt
+*.docx
+*.eml
 *.srt
 analyse-debrief*.json
 debrief-nego1*.json
+
+# Analyses et exports : ils contiennent l'échange
+*.debrief.json
+*registre.csv
+*.message.txt
+suivi*.csv
+*-progression.html
+/appels/
+/analyses/

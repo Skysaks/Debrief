@@ -26,3 +26,12 @@ svg .montant { fill: var(--encre); font-size: 16px; font-weight: 620; } svg .mon
 .moment .piste { background: var(--plan); border-radius: 14px; padding: 12px 14px; font-size: 15px; margin-top: auto; }
 .moment .piste small, .moment > small { color: var(--doux); font-size: 13px; display: block; }
 
+
+.sorties h2:not(:first-child) { margin-top: clamp(40px, 6vw, 64px); }
+.sorties > * + * { margin-top: 14px; } .sorties .tete { flex-wrap: wrap; }
+#compte-rendu { padding: 18px 20px; border-radius: 16px; background: var(--plan); border-color: transparent; }
+a.bouton { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 22px; background: var(--plan); font-weight: 550; font-size: 15px; text-decoration: none; color: inherit; }
+.etiquette { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 12px; } .etiquette label { display: grid; gap: 5px; font-size: 14px; color: var(--doux); } .etiquette input { color: var(--encre); }
+.lien-barre { color: inherit; font-weight: 550; font-size: 15px; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; padding: 0 4px; }
+.aide a { color: inherit; }
+@media (max-width: 760px) { .etiquette { grid-template-columns: 1fr; } .sorties .boutons a.bouton { flex: 1 1 100%; } .barre .lien-barre { margin-left: auto; } .barre .lien-barre + #nouvelle { margin-left: 0; } }

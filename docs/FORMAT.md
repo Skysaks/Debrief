@@ -36,6 +36,6 @@ DÉBRIEF lit et écrit le format commun à MANDAT et PARETO, sans clé ajoutée.
 2. Le lien, coup par coup, entre une concession et sa contrepartie.
 3. Le caractère ambigu d'une ligne : les lignes ambiguës ne sont pas exportées.
 
-« Enregistrer l'analyse » produit un fichier propre à DÉBRIEF (`debrief/1`) qui garde tout. Chaque citation y est revérifiée à l'ouverture.
+« Enregistrer l'analyse » produit un fichier propre à DÉBRIEF (`debrief/1`) qui garde tout, avec le nom et, depuis la 1.2, la date facultative (`AAAA-MM-JJ`). Chaque citation y est revérifiée à l'ouverture.
 
 Exemples fictifs : [`donnees/nego/`](../donnees/nego).

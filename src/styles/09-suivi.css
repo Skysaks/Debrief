@@ -1,0 +1,19 @@
+.suivi .pousse { flex: 1; }
+.suivi .bloc, .suivi .paire { margin-top: clamp(44px, 6vw, 76px); }
+.suivi #qui { width: auto; border-radius: 22px; background: var(--plan); border-color: transparent; min-height: 44px; padding-inline: 14px; }
+.suivi #erreur { background: var(--cede-fond); border-radius: 12px; padding: 12px 14px; margin-top: 24px; }
+.suivi .legende { margin: 8px 0 14px; } .suivi .legende i { width: 14px; height: 14px; border-radius: 3px; } .suivi i.libre { background: var(--cede); } .suivi i.echange { background: var(--echange); }
+.ligne-nego { display: grid; grid-template-columns: minmax(150px, 1.1fr) minmax(0, 2.4fr) 118px 40px; gap: 6px 20px; align-items: center; padding: 13px 0; border-top: 1px solid var(--trait); }
+.ligne-nego h3 { overflow-wrap: anywhere; } .ligne-nego small { color: var(--doux); font-size: 13px; display: block; line-height: 1.4; }
+.barre-cout { display: flex; gap: 2px; height: 20px; } .barre-cout i { display: block; min-width: 3px; border-radius: 3px; }
+.ligne-nego .somme { text-align: right; font-weight: 640; font-size: 17px; letter-spacing: -.01em; } .ligne-nego .somme small { font-weight: 400; letter-spacing: 0; }
+.ligne-nego button { width: 40px; padding: 0; background: none; color: var(--doux); }
+.paire { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 64px; }
+.constat { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 12px 0; border-top: 1px solid var(--trait); align-items: baseline; } .paire h2 { margin-bottom: 14px; }
+.constat b { font-weight: 620; } .constat span { text-align: right; } .constat small { color: var(--doux); font-size: 13px; grid-column: 1 / -1; }
+.suivi .bloc .aide { margin-top: 14px; max-width: 75ch; }
+@media (max-width: 760px) {
+  .paire { grid-template-columns: minmax(0, 1fr); }
+  .ligne-nego { grid-template-columns: minmax(0, 1fr) auto 40px; } .ligne-nego .barre-cout { grid-column: 1 / -1; grid-row: 2; height: 14px; }
+}
+@media print { .suivi .barre, .suivi .boutons, .ligne-nego button, .suivi #camp, .suivi #qui { display: none; } .ligne-nego, .constat { break-inside: avoid; } .barre-cout i { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }

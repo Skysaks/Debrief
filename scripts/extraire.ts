@@ -5,7 +5,8 @@ import { anonymiser, demasquer } from "../src/anonymiser.ts";
 import { enMarkdown } from "../src/markdown.ts";
 import { interroger, MODELE } from "../src/ollama.ts";
 import { construirePrompt } from "../src/prompt.ts";
-import { devinerRoles, lireTranscription } from "../src/texte.ts";
+import { lireOctets, lireSource } from "../src/formats.ts";
+import { devinerRoles } from "../src/texte.ts";
 import { lireReponse, verifier } from "../src/verifier.ts";
 
 const { values: o, positionals: [fichier] } = parseArgs({
@@ -16,7 +17,7 @@ if (!fichier) {
   console.error("Usage : npm run extraire -- appel.txt [--modele gemma4:12b] [--vendeur \"Nom\"]");
   process.exit(1);
 }
-const t = lireTranscription(readFileSync(fichier, "utf8"));
+const t = lireSource((await lireOctets(fichier, readFileSync(fichier))).normalize("NFC")).transcription;
 const roles = o.vendeur ? Object.fromEntries(t.interlocuteurs.map((n) => [n, o.vendeur!.includes(n) ? "vendeur" as const : "acheteur" as const])) : devinerRoles(t);
 console.error(`${t.tours.length} tours. ${Object.entries(roles).map(([n, r]) => `${n} = ${r}`).join(", ")}`);
 const anon = anonymiser(t);

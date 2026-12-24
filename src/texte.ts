@@ -8,7 +8,7 @@ const LIGNE = new RegExp(String.raw`^\s*(?:[\[(]?(${HEURE})[\])]?\s*[-–]?\s*)?
 const VTT_VOIX = /^<v(?:\.[^\s>]+)?\s+([^>]+)>(.*?)(?:<\/v>)?$/u;
 const VTT_TEMPS = new RegExp(String.raw`^(${HEURE})\s+-->\s+${HEURE}`);
 /** Export de type « Nom   0:03 » sur une ligne, propos sur la suivante. */
-const ENTETE = new RegExp(String.raw`^(${NOM})\s{2,}(${HEURE})$`, "u");
+const ENTETE = new RegExp(String.raw`^(${NOM})(?:\s{2,}|\t)(${HEURE})$`, "u");
 
 function secondes(h: string | undefined): number | null {
   if (!h) return null;

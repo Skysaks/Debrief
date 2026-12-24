@@ -23,6 +23,7 @@
 <header class="barre">
   <a href="#haut" class="marque">DÉBRIEF</a>
   <nav id="exemples" class="segments" aria-label="Exemples"></nav>
+  <a href="suivi.html" class="lien-barre">Suivi</a>
   <button id="nouvelle" class="plein">Nouvelle analyse</button>
 </header>
 
@@ -66,14 +67,23 @@
   </div>
 
   <section class="sorties">
-    <h2>Emporter</h2>
+    <div class="tete"><h2>À envoyer à l'autre partie</h2><div id="langue" class="segments" role="group" aria-label="Langue du message"></div></div>
+    <p class="aide" id="aide-cr"></p>
+    <textarea id="compte-rendu" rows="14" aria-label="Message de récapitulation"></textarea>
+    <div class="boutons"><button id="copier-cr" class="plein">Copier le message</button><a id="mail-cr" class="bouton" href="mailto:">Ouvrir dans ma messagerie</a></div>
+
+    <h2>À garder pour vous</h2>
+    <div class="etiquette"><label>Nom de la négociation<input id="nom" maxlength="90" autocomplete="off"></label><label>Date<input id="date" type="date"></label></div>
     <div class="boutons">
+      <button data-export="fiche">Fiche de progression</button>
+      <button data-export="session">Enregistrer l'analyse</button>
+      <button data-export="csv">Tableau Excel</button>
       <button data-export="md">Copier le registre</button>
       <button data-export="nego">Format commun nego/1</button>
-      <button data-export="session">Enregistrer l'analyse</button>
       <button id="ajouter-mandat">Ajouter un mandat PARETO</button>
     </div>
     <p id="etat-mandat" class="aide"></p>
+    <p class="aide">Les analyses enregistrées s'ouvrent ensemble dans le <a href="suivi.html">suivi</a>, pour voir ce qui revient d'une négociation à l'autre.</p>
   </section>
 </main>
 
@@ -85,13 +95,14 @@
 
 <dialog id="saisie" aria-labelledby="saisie-titre">
   <form method="dialog" class="tete"><h2 id="saisie-titre">Nouvelle analyse</h2><button class="discret" aria-label="Fermer">Fermer</button></form>
-  <label for="source">Transcription</label>
-  <textarea id="source" rows="8" spellcheck="false" placeholder="Camille : On est à 42 euros par licence.&#10;Julien : C'est trop."></textarea>
+  <label for="source">Transcription, fil d'e-mails ou discussion</label>
+  <textarea id="source" rows="8" spellcheck="false" placeholder="Camille : On est à 42 euros par licence.&#10;Julien : C'est trop.&#10;&#10;Ou collez un fil d'e-mails complet, ou l'export d'une discussion WhatsApp."></textarea>
   <div class="boutons">
     <button id="ouvrir">Ouvrir un fichier</button>
-    <span class="aide">.txt, .vtt, .srt, journal MANDAT ou analyse enregistrée (.json)</span>
+    <span class="aide">Teams ou Google Meet (.docx, .vtt), e-mail (.eml), .txt, .srt, journal MANDAT ou analyse (.json)</span>
   </div>
-  <input type="file" id="fichier" accept=".txt,.vtt,.srt,.md,.json,text/plain,application/json" hidden>
+  <input type="file" id="fichier" accept=".txt,.vtt,.srt,.md,.docx,.eml,.json,text/plain,application/json" hidden>
+  <p id="format" class="aide" role="status" hidden></p>
   <p id="erreur" role="alert" hidden></p>
 
   <div id="suite" hidden>

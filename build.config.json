@@ -57,6 +57,39 @@
           }
         ]
       }
+    },
+    {
+      "src": "src/suivi.html",
+      "out": "dist/suivi.html",
+      "site": "suivi.html",
+      "e2e": {
+        "ready": "#lignes .ligne-nego",
+        "flows": [
+          {
+            "name": "les deux côtés, le détail",
+            "steps": [
+              {
+                "text": [
+                  "#titre",
+                  "cédés"
+                ]
+              },
+              {
+                "click": "[data-camp=acheteur]"
+              },
+              {
+                "see": "#lignes .ligne-nego"
+              },
+              {
+                "text": [
+                  "#provenance",
+                  "fictives"
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ],
   "card": {

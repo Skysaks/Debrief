@@ -4,6 +4,8 @@ import type { Nego, Preuve, Registre, Roles, Transcription, Valeur } from "./typ
 export interface Session {
   schema: "debrief/1";
   titre: string;
+  /** Jour de la négociation, AAAA-MM-JJ. Absent des fichiers antérieurs à la 1.2. */
+  date?: string;
   transcription: Transcription;
   roles: Roles;
   registre: Registre;
@@ -25,5 +27,7 @@ export function rouvrir(s: Session): Session {
     return ok;
   });
   const enjeux = s.registre.enjeux.map((e) => ({ ...e, facteurs: e.facteurs.filter((f) => exacte(f.preuve)) }));
+  if (typeof s.titre !== "string") s.titre = "Négociation";
+  if (s.date !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(String(s.date))) delete s.date;
   return { ...s, registre: { ...s.registre, enjeux, lignes, rejets } };
 }

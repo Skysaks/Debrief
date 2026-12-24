@@ -8,6 +8,10 @@ import { anonymiser, demasquer, type Anonymisation } from "../anonymiser.ts";
 import { autopsier, type Autopsie, type Terme } from "../autopsie.ts";
 import { analyser, positionDe, valeurLisible, type Analyse, type LigneCalculee } from "../calcul.ts";
 import { transcriptionDuCas, type Cas } from "../cas.ts";
+import { ecrireCompteRendu, resumerAccord, type Langue } from "../compte-rendu.ts";
+import { registreCsv } from "../csv.ts";
+import { pageProgression } from "../fiche.ts";
+import { lireOctets, lireSource as lireTexte, type Format } from "../formats.ts";
 import { enMarkdown } from "../markdown.ts";
 import { reperer } from "../naif.ts";
 import { estJournal, estNego, exporterNego, importerJournal, lireNego, rattacher } from "../nego.ts";
@@ -16,7 +20,7 @@ import { interroger, MODELE, modelesInstalles } from "../ollama.ts";
 import { proposerPiste, RESERVE } from "../pistes.ts";
 import { construirePrompt } from "../prompt.ts";
 import { estSession, rouvrir, type Session } from "../session.ts";
-import { devinerRoles, lireTranscription } from "../texte.ts";
+import { devinerRoles } from "../texte.ts";
 import { ROLES, TYPES_LIGNE, type Enjeu, type Ligne, type Nego, type Preuve, type Registre, type Role, type Roles, type Transcription, type TypeLigne, type Valeur } from "../types.ts";
 import { euros, nombre, uniteLisible } from "../unites.ts";
 import { estContrepartiePossible, lireReponse, trier, verifier } from "../verifier.ts";
@@ -25,7 +29,7 @@ import { $, copier, e, enregistrer, horloge, options } from "./html.ts";
 
 /* ---------- État ---------- */
 
-interface Etat { titre: string; provenance: string; t: Transcription; roles: Roles; registre: Registre; mandat: Nego | null; exemple: string | null; accord?: Record<string, Valeur> }
+interface Etat { titre: string; date: string; provenance: string; t: Transcription; roles: Roles; registre: Registre; mandat: Nego | null; exemple: string | null; accord?: Record<string, Valeur> }
 
 const EXEMPLES = [
   { nom: "Licences", cas: casLicences as unknown as Cas, mandat: mandatLicences as unknown },
@@ -36,6 +40,8 @@ const FICTIF = "Exemple fictif. Registre de référence, pas une extraction par 
 
 let etat: Etat = depuisCas(EXEMPLES[0]!);
 let camp: Role = "vendeur";
+let langue: Langue = "fr";
+const aujourdhui = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 let analyse: Analyse;
 let historique: string[] = [];
 let rejetsOuverts = false;
@@ -45,7 +51,7 @@ function depuisCas({ cas: c, mandat: m }: { cas: Cas; mandat?: unknown }): Etat 
   const registre = verifier(c.extraction, t, c.roles, "reference");
   const mandat = m ? lireNego(structuredClone(m)).nego : null;
   if (mandat) rattacher(registre, mandat);
-  return { titre: c.titre, provenance: mandat ? `${FICTIF} Mandat du vendeur fictif lui aussi.` : FICTIF, t, roles: c.roles, registre, mandat, exemple: c.id };
+  return { titre: c.titre, date: "", provenance: mandat ? `${FICTIF} Mandat du vendeur fictif lui aussi.` : FICTIF, t, roles: c.roles, registre, mandat, exemple: c.id };
 }
 
 function ouvrir(nouveau: Etat): void {
@@ -107,8 +113,20 @@ function afficher(): void {
   $("#etat-mandat").innerHTML = m
     ? `Mandat chargé : ${e(m.enjeux.map((x) => x.libelle).join(", "))}. Les coûts s'affichent aussi en points, et l'accord signé est comparé à ceux qui étaient possibles.`
     : `Avec un mandat préparé dans PARETO, l'outil cherche si un meilleur accord existait. ${etat.exemple === "06-traiteur" ? `<button class="discret" data-mandat-exemple>Essayer avec un mandat d'exemple</button>` : ""}`;
+  $<HTMLInputElement>("#nom").value = etat.titre;
+  $<HTMLInputElement>("#date").value = etat.date;
+  afficherCompteRendu();
   if (actif) document.getElementById(actif)?.focus({ preventScroll: true });
 }
+
+function afficherCompteRendu(): void {
+  $("#langue").innerHTML = ([["fr", "Français"], ["en", "English"]] as [Langue, string][]).map(([l, n]) => `<button data-langue="${l}" aria-pressed="${l === langue}">${n}</button>`).join("");
+  $("#aide-cr").textContent = `Ce qui s'est dit, sans aucun coût ni commentaire. ${langue === "en" ? "Les noms des enjeux et les citations restent dans la langue de l'échange. " : ""}Relisez avant d'envoyer.`;
+  const z = $<HTMLTextAreaElement>("#compte-rendu");
+  z.value = ecrireCompteRendu(resumerAccord(analyse, etat.t, { ...etat.registre.accord, ...etat.accord }, langue), langue);
+  relierMessagerie();
+}
+const relierMessagerie = () => { $<HTMLAnchorElement>("#mail-cr").href = `mailto:?subject=${encodeURIComponent(etat.titre)}&body=${encodeURIComponent($<HTMLTextAreaElement>("#compte-rendu").value)}`; };
 
 function verdict(): string {
   const b = analyse.bilans[camp];
@@ -418,8 +436,11 @@ let enCours: AbortController | null = null;
 
 const signaler = (texte: string) => { $("#erreur").textContent = texte; $("#erreur").hidden = !texte; if (texte) $("#erreur").scrollIntoView({ block: "nearest" }); };
 
+const FORMATS: Record<Format, string> = { "e-mails": "Fil d'e-mails reconnu, remis dans l'ordre", WhatsApp: "Discussion WhatsApp reconnue", transcription: "Transcription lue" };
 function lireSource(): void {
-  const t = lireTranscription(source.value);
+  const { transcription: t, format } = lireTexte(source.value);
+  $("#format").hidden = t.interlocuteurs.length < 2;
+  $("#format").textContent = `${FORMATS[format]} : ${pluriel(t.tours.length, format === "transcription" ? "réplique" : "message")}, ${pluriel(t.interlocuteurs.length, "interlocuteur")}.`;
   const memes = brouillon && t.interlocuteurs.join() === brouillon.t.interlocuteurs.join();
   signaler(source.value.trim().length > 40 && t.interlocuteurs.length < 2 ? "Il faut au moins deux interlocuteurs, sous la forme « Nom : texte », une réplique par ligne." : "");
   brouillon = t.interlocuteurs.length < 2 ? null : { t, roles: memes ? brouillon!.roles : devinerRoles(t), anon: anonymiser(t), ajouts: [], gardes: [] };
@@ -477,7 +498,7 @@ function finir(registre: Registre, provenance: string): void {
   const mandat = etat.exemple ? null : etat.mandat;
   if (mandat) rattacher(registre, mandat);
   saisie.close();
-  ouvrir({ titre: "Votre négociation", provenance, t: b.t, roles: b.roles, registre, mandat, exemple: null });
+  ouvrir({ titre: "Votre négociation", date: aujourdhui(), provenance, t: b.t, roles: b.roles, registre, mandat, exemple: null });
 }
 
 async function lancerOllama(): Promise<void> {
@@ -504,7 +525,7 @@ async function lancerOllama(): Promise<void> {
 
 async function lireFichier(f: File, pourMandat: boolean): Promise<void> {
   try {
-    const texte = await f.text();
+    const texte = (await lireOctets(f.name, new Uint8Array(await f.arrayBuffer()))).normalize("NFC");
     if (!/\.json$/i.test(f.name) && !texte.trimStart().startsWith("{")) {
       if (pourMandat) throw new Error("Un mandat PARETO est un fichier .json au format nego/1.");
       source.value = texte;
@@ -516,7 +537,7 @@ async function lireFichier(f: File, pourMandat: boolean): Promise<void> {
     if (estSession(v)) {
       const s = rouvrir(v);
       saisie.close();
-      ouvrir({ titre: s.titre, provenance: "Analyse rouverte, citations revérifiées.", t: s.transcription, roles: s.roles, registre: s.registre, mandat: s.mandat, accord: s.accord, exemple: null });
+      ouvrir({ titre: s.titre, date: s.date ?? "", provenance: "Analyse rouverte, citations revérifiées.", t: s.transcription, roles: s.roles, registre: s.registre, mandat: s.mandat, accord: s.accord, exemple: null });
     } else if (estNego(v)) chargerNego(v);
     else throw new Error("Fichier non reconnu. Attendu : nego/1 ou une analyse DÉBRIEF.");
   } catch (x) {
@@ -531,7 +552,7 @@ function chargerNego(v: unknown): void {
     const reel = saisie.open && brouillon ? { t: brouillon.t, roles: brouillon.roles } : null;
     const { t, roles, registre } = importerJournal(nego, reel);
     if (saisie.open) saisie.close();
-    ouvrir({ titre: "Journal MANDAT", provenance: reel ? "Journal confronté à votre transcription." : "Transcription reconstituée à partir du journal : elle n'a pas été confrontée à l'échange réel.", t, roles, registre, mandat: Object.keys(nego.positions).length ? nego : null, exemple: null });
+    ouvrir({ titre: "Journal MANDAT", date: aujourdhui(), provenance: reel ? "Journal confronté à votre transcription." : "Transcription reconstituée à partir du journal : elle n'a pas été confrontée à l'échange réel.", t, roles, registre, mandat: Object.keys(nego.positions).length ? nego : null, exemple: null });
   } else {
     corriger((r) => rattacher(r, nego));
     etat.mandat = nego;
@@ -589,6 +610,7 @@ document.addEventListener("click", (ev) => {
   else if ("mandatExemple" in d) chargerNego(structuredClone(mandatExemple));
   else if (d["accordOter"]) { const { [d["accordOter"]]: _, ...reste } = etat.accord ?? {}; etat.accord = reste; afficher(); }
   else if (d["export"]) void exporter(d["export"]);
+  else if (d["langue"]) { langue = d["langue"] as Langue; afficherCompteRendu(); }
   else if (d["qui"]) {
     const n = brouillon!.t.interlocuteurs[Number(d["qui"])]!, r = brouillon!.roles[n];
     brouillon!.roles = { ...brouillon!.roles, [n]: r === "vendeur" ? "acheteur" : r === "acheteur" ? null : "vendeur" };
@@ -609,6 +631,8 @@ document.addEventListener("change", (ev) => {
   if (id && z.dataset["champ"]) modifier(id, z.dataset["champ"], z.value);
   else if (id && z.dataset["manque"]) completer(id, Number(z.dataset["manque"]), z.value);
   else if (z.dataset["e"]) modifierEnjeu(z);
+  else if (z.id === "nom") { etat.titre = z.value.trim() || "Négociation"; afficher(); }
+  else if (z.id === "date") etat.date = z.value;
   else if (z.dataset["accord"]) saisirAccord(Number(z.dataset["accord"]), z.value);
 });
 document.addEventListener("keydown", (ev) => {
@@ -620,6 +644,8 @@ document.addEventListener("keydown", (ev) => {
 document.addEventListener("selectionchange", lireSelection);
 $("#citer").addEventListener("pointerdown", (ev) => { ev.preventDefault(); if (selection) { const s = selection; getSelection()?.removeAllRanges(); ajouterLigne(s); } });
 $("#annuler").addEventListener("click", annuler);
+$("#compte-rendu").addEventListener("input", relierMessagerie);
+$("#copier-cr").addEventListener("click", async () => annoncer((await copier($<HTMLTextAreaElement>("#compte-rendu").value)) ? "Message copié." : "Copie refusée par le navigateur."));
 
 $("#nouvelle").addEventListener("click", () => { signaler(""); saisie.showModal(); afficherSuite(); if (matchMedia("(pointer: fine)").matches) source.focus(); });
 saisie.addEventListener("click", (ev) => { if (ev.target === saisie) saisie.close(); });
@@ -658,13 +684,16 @@ $("#reponse").addEventListener("input", (ev) => {
 $("#regles").addEventListener("click", () => { const b = brouillon!; finir(verifier(reperer(b.t, b.roles), b.t, b.roles, "regles"), "Brouillon par règles, sans IA : à corriger."); });
 $("#vide").addEventListener("click", () => finir({ enjeux: [], lignes: [], rejets: [], proposees: 0 }, "Registre tenu à la main."));
 
+const nomFichier = () => etat.titre.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50) || "negociation";
 async function exporter(quoi: string): Promise<void> {
   try {
     if (quoi === "md") annoncer((await copier(enMarkdown(etat.registre, etat.t, etat.mandat, etat.accord))) ? "Registre copié en Markdown." : "Copie refusée par le navigateur.");
+    else if (quoi === "fiche") await enregistrer(`${nomFichier()}-progression.html`, pageProgression({ titre: etat.titre, date: etat.date ? new Date(`${etat.date}T12:00`).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) : "sans date", verdict: verdict(), a: analyse, t: etat.t, mandat: etat.mandat, role: camp }), "text/html");
+    else if (quoi === "csv") await enregistrer(`${nomFichier()}-registre.csv`, registreCsv(analyse, etat.t), "text/csv");
     else if (quoi === "nego") await enregistrer("debrief-nego1.json", JSON.stringify(exporterNego(etat.registre, etat.t, etat.mandat), null, 2), "application/json");
     else {
-      const s: Session = { schema: "debrief/1", titre: etat.titre, transcription: etat.t, roles: etat.roles, registre: etat.registre, mandat: etat.mandat, accord: etat.accord };
-      await enregistrer("analyse-debrief.json", JSON.stringify(s, null, 2), "application/json");
+      const s: Session = { schema: "debrief/1", titre: etat.titre, ...(etat.date ? { date: etat.date } : {}), transcription: etat.t, roles: etat.roles, registre: etat.registre, mandat: etat.mandat, accord: etat.accord };
+      await enregistrer(`analyse-debrief-${nomFichier()}.json`, JSON.stringify(s, null, 2), "application/json");
     }
   } catch { annoncer("Enregistrement annulé."); }
 }

@@ -1,0 +1,129 @@
+# Guide d'utilisation
+
+- [1. Récupérer l'échange](#1-récupérer-léchange)
+- [2. Lancer l'analyse](#2-lancer-lanalyse)
+- [3. Relire et corriger](#3-relire-et-corriger)
+- [4. Envoyer le compte rendu](#4-envoyer-le-compte-rendu)
+- [5. En tirer quelque chose](#5-en-tirer-quelque-chose)
+- [6. Suivre plusieurs négociations](#6-suivre-plusieurs-négociations)
+- [7. Comparer avec ce qui était possible](#7-comparer-avec-ce-qui-était-possible)
+- [Traiter un dossier entier](#traiter-un-dossier-entier)
+- [Avant d'analyser un vrai échange](#avant-danalyser-un-vrai-échange)
+- [Questions fréquentes](#questions-fréquentes)
+
+## 1. Récupérer l'échange
+
+| Source | Comment | Reconnu |
+|---|---|---|
+| **E-mails** | Copiez le dernier message avec tout l'historique cité en dessous, ou enregistrez-le en `.eml` | Les messages sont séparés et remis dans l'ordre. Signatures et citations répétées sont retirées |
+| **Teams** | Récapitulatif de la réunion, transcription, télécharger en `.docx` ou `.vtt` | Noms et répliques |
+| **Google Meet** | Le document de transcription, téléchargé en `.docx` | Noms et répliques |
+| **WhatsApp** | Discussion, exporter, sans les médias | Auteurs et messages sur plusieurs lignes ; les messages système sont écartés |
+| **Autre transcription** | `.srt`, `.vtt`, ou du texte « Nom : réplique » | Noms et répliques |
+| **Rien d'écrit** | Notez de mémoire, une ligne par échange, juste après l'appel | « Moi : 42 euros. », « Client : trop cher. » |
+
+Un e-mail en HTML seul ne contient pas de texte lisible : copiez-collez le fil depuis votre messagerie.
+
+Après une longue discussion, gardez la partie où l'on négocie. Le modèle local refuse au-delà d'une demi-heure d'échange environ.
+
+## 2. Lancer l'analyse
+
+**« Nouvelle analyse »**, collez ou déposez. La page annonce ce qu'elle a reconnu et le nombre de messages. Vérifiez **qui vend et qui achète** : tout le calcul en dépend.
+
+Trois méthodes :
+
+- **Ollama.** Un modèle sur votre machine, rien ne sort. Il faut lancer l'outil depuis le dépôt (`npm run dev`) : la version en ligne n'a pas le droit de joindre votre machine.
+- **Copier / coller.** La page masque noms, e-mails, téléphones et comptes. Relisez la liste des mots masqués et des mots douteux. Copiez la demande, collez-la dans votre assistant, rapportez sa réponse. Elle est contrôlée comme celle d'Ollama.
+- **Sans IA.** Un brouillon par règles, ou un registre vide. Le brouillon oublie près de la moitié des concessions sur nos cas fictifs : c'est un point de départ.
+
+## 3. Relire et corriger
+
+![Le registre et l'échange côte à côte](captures/registre.png)
+
+Commencez par les lignes les plus chères. Pour chacune :
+
+1. **Est-ce bien une concession ?** Offrir ce qui était déjà compris n'en est pas une.
+2. **Contre quoi ?** Reliez-la à ce que l'autre a accordé en échange, s'il y a lieu.
+3. **Le montant est-il juste ?** Si une donnée manque (nombre de licences, durée), la ligne la réclame.
+
+Il manque une ligne ? Sélectionnez la phrase dans l'échange, « Ajouter ce passage ». Les lignes écartées restent visibles, avec la raison. Tout s'annule.
+
+## 4. Envoyer le compte rendu
+
+![Le message à envoyer](captures/message.png)
+
+Section **« À envoyer à l'autre partie »**. Le message distingue ce qui est **convenu** et ce qui reste **à confirmer**, puis rappelle les engagements avec les mots de chacun. Il ne contient aucun coût, aucune analyse.
+
+Le code reste prudent : un terme que seule une partie a énoncé est « à confirmer ». Avec un mandat chargé, confirmez les termes signés dans l'autopsie, et ils passent en « convenu ».
+
+Modifiez-le librement, copiez-le ou ouvrez-le dans votre messagerie. En anglais, les noms des enjeux et les citations restent dans la langue de l'échange.
+
+Envoyez-le le jour même. Une divergence se règle mieux à chaud.
+
+## 5. En tirer quelque chose
+
+**« Fiche de progression »** produit une page à imprimer : ce qui a marché, ce qui peut changer avec les phrases en cause, les trois moments les plus coûteux, et une ligne vide : *une seule chose à changer la prochaine fois*.
+
+Pour un point à deux, laissez la personne lire la fiche d'abord et choisir elle-même cette ligne. Commencez par ce qui a marché. Comparez une personne à elle-même, jamais à une autre : les montants dépendent de la position d'ouverture.
+
+Les règles exactes de chaque constat sont dans [METHODE.md](METHODE.md#les-habitudes-relevées).
+
+## 6. Suivre plusieurs négociations
+
+![Le suivi](captures/suivi-bureau.png)
+
+Donnez un nom et une date à chaque analyse, puis « Enregistrer l'analyse ». Ouvrez ensuite ces fichiers ensemble dans la page de suivi :
+
+- **Négociation par négociation** : ce qui a été cédé, avec et sans contrepartie.
+- **Ce qui revient** : dans combien d'affaires chaque habitude apparaît.
+- **Sur quoi on cède** : prix, services offerts, délais…
+
+Filtrez par personne, changez de côté, exportez pour Excel, imprimez. La page n'enregistre rien : gardez les fichiers.
+
+Moins de cinq négociations ne disent rien d'une habitude.
+
+## 7. Comparer avec ce qui était possible
+
+Préparez la négociation dans [PARETO](https://github.com/Skysaks/Pareto), exportez-la, puis « Ajouter un mandat PARETO » dans l'analyse. DÉBRIEF compare l'accord signé à tous ceux que ce mandat permettait, et en retient un meilleur pour vous sans perte estimée pour l'autre, s'il existe.
+
+Vous négociez avec [MANDAT](https://github.com/Skysaks/Mandat) ? Son « Échange pour DÉBRIEF » s'ouvre directement.
+
+## Traiter un dossier entier
+
+```bash
+npm run lot -- appels/ --modele gemma4:12b --vendeur "Camille Roux"
+```
+
+Pour chaque fichier, dans `appels/analyses/` : l'analyse (`.debrief.json`), le registre pour Excel (`.registre.csv`) et le message (`.message.txt`). Plus `suivi.csv`, une ligne par négociation.
+
+| Option | Effet |
+|---|---|
+| `--sans-ia` | brouillon par règles, sans modèle |
+| `--vendeur "Nom"` | qui vend, répétable ; sinon le rôle est deviné |
+| `--cote acheteur` | côté résumé dans `suivi.csv` |
+| `--sortie dossier/` | autre destination |
+| `--refaire` | recommence les analyses déjà faites |
+
+Une date au début du nom, comme `2026-11-03 Orvane.docx`, devient la date de la négociation. Un fichier illisible est signalé et n'arrête pas les autres. Une analyse déjà faite n'est jamais écrasée : ouvrez-la dans DÉBRIEF, corrigez-la, enregistrez-la sous le même nom, relancez.
+
+## Avant d'analyser un vrai échange
+
+- [ ] Les participants savent que l'échange est enregistré, transcrit et analysé, pourquoi, et combien de temps vous le gardez.
+- [ ] Ils peuvent s'y opposer.
+- [ ] En entreprise : l'information a été donnée avant, et les représentants du personnel consultés s'il y en a.
+- [ ] Vous savez où seront rangés les fichiers, et quand vous les supprimerez.
+- [ ] En mode « Copier / coller », vous avez le droit d'envoyer ce contenu à l'assistant choisi.
+
+Rappel de travail, pas un avis juridique. La [CNIL](https://www.cnil.fr/fr/lecoute-et-lenregistrement-des-appels-sur-le-lieu-de-travail) détaille le cas des appels au travail.
+
+## Questions fréquentes
+
+**Les montants me semblent énormes.** Le coût part de votre ouverture. Si vous ouvrez à 50 en visant 40, dix points « cédés » étaient prévus. Regardez plutôt la part sans contrepartie.
+
+**« Non chiffrable », que faire ?** La ligne dit quelle donnée manque : saisissez-la. Certaines concessions n'ont pas de prix évident, et l'outil préfère ne rien dire.
+
+**Une ligne a été rejetée alors que la phrase existe.** Un mot, un accent ou un nombre diffère. Ajoutez-la à la main depuis l'échange.
+
+**Le modèle est lent ou répond de travers.** Essayez une partie plus courte de l'échange, ou `gemma4:e4b`. Aucun modèle n'a encore été mesuré sur ce banc d'essai : vérifiez tout.
+
+**Puis-je l'utiliser côté acheteur ?** Oui, dans l'analyse comme dans le suivi.
