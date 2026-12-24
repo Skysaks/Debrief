@@ -5,7 +5,7 @@ import { anonymiser, demasquer } from "../src/anonymiser.ts";
 import { analyser } from "../src/calcul.ts";
 import { transcriptionDuCas, type Cas } from "../src/cas.ts";
 import { evaluer } from "../src/evaluer.ts";
-import { reperer } from "../src/naif.ts";
+import { reperer } from "../src/reperage.ts";
 import { nombresDans } from "../src/nombres.ts";
 import { construirePrompt } from "../src/prompt.ts";
 import { chercherCitation, devinerRoles, lireTranscription } from "../src/texte.ts";

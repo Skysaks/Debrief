@@ -13,7 +13,7 @@ import { registreCsv } from "../csv.ts";
 import { pageProgression } from "../fiche.ts";
 import { lireOctets, lireSource as lireTexte, type Format } from "../formats.ts";
 import { enMarkdown } from "../markdown.ts";
-import { reperer } from "../naif.ts";
+import { reperer } from "../reperage.ts";
 import { estJournal, estNego, exporterNego, importerJournal, lireNego, rattacher } from "../nego.ts";
 import { lireNombre, nombresDans } from "../nombres.ts";
 import { interroger, MODELE, modelesInstalles } from "../ollama.ts";

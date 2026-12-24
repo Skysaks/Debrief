@@ -10,7 +10,7 @@ import { parseArgs } from "node:util";
 import { anonymiser, demasquer } from "../src/anonymiser.ts";
 import { transcriptionDuCas, type Cas } from "../src/cas.ts";
 import { cumuler, evaluer, precision, rappel, type Compte, type ResultatCas } from "../src/evaluer.ts";
-import { reperer } from "../src/naif.ts";
+import { reperer } from "../src/reperage.ts";
 import { interroger } from "../src/ollama.ts";
 import { construirePrompt } from "../src/prompt.ts";
 import { lireReponse, verifier } from "../src/verifier.ts";

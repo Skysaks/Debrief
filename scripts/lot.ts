@@ -10,7 +10,7 @@ import { analyser } from "../src/calcul.ts";
 import { ecrireCompteRendu, resumerAccord } from "../src/compte-rendu.ts";
 import { registreCsv } from "../src/csv.ts";
 import { lireOctets, lireSource } from "../src/formats.ts";
-import { reperer } from "../src/naif.ts";
+import { reperer } from "../src/reperage.ts";
 import { interroger, MODELE } from "../src/ollama.ts";
 import { anonymiser, demasquer } from "../src/anonymiser.ts";
 import { construirePrompt } from "../src/prompt.ts";

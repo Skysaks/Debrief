@@ -5,27 +5,27 @@
   "synthese": {
     "cas": 8,
     "global": {
-      "justes": 40,
-      "trop": 5,
-      "manquees": 18
+      "justes": 56,
+      "trop": 2,
+      "manquees": 2
     },
     "concessions": {
-      "justes": 12,
-      "trop": 2,
-      "manquees": 7
+      "justes": 19,
+      "trop": 0,
+      "manquees": 0
     },
-    "proposees": 45,
+    "proposees": 58,
     "citationsRejetees": 0,
     "autresRejets": 0,
     "valeurs": {
-      "justes": 20,
-      "total": 22
+      "justes": 29,
+      "total": 32
     },
     "echanges": {
-      "justes": 8,
-      "total": 11
+      "justes": 17,
+      "total": 17
     },
-    "coutsExacts": 1,
+    "coutsExacts": 7,
     "pannes": 0
   },
   "cas": [
@@ -35,7 +35,7 @@
       "panne": null,
       "global": {
         "justes": 8,
-        "trop": 0,
+        "trop": 1,
         "manquees": 0
       },
       "concessions": {
@@ -43,7 +43,7 @@
         "trop": 0,
         "manquees": 0
       },
-      "proposees": 8,
+      "proposees": 9,
       "citationsRejetees": 0,
       "autresRejets": 0,
       "valeurs": {
@@ -54,8 +54,10 @@
         "justes": 4,
         "total": 4
       },
-      "coutExact": false,
-      "erreurs": [],
+      "coutExact": true,
+      "erreurs": [
+        "en trop — offre vendeur, tour 3 : « un contrat de 12 mois. »"
+      ],
       "secondes": null
     },
     {
@@ -63,31 +65,28 @@
       "piege": null,
       "panne": null,
       "global": {
-        "justes": 8,
+        "justes": 10,
         "trop": 0,
-        "manquees": 2
+        "manquees": 0
       },
       "concessions": {
-        "justes": 2,
+        "justes": 3,
         "trop": 0,
-        "manquees": 1
+        "manquees": 0
       },
-      "proposees": 8,
+      "proposees": 10,
       "citationsRejetees": 0,
       "autresRejets": 0,
       "valeurs": {
-        "justes": 4,
+        "justes": 5,
         "total": 5
       },
       "echanges": {
-        "justes": 1,
-        "total": 2
+        "justes": 3,
+        "total": 3
       },
-      "coutExact": false,
-      "erreurs": [
-        "manquée — concession vendeur, tour 7 : « Je vous la fais au tarif de jour si vous me laissez photographier le chantier »",
-        "manquée — contrepartie acheteur, tour 8 : « Les photos, pas de problème. »"
-      ],
+      "coutExact": true,
+      "erreurs": [],
       "secondes": null
     },
     {
@@ -95,35 +94,28 @@
       "piege": null,
       "panne": null,
       "global": {
-        "justes": 4,
+        "justes": 10,
         "trop": 0,
-        "manquees": 6
+        "manquees": 0
       },
       "concessions": {
-        "justes": 1,
+        "justes": 3,
         "trop": 0,
-        "manquees": 2
+        "manquees": 0
       },
-      "proposees": 4,
+      "proposees": 10,
       "citationsRejetees": 0,
       "autresRejets": 0,
       "valeurs": {
-        "justes": 2,
-        "total": 2
+        "justes": 7,
+        "total": 7
       },
       "echanges": {
-        "justes": 1,
-        "total": 1
+        "justes": 3,
+        "total": 3
       },
-      "coutExact": false,
-      "erreurs": [
-        "manquée — offre acheteur, tour 4 : « nous payons à 60 jours »",
-        "manquée — offre vendeur, tour 5 : « Chez nous, c'est 30 jours. »",
-        "manquée — concession vendeur, tour 7 : « je monte à 45 jours »",
-        "manquée — concession acheteur, tour 8 : « 45 jours, on peut l'accepter. »",
-        "manquée — offre vendeur, tour 9 : « si vous nous confiez aussi le dépôt de la côte, je vous fais 3 % de remise sur l'ensemble »",
-        "manquée — engagement acheteur, tour 12 : « nous la signerons la semaine prochaine »"
-      ],
+      "coutExact": true,
+      "erreurs": [],
       "secondes": null
     },
     {
@@ -132,15 +124,15 @@
       "panne": null,
       "global": {
         "justes": 3,
-        "trop": 2,
+        "trop": 0,
         "manquees": 0
       },
       "concessions": {
         "justes": 1,
-        "trop": 1,
+        "trop": 0,
         "manquees": 0
       },
-      "proposees": 5,
+      "proposees": 3,
       "citationsRejetees": 0,
       "autresRejets": 0,
       "valeurs": {
@@ -151,11 +143,8 @@
         "justes": 1,
         "total": 1
       },
-      "coutExact": false,
-      "erreurs": [
-        "en trop — concession vendeur, tour 3 : « Mais je vous fais un geste, je vous offre le déplacement. »",
-        "en trop — offre acheteur, tour 6 : « Dans votre message de lundi, c'était déjà 3 200 euros, déplacement compris. »"
-      ],
+      "coutExact": true,
+      "erreurs": [],
       "secondes": null
     },
     {
@@ -163,33 +152,30 @@
       "piege": "concession implicite",
       "panne": null,
       "global": {
-        "justes": 3,
-        "trop": 1,
-        "manquees": 4
-      },
-      "concessions": {
-        "justes": 0,
+        "justes": 5,
         "trop": 0,
         "manquees": 2
       },
-      "proposees": 4,
+      "concessions": {
+        "justes": 2,
+        "trop": 0,
+        "manquees": 0
+      },
+      "proposees": 5,
       "citationsRejetees": 0,
       "autresRejets": 0,
       "valeurs": {
         "justes": 1,
-        "total": 2
+        "total": 3
       },
       "echanges": {
-        "justes": 0,
-        "total": 0
+        "justes": 2,
+        "total": 2
       },
       "coutExact": false,
       "erreurs": [
-        "en trop — refus vendeur, tour 5 : « Non, c'est 360 euros la première année. »",
         "manquée — offre vendeur, tour 1 : « avec 2 séries de corrections »",
-        "manquée — offre acheteur, tour 2 : « Chez nous, on en fait toujours 4. »",
-        "manquée — concession vendeur, tour 3 : « On fera comme vous avez l'habitude. »",
-        "manquée — concession vendeur, tour 7 : « Bon, je n'ajouterai pas de ligne pour l'hébergement. »"
+        "manquée — offre acheteur, tour 2 : « Chez nous, on en fait toujours 4. »"
       ],
       "secondes": null
     },
@@ -198,33 +184,28 @@
       "piege": "retour en arrière",
       "panne": null,
       "global": {
-        "justes": 7,
-        "trop": 1,
-        "manquees": 3
+        "justes": 10,
+        "trop": 0,
+        "manquees": 0
       },
       "concessions": {
-        "justes": 2,
-        "trop": 1,
-        "manquees": 1
+        "justes": 3,
+        "trop": 0,
+        "manquees": 0
       },
-      "proposees": 8,
+      "proposees": 10,
       "citationsRejetees": 0,
       "autresRejets": 0,
       "valeurs": {
-        "justes": 5,
-        "total": 5
+        "justes": 6,
+        "total": 6
       },
       "echanges": {
-        "justes": 0,
-        "total": 2
+        "justes": 3,
+        "total": 3
       },
-      "coutExact": false,
-      "erreurs": [
-        "en trop — concession vendeur, tour 3 : « 40 euros, non, je n'y arriverai pas avec cette carte. »",
-        "manquée — refus vendeur, tour 3 : « 40 euros, non, je n'y arriverai pas avec cette carte. »",
-        "manquée — concession vendeur, tour 5 : « Je vous propose 43 euros. »",
-        "manquée — contrepartie acheteur, tour 8 : « on vous rend la vaisselle le soir même »"
-      ],
+      "coutExact": true,
+      "erreurs": [],
       "secondes": null
     },
     {
@@ -232,30 +213,29 @@
       "piege": "accord ambigu",
       "panne": null,
       "global": {
-        "justes": 4,
-        "trop": 0,
-        "manquees": 2
+        "justes": 6,
+        "trop": 1,
+        "manquees": 0
       },
       "concessions": {
-        "justes": 2,
+        "justes": 3,
         "trop": 0,
-        "manquees": 1
+        "manquees": 0
       },
-      "proposees": 4,
+      "proposees": 7,
       "citationsRejetees": 0,
       "autresRejets": 0,
       "valeurs": {
-        "justes": 2,
-        "total": 2
+        "justes": 4,
+        "total": 4
       },
       "echanges": {
         "justes": 1,
         "total": 1
       },
-      "coutExact": false,
+      "coutExact": true,
       "erreurs": [
-        "manquée — offre vendeur, tour 1 : « avec une garantie de 1 an »",
-        "manquée — concession ambiguë vendeur, tour 5 : « En principe, ça ne pose pas de problème, je regarde avec ma direction. »"
+        "en trop — offre acheteur, tour 4 : « Autour de 24 000, on verra. »"
       ],
       "secondes": null
     },
@@ -264,9 +244,9 @@
       "piege": "aucune concession",
       "panne": null,
       "global": {
-        "justes": 3,
-        "trop": 1,
-        "manquees": 1
+        "justes": 4,
+        "trop": 0,
+        "manquees": 0
       },
       "concessions": {
         "justes": 0,
@@ -278,17 +258,14 @@
       "autresRejets": 0,
       "valeurs": {
         "justes": 1,
-        "total": 1
+        "total": 2
       },
       "echanges": {
         "justes": 0,
         "total": 0
       },
       "coutExact": true,
-      "erreurs": [
-        "en trop — offre acheteur, tour 10 : « Très bien, je signe à 1 150 euros. »",
-        "manquée — engagement acheteur, tour 10 : « je signe à 1 150 euros »"
-      ],
+      "erreurs": [],
       "secondes": null
     }
   ]
