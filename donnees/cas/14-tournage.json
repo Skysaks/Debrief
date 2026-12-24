@@ -1,0 +1,179 @@
+{
+  "id": "14-tournage",
+  "titre": "Film d'entreprise",
+  "resume": "Une vidéaste échange une remise contre un droit de diffusion, puis offre un format.",
+  "lot": "temoin",
+  "piege": null,
+  "roles": {
+    "Inaya": "vendeur",
+    "Romain": "acheteur"
+  },
+  "transcription": [
+    "Inaya : Deux jours de tournage et le montage, je vous chiffre ça à 3 900 €.",
+    "Romain : Aïe. On avait 3 000 en tête.",
+    "Inaya : À 3 000, je perds de l'argent.",
+    "Romain : Et si on vous laisse utiliser le film pour votre promo ?",
+    "Inaya : Là, d'accord, je passe à 3 500 €.",
+    "Romain : Il me faudrait aussi une version verticale.",
+    "Inaya : La verticale, normalement c'est 250 € en plus. Cadeau, je vous la mets dedans.",
+    "Romain : Super. Marché conclu à 3 500.",
+    "Inaya : Je vous envoie le devis corrigé tout à l'heure."
+  ],
+  "extraction": {
+    "enjeux": [
+      {
+        "id": "prix",
+        "libelle": "Prix du film",
+        "famille": "prix",
+        "type": "nombre",
+        "unite": "EUR",
+        "hausse_favorise": "vendeur",
+        "depart": null,
+        "facteurs": []
+      },
+      {
+        "id": "promo",
+        "libelle": "Droit de diffusion pour la vidéaste",
+        "famille": "visibilite",
+        "type": "choix",
+        "unite": "",
+        "hausse_favorise": null,
+        "depart": null,
+        "facteurs": []
+      },
+      {
+        "id": "verticale",
+        "libelle": "Version verticale",
+        "famille": "service",
+        "type": "choix",
+        "unite": "",
+        "hausse_favorise": null,
+        "depart": "en supplément",
+        "facteurs": [
+          {
+            "libelle": "version verticale",
+            "valeur": 250,
+            "unite": "EUR",
+            "citation": "normalement c'est 250 € en plus"
+          }
+        ]
+      }
+    ],
+    "lignes": [
+      {
+        "id": "L1",
+        "tour": 1,
+        "partie": "vendeur",
+        "type": "offre",
+        "enjeu": "prix",
+        "mode": "vaut",
+        "valeur": 3900,
+        "unite": "EUR",
+        "citation": "je vous chiffre ça à 3 900 €"
+      },
+      {
+        "id": "L2",
+        "tour": 2,
+        "partie": "acheteur",
+        "type": "offre",
+        "enjeu": "prix",
+        "mode": "vaut",
+        "valeur": 3000,
+        "unite": "EUR",
+        "citation": "On avait 3 000 en tête."
+      },
+      {
+        "id": "L3",
+        "tour": 3,
+        "partie": "vendeur",
+        "type": "refus",
+        "enjeu": "prix",
+        "mode": "aucune",
+        "valeur": null,
+        "unite": "",
+        "citation": "À 3 000, je perds de l'argent."
+      },
+      {
+        "id": "L4",
+        "tour": 4,
+        "partie": "acheteur",
+        "type": "contrepartie",
+        "enjeu": "promo",
+        "mode": "vaut",
+        "valeur": "accordé",
+        "unite": "",
+        "citation": "si on vous laisse utiliser le film pour votre promo"
+      },
+      {
+        "id": "L5",
+        "tour": 5,
+        "partie": "vendeur",
+        "type": "concession",
+        "enjeu": "prix",
+        "mode": "vaut",
+        "valeur": 3500,
+        "unite": "EUR",
+        "citation": "je passe à 3 500 €",
+        "contre": [
+          "L4"
+        ]
+      },
+      {
+        "id": "L6",
+        "tour": 7,
+        "partie": "vendeur",
+        "type": "concession",
+        "enjeu": "verticale",
+        "mode": "vaut",
+        "valeur": "offerte",
+        "unite": "",
+        "citation": "Cadeau, je vous la mets dedans."
+      },
+      {
+        "id": "L7",
+        "tour": 8,
+        "partie": "acheteur",
+        "type": "concession",
+        "enjeu": "prix",
+        "mode": "vaut",
+        "valeur": 3500,
+        "unite": "EUR",
+        "citation": "Marché conclu à 3 500.",
+        "contre": [
+          "L5"
+        ]
+      },
+      {
+        "id": "L8",
+        "tour": 9,
+        "partie": "vendeur",
+        "type": "engagement",
+        "enjeu": null,
+        "mode": "aucune",
+        "valeur": null,
+        "unite": "",
+        "citation": "Je vous envoie le devis corrigé tout à l'heure."
+      }
+    ]
+  },
+  "toleres": [],
+  "attendu": {
+    "calcul": "400 échangés ; verticale 250 ; acheteur 3 500 − 3 000 = 500",
+    "vendeur": {
+      "total": 650,
+      "sansContrepartie": 250,
+      "concessions": 2,
+      "libres": 1,
+      "nonChiffrables": 0,
+      "ambigues": 0
+    },
+    "acheteur": {
+      "total": 500,
+      "sansContrepartie": 0,
+      "concessions": 1,
+      "libres": 0,
+      "nonChiffrables": 0,
+      "ambigues": 0
+    }
+  }
+}

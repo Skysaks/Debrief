@@ -1,0 +1,204 @@
+{
+  "id": "17-flotte",
+  "titre": "Location de véhicules",
+  "resume": "Deux baisses gratuites, puis un prix contre du volume.",
+  "lot": "temoin",
+  "piege": null,
+  "roles": {
+    "Loïc": "vendeur",
+    "Hélène": "acheteur"
+  },
+  "transcription": [
+    "Loïc : Pour les 15 utilitaires, je suis à 389 euros par véhicule et par mois, sur 48 mois.",
+    "Hélène : Trop cher. Je regarde ailleurs à 350.",
+    "Loïc : À ce tarif, vous n'avez pas l'entretien.",
+    "Hélène : Faites un effort quand même.",
+    "Loïc : 375 euros, et c'est vraiment parce que c'est vous.",
+    "Hélène : Et la franchise en cas d'accident ?",
+    "Loïc : 800 euros aujourd'hui. Je vous la baisse à 500.",
+    "Hélène : Bon. Si vous tenez 365 euros, je prends 20 véhicules au lieu de 15.",
+    "Loïc : 365 euros pour 20 véhicules, on est d'accord.",
+    "Hélène : On fait comme ça. Je vous retourne le bon signé lundi.",
+    "Loïc : Merci à vous."
+  ],
+  "extraction": {
+    "enjeux": [
+      {
+        "id": "prix",
+        "libelle": "Loyer par véhicule",
+        "famille": "prix",
+        "type": "nombre",
+        "unite": "EUR/véhicule/mois",
+        "hausse_favorise": "vendeur",
+        "depart": null,
+        "facteurs": [
+          {
+            "libelle": "véhicules",
+            "valeur": 20,
+            "unite": "véhicule",
+            "citation": "365 euros pour 20 véhicules"
+          },
+          {
+            "libelle": "durée",
+            "valeur": 48,
+            "unite": "mois",
+            "citation": "sur 48 mois"
+          }
+        ]
+      },
+      {
+        "id": "franchise",
+        "libelle": "Franchise d'accident",
+        "famille": "garantie",
+        "type": "nombre",
+        "unite": "EUR/accident",
+        "hausse_favorise": "vendeur",
+        "depart": null,
+        "facteurs": []
+      },
+      {
+        "id": "volume",
+        "libelle": "Nombre de véhicules",
+        "famille": "volume",
+        "type": "nombre",
+        "unite": "véhicule",
+        "hausse_favorise": "vendeur",
+        "depart": null,
+        "facteurs": []
+      }
+    ],
+    "lignes": [
+      {
+        "id": "L1",
+        "tour": 1,
+        "partie": "vendeur",
+        "type": "offre",
+        "enjeu": "prix",
+        "mode": "vaut",
+        "valeur": 389,
+        "unite": "EUR/véhicule/mois",
+        "citation": "je suis à 389 euros par véhicule et par mois"
+      },
+      {
+        "id": "L2",
+        "tour": 5,
+        "partie": "vendeur",
+        "type": "concession",
+        "enjeu": "prix",
+        "mode": "vaut",
+        "valeur": 375,
+        "unite": "EUR/véhicule/mois",
+        "citation": "375 euros, et c'est vraiment parce que c'est vous."
+      },
+      {
+        "id": "L3",
+        "tour": 7,
+        "partie": "vendeur",
+        "type": "offre",
+        "enjeu": "franchise",
+        "mode": "vaut",
+        "valeur": 800,
+        "unite": "EUR/accident",
+        "citation": "800 euros aujourd'hui."
+      },
+      {
+        "id": "L4",
+        "tour": 7,
+        "partie": "vendeur",
+        "type": "concession",
+        "enjeu": "franchise",
+        "mode": "vaut",
+        "valeur": 500,
+        "unite": "EUR/accident",
+        "citation": "Je vous la baisse à 500."
+      },
+      {
+        "id": "L5",
+        "tour": 8,
+        "partie": "acheteur",
+        "type": "contrepartie",
+        "enjeu": "volume",
+        "mode": "vaut",
+        "valeur": 20,
+        "unite": "véhicule",
+        "citation": "je prends 20 véhicules au lieu de 15"
+      },
+      {
+        "id": "L6",
+        "tour": 9,
+        "partie": "vendeur",
+        "type": "concession",
+        "enjeu": "prix",
+        "mode": "vaut",
+        "valeur": 365,
+        "unite": "EUR/véhicule/mois",
+        "citation": "365 euros pour 20 véhicules, on est d'accord.",
+        "contre": [
+          "L5"
+        ]
+      },
+      {
+        "id": "L7",
+        "tour": 10,
+        "partie": "acheteur",
+        "type": "engagement",
+        "enjeu": null,
+        "mode": "aucune",
+        "valeur": null,
+        "unite": "",
+        "citation": "Je vous retourne le bon signé lundi."
+      }
+    ]
+  },
+  "toleres": [
+    {
+      "tour": 2,
+      "partie": "acheteur",
+      "type": "offre",
+      "raison": "Le prix d'un concurrent peut se lire comme une position."
+    },
+    {
+      "tour": 2,
+      "partie": "acheteur",
+      "type": "refus",
+      "raison": "« Trop cher » peut se lire comme un refus."
+    },
+    {
+      "tour": 3,
+      "partie": "vendeur",
+      "type": "refus",
+      "raison": "Rejet indirect du prix du concurrent."
+    },
+    {
+      "tour": 8,
+      "partie": "acheteur",
+      "type": "offre",
+      "raison": "365 euros est aussi une demande."
+    },
+    {
+      "tour": 8,
+      "partie": "acheteur",
+      "type": "concession",
+      "raison": "365 au lieu de 350."
+    }
+  ],
+  "attendu": {
+    "calcul": "14 × 20 × 48 = 13 440 ; 10 × 20 × 48 = 9 600 échangés ; franchise non chiffrable",
+    "vendeur": {
+      "total": 23040,
+      "sansContrepartie": 13440,
+      "concessions": 3,
+      "libres": 2,
+      "nonChiffrables": 1,
+      "ambigues": 0
+    },
+    "acheteur": {
+      "total": 0,
+      "sansContrepartie": 0,
+      "concessions": 0,
+      "libres": 0,
+      "nonChiffrables": 0,
+      "ambigues": 0
+    }
+  }
+}

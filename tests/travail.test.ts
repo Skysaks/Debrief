@@ -38,7 +38,7 @@ test("une discussion WhatsApp garde ses auteurs et ses messages sur plusieurs li
   const l = qui(s).join("\n");
   assert.match(l, /Julien : Trop cher\s+je peux pas dépasser 38/); assert.ok(!/chiffrés|omis/.test(l));
 });
-test("les transcriptions ordinaires des douze cas ne sont jamais prises pour autre chose", () => {
+test("les transcriptions ordinaires du dépôt ne sont jamais prises pour autre chose", () => {
   for (const c of cas) assert.equal(lireSource(c.transcription.join("\n")).format, "transcription", c.id);
 });
 
@@ -103,11 +103,11 @@ test("tableur : décimales françaises, séparateurs protégés, formules désam
 
 test("le suivi additionne exactement les analyses, et compte ce qu'il ne chiffre pas", () => {
   const l = cas.map((c, i) => resumer(session(c), "vendeur", String(i))), b = cumuler(l);
-  assert.equal(b.nb, 12);
+  assert.equal(b.nb, cas.length);
   assert.equal(b.total, cas.reduce((s, c) => s + (ouvrir(c).a.bilans.vendeur.total ?? 0), 0));
   assert.equal(b.concessions, b.familles.reduce((s, f) => s + f.nb, 0));
   assert.equal(b.nonChiffrables, cas.reduce((s, c) => s + ouvrir(c).a.bilans.vendeur.nonChiffrables, 0));
-  assert.ok(b.frequents.every((h) => h.nb <= 12));
+  assert.ok(b.frequents.every((h) => h.nb <= cas.length));
   assert.deepEqual(cumuler([]), { nb: 0, concessions: 0, libres: 0, total: 0, sans: 0, completes: 0, nonChiffrables: 0, frequents: [], familles: [] });
 });
 test("une session sans date, ou avec une date fausse, se rouvre", () => {

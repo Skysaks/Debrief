@@ -3,6 +3,7 @@
  *   npm run banc                                  règles sans IA, 8 cas de réglage
  *   npm run banc -- --modele gemma4:12b           modèle local, 8 cas de réglage
  *   npm run banc -- --modele gemma4:12b --lot test    4 cas mis à l'écart, une fois le prompt figé
+ *   npm run banc -- --lot temoin                  6 cas écrits avant les règles de la 1.3
  */
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
@@ -17,7 +18,7 @@ import { lireReponse, verifier } from "../src/verifier.ts";
 const { values: o } = parseArgs({
   options: { modele: { type: "string" }, lot: { type: "string", default: "reglage" }, adresse: { type: "string" } },
 });
-if (o.lot !== "reglage" && o.lot !== "test") throw new Error("--lot vaut « reglage » ou « test ».");
+if (!["reglage", "test", "temoin"].includes(o.lot)) throw new Error("--lot vaut « reglage », « test » ou « temoin ».");
 
 const dossier = new URL("../donnees/cas/", import.meta.url);
 const cas = readdirSync(dossier).sort().map((f) => JSON.parse(readFileSync(new URL(f, dossier), "utf8")) as Cas).filter((c) => c.lot === o.lot);
@@ -64,4 +65,4 @@ mkdirSync(sortie, { recursive: true });
 const nom = `${(o.modele ?? "regles").replace(/[^\w.-]+/g, "-")}-${o.lot}.json`;
 writeFileSync(new URL(nom, sortie), JSON.stringify({ moteur, lot: o.lot, date: new Date().toISOString().slice(0, 10), synthese: s, cas: resultats }, null, 2) + "\n");
 console.log(`\nDétail enregistré dans resultats/${nom}`);
-if (o.lot === "test") console.log("Lot de test : si vous changez le prompt après l'avoir regardé, il ne mesure plus rien. Écrivez alors de nouveaux cas.");
+if (o.lot !== "reglage") console.log("Lot mis à l'écart : si vous changez le prompt après l'avoir regardé, il ne mesure plus rien. Écrivez alors de nouveaux cas.");

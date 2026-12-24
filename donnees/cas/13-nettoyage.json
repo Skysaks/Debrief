@@ -1,0 +1,214 @@
+{
+  "id": "13-nettoyage",
+  "titre": "Entretien de bureaux",
+  "resume": "Une prestataire baisse son prix et inclut les vitres ; le client cède sur le règlement.",
+  "lot": "temoin",
+  "piege": null,
+  "roles": {
+    "Malika": "vendeur",
+    "Bruno": "acheteur"
+  },
+  "transcription": [
+    "Malika : Pour vos 600 mètres carrés, nous sommes à 1 450 euros par mois, trois passages par semaine.",
+    "Bruno : Votre confrère me propose 1 200 euros.",
+    "Malika : Je connais leur prestation, ce n'est pas la même. Je peux faire 1 380 euros.",
+    "Bruno : Il faudrait aussi les vitres.",
+    "Malika : Les vitres sont en supplément, 90 euros par mois. Allez, je les inclus.",
+    "Bruno : Et le paiement ? Nous, c'est 45 jours fin de mois.",
+    "Malika : Nos factures sont à 30 jours.",
+    "Bruno : Bon, va pour 30 jours si vous démarrez le 2 janvier.",
+    "Malika : Le 2 janvier, aucun souci.",
+    "Bruno : On part sur douze mois, alors.",
+    "Malika : Entendu. Je vous adresse le contrat demain matin."
+  ],
+  "extraction": {
+    "enjeux": [
+      {
+        "id": "prix",
+        "libelle": "Prix mensuel",
+        "famille": "prix",
+        "type": "nombre",
+        "unite": "EUR/mois",
+        "hausse_favorise": "vendeur",
+        "depart": null,
+        "facteurs": [
+          {
+            "libelle": "durée",
+            "valeur": 12,
+            "unite": "mois",
+            "citation": "On part sur douze mois"
+          }
+        ]
+      },
+      {
+        "id": "vitres",
+        "libelle": "Nettoyage des vitres",
+        "famille": "service",
+        "type": "choix",
+        "unite": "",
+        "hausse_favorise": null,
+        "depart": "en supplément",
+        "facteurs": [
+          {
+            "libelle": "supplément vitres",
+            "valeur": 90,
+            "unite": "EUR/mois",
+            "citation": "90 euros par mois"
+          },
+          {
+            "libelle": "durée",
+            "valeur": 12,
+            "unite": "mois",
+            "citation": "On part sur douze mois"
+          }
+        ]
+      },
+      {
+        "id": "paiement",
+        "libelle": "Délai de règlement",
+        "famille": "paiement",
+        "type": "nombre",
+        "unite": "jour",
+        "hausse_favorise": "acheteur",
+        "depart": null,
+        "facteurs": []
+      },
+      {
+        "id": "demarrage",
+        "libelle": "Date de démarrage",
+        "famille": "delai",
+        "type": "choix",
+        "unite": "",
+        "hausse_favorise": null,
+        "depart": null,
+        "facteurs": []
+      }
+    ],
+    "lignes": [
+      {
+        "id": "L1",
+        "tour": 1,
+        "partie": "vendeur",
+        "type": "offre",
+        "enjeu": "prix",
+        "mode": "vaut",
+        "valeur": 1450,
+        "unite": "EUR/mois",
+        "citation": "nous sommes à 1 450 euros par mois"
+      },
+      {
+        "id": "L2",
+        "tour": 3,
+        "partie": "vendeur",
+        "type": "concession",
+        "enjeu": "prix",
+        "mode": "vaut",
+        "valeur": 1380,
+        "unite": "EUR/mois",
+        "citation": "Je peux faire 1 380 euros."
+      },
+      {
+        "id": "L3",
+        "tour": 5,
+        "partie": "vendeur",
+        "type": "concession",
+        "enjeu": "vitres",
+        "mode": "vaut",
+        "valeur": "incluses",
+        "unite": "",
+        "citation": "Allez, je les inclus."
+      },
+      {
+        "id": "L4",
+        "tour": 6,
+        "partie": "acheteur",
+        "type": "offre",
+        "enjeu": "paiement",
+        "mode": "vaut",
+        "valeur": 45,
+        "unite": "jour",
+        "citation": "Nous, c'est 45 jours fin de mois."
+      },
+      {
+        "id": "L5",
+        "tour": 7,
+        "partie": "vendeur",
+        "type": "offre",
+        "enjeu": "paiement",
+        "mode": "vaut",
+        "valeur": 30,
+        "unite": "jour",
+        "citation": "Nos factures sont à 30 jours."
+      },
+      {
+        "id": "L6",
+        "tour": 8,
+        "partie": "acheteur",
+        "type": "concession",
+        "enjeu": "paiement",
+        "mode": "vaut",
+        "valeur": 30,
+        "unite": "jour",
+        "citation": "va pour 30 jours si vous démarrez le 2 janvier",
+        "contre": [
+          "L7"
+        ]
+      },
+      {
+        "id": "L7",
+        "tour": 9,
+        "partie": "vendeur",
+        "type": "contrepartie",
+        "enjeu": "demarrage",
+        "mode": "vaut",
+        "valeur": "2 janvier",
+        "unite": "",
+        "citation": "Le 2 janvier, aucun souci."
+      },
+      {
+        "id": "L8",
+        "tour": 11,
+        "partie": "vendeur",
+        "type": "engagement",
+        "enjeu": null,
+        "mode": "aucune",
+        "valeur": null,
+        "unite": "",
+        "citation": "Je vous adresse le contrat demain matin."
+      }
+    ]
+  },
+  "toleres": [
+    {
+      "tour": 2,
+      "partie": "acheteur",
+      "type": "offre",
+      "raison": "Le prix d'un concurrent peut se lire comme une position."
+    },
+    {
+      "tour": 10,
+      "partie": "acheteur",
+      "type": "offre",
+      "raison": "La durée est posée sans avoir été discutée."
+    }
+  ],
+  "attendu": {
+    "calcul": "70 × 12 = 840 ; vitres 90 × 12 = 1 080 ; le règlement n'est pas chiffrable",
+    "vendeur": {
+      "total": 1920,
+      "sansContrepartie": 1920,
+      "concessions": 2,
+      "libres": 2,
+      "nonChiffrables": 0,
+      "ambigues": 0
+    },
+    "acheteur": {
+      "total": null,
+      "sansContrepartie": null,
+      "concessions": 1,
+      "libres": 0,
+      "nonChiffrables": 1,
+      "ambigues": 0
+    }
+  }
+}

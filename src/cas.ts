@@ -7,7 +7,8 @@ export interface Cas {
   id: string;
   titre: string;
   resume: string;
-  lot: "reglage" | "test";
+  /** « test » a servi à juger les premières règles, puis au réglage des suivantes. « temoin » a été écrit avant elles, sans leur servir. */
+  lot: "reglage" | "test" | "temoin";
   piege: string | null;
   roles: Roles;
   transcription: string[];

@@ -9,8 +9,9 @@ import { verifier } from "../src/verifier.ts";
 const dossier = new URL("../donnees/cas/", import.meta.url);
 const cas = readdirSync(dossier).sort().map((f) => JSON.parse(readFileSync(new URL(f, dossier), "utf8")) as Cas);
 
-test("12 cas : 8 de réglage, 4 de test, 5 pièges présents dans le réglage", () => {
-  assert.equal(cas.length, 12);
+test("18 cas : 8 de réglage, 4 de test, 6 témoins, 5 pièges présents dans le réglage", () => {
+  assert.equal(cas.length, 18);
+  assert.equal(cas.filter((c) => c.lot === "temoin").length, 6);
   assert.equal(cas.filter((c) => c.lot === "test").length, 4);
   assert.deepEqual(
     cas.filter((c) => c.lot === "reglage" && c.piege).map((c) => c.piege),

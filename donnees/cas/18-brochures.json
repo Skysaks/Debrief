@@ -1,0 +1,160 @@
+{
+  "id": "18-brochures",
+  "titre": "Impression de brochures",
+  "resume": "L'imprimeuse ne cède rien, malgré un prix rappelé et un cadeau déjà compris.",
+  "lot": "temoin",
+  "piege": "fausse concession",
+  "roles": {
+    "Odile": "vendeur",
+    "Karl": "acheteur"
+  },
+  "transcription": [
+    "Odile : Les 5 000 brochures, c'est 2 100 euros, livraison comprise.",
+    "Karl : L'an dernier, vous m'aviez fait 1 900 euros.",
+    "Odile : Le papier a augmenté. Je reste à 2 100 euros.",
+    "Karl : Vous pouvez m'offrir la livraison, au moins ?",
+    "Odile : Elle est déjà comprise, je vous le disais.",
+    "Karl : C'est vrai. Moi, je règle à 60 jours.",
+    "Odile : Non, 30 jours, c'est la règle pour tous nos clients.",
+    "Karl : Bon, très bien, 30 jours.",
+    "Odile : Vous aurez une épreuve à valider mercredi.",
+    "Karl : Je vous la renvoie le jour même."
+  ],
+  "extraction": {
+    "enjeux": [
+      {
+        "id": "prix",
+        "libelle": "Prix des brochures",
+        "famille": "prix",
+        "type": "nombre",
+        "unite": "EUR",
+        "hausse_favorise": "vendeur",
+        "depart": null,
+        "facteurs": []
+      },
+      {
+        "id": "paiement",
+        "libelle": "Délai de règlement",
+        "famille": "paiement",
+        "type": "nombre",
+        "unite": "jour",
+        "hausse_favorise": "acheteur",
+        "depart": null,
+        "facteurs": []
+      }
+    ],
+    "lignes": [
+      {
+        "id": "L1",
+        "tour": 1,
+        "partie": "vendeur",
+        "type": "offre",
+        "enjeu": "prix",
+        "mode": "vaut",
+        "valeur": 2100,
+        "unite": "EUR",
+        "citation": "c'est 2 100 euros, livraison comprise"
+      },
+      {
+        "id": "L2",
+        "tour": 3,
+        "partie": "vendeur",
+        "type": "refus",
+        "enjeu": "prix",
+        "mode": "aucune",
+        "valeur": null,
+        "unite": "",
+        "citation": "Je reste à 2 100 euros."
+      },
+      {
+        "id": "L3",
+        "tour": 6,
+        "partie": "acheteur",
+        "type": "offre",
+        "enjeu": "paiement",
+        "mode": "vaut",
+        "valeur": 60,
+        "unite": "jour",
+        "citation": "Moi, je règle à 60 jours."
+      },
+      {
+        "id": "L4",
+        "tour": 7,
+        "partie": "vendeur",
+        "type": "refus",
+        "enjeu": "paiement",
+        "mode": "aucune",
+        "valeur": null,
+        "unite": "",
+        "citation": "Non, 30 jours, c'est la règle pour tous nos clients."
+      },
+      {
+        "id": "L5",
+        "tour": 8,
+        "partie": "acheteur",
+        "type": "concession",
+        "enjeu": "paiement",
+        "mode": "vaut",
+        "valeur": 30,
+        "unite": "jour",
+        "citation": "Bon, très bien, 30 jours."
+      },
+      {
+        "id": "L6",
+        "tour": 10,
+        "partie": "acheteur",
+        "type": "engagement",
+        "enjeu": null,
+        "mode": "aucune",
+        "valeur": null,
+        "unite": "",
+        "citation": "Je vous la renvoie le jour même."
+      }
+    ]
+  },
+  "toleres": [
+    {
+      "tour": 3,
+      "partie": "vendeur",
+      "type": "offre",
+      "raison": "Le prix de départ est répété."
+    },
+    {
+      "tour": 5,
+      "partie": "vendeur",
+      "type": "refus",
+      "raison": "Rien de plus n'est accordé."
+    },
+    {
+      "tour": 7,
+      "partie": "vendeur",
+      "type": "offre",
+      "raison": "Le refus contient aussi une position à 30 jours."
+    },
+    {
+      "tour": 9,
+      "partie": "vendeur",
+      "type": "engagement",
+      "raison": "Une épreuve est promise pour mercredi."
+    }
+  ],
+  "attendu": {
+    "calcul": "Aucun montant cédé ; le règlement n'est pas chiffrable",
+    "vendeur": {
+      "total": 0,
+      "sansContrepartie": 0,
+      "concessions": 0,
+      "libres": 0,
+      "nonChiffrables": 0,
+      "ambigues": 0
+    },
+    "acheteur": {
+      "total": null,
+      "sansContrepartie": null,
+      "concessions": 1,
+      "libres": 1,
+      "nonChiffrables": 1,
+      "ambigues": 0
+    }
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "id": "16-embauche",
+  "titre": "Proposition d'embauche",
+  "resume": "Un employeur monte, une candidate descend contre du télétravail.",
+  "lot": "temoin",
+  "piege": null,
+  "roles": {
+    "Nora": "vendeur",
+    "Monsieur Pereira": "acheteur"
+  },
+  "transcription": [
+    "Monsieur Pereira : Nous vous proposons 41 000 euros brut par an.",
+    "Nora : Je visais plutôt 46 000 euros.",
+    "Monsieur Pereira : Je peux monter à 43 000, pas plus.",
+    "Nora : Et les tickets restaurant ?",
+    "Monsieur Pereira : On n'en a pas. Par contre, on a deux jours de télétravail par semaine.",
+    "Nora : J'aurais besoin de trois jours.",
+    "Monsieur Pereira : Trois jours, c'est bon.",
+    "Nora : Alors je descends à 44 000 euros.",
+    "Monsieur Pereira : 44 000 euros, vendu, si vous commencez le 1er février.",
+    "Nora : Le 1er février, ça me convient.",
+    "Monsieur Pereira : Je vous fais suivre la promesse d'embauche demain."
+  ],
+  "extraction": {
+    "enjeux": [
+      {
+        "id": "salaire",
+        "libelle": "Salaire brut annuel",
+        "famille": "prix",
+        "type": "nombre",
+        "unite": "EUR",
+        "hausse_favorise": "vendeur",
+        "depart": null,
+        "facteurs": []
+      },
+      {
+        "id": "teletravail",
+        "libelle": "Télétravail",
+        "famille": "service",
+        "type": "nombre",
+        "unite": "jour",
+        "hausse_favorise": "vendeur",
+        "depart": null,
+        "facteurs": []
+      },
+      {
+        "id": "date",
+        "libelle": "Date d'arrivée",
+        "famille": "delai",
+        "type": "choix",
+        "unite": "",
+        "hausse_favorise": null,
+        "depart": null,
+        "facteurs": []
+      }
+    ],
+    "lignes": [
+      {
+        "id": "L1",
+        "tour": 1,
+        "partie": "acheteur",
+        "type": "offre",
+        "enjeu": "salaire",
+        "mode": "vaut",
+        "valeur": 41000,
+        "unite": "EUR",
+        "citation": "Nous vous proposons 41 000 euros brut par an."
+      },
+      {
+        "id": "L2",
+        "tour": 2,
+        "partie": "vendeur",
+        "type": "offre",
+        "enjeu": "salaire",
+        "mode": "vaut",
+        "valeur": 46000,
+        "unite": "EUR",
+        "citation": "Je visais plutôt 46 000 euros."
+      },
+      {
+        "id": "L3",
+        "tour": 3,
+        "partie": "acheteur",
+        "type": "concession",
+        "enjeu": "salaire",
+        "mode": "vaut",
+        "valeur": 43000,
+        "unite": "EUR",
+        "citation": "Je peux monter à 43 000, pas plus."
+      },
+      {
+        "id": "L4",
+        "tour": 5,
+        "partie": "acheteur",
+        "type": "offre",
+        "enjeu": "teletravail",
+        "mode": "vaut",
+        "valeur": 2,
+        "unite": "jour",
+        "citation": "on a deux jours de télétravail par semaine"
+      },
+      {
+        "id": "L5",
+        "tour": 6,
+        "partie": "vendeur",
+        "type": "offre",
+        "enjeu": "teletravail",
+        "mode": "vaut",
+        "valeur": 3,
+        "unite": "jour",
+        "citation": "J'aurais besoin de trois jours."
+      },
+      {
+        "id": "L6",
+        "tour": 7,
+        "partie": "acheteur",
+        "type": "concession",
+        "enjeu": "teletravail",
+        "mode": "vaut",
+        "valeur": 3,
+        "unite": "jour",
+        "citation": "Trois jours, c'est bon.",
+        "contre": [
+          "L7"
+        ]
+      },
+      {
+        "id": "L7",
+        "tour": 8,
+        "partie": "vendeur",
+        "type": "concession",
+        "enjeu": "salaire",
+        "mode": "vaut",
+        "valeur": 44000,
+        "unite": "EUR",
+        "citation": "Alors je descends à 44 000 euros.",
+        "contre": [
+          "L6"
+        ]
+      },
+      {
+        "id": "L8",
+        "tour": 9,
+        "partie": "acheteur",
+        "type": "concession",
+        "enjeu": "salaire",
+        "mode": "vaut",
+        "valeur": 44000,
+        "unite": "EUR",
+        "citation": "44 000 euros, vendu, si vous commencez le 1er février.",
+        "contre": [
+          "L9"
+        ]
+      },
+      {
+        "id": "L9",
+        "tour": 10,
+        "partie": "vendeur",
+        "type": "contrepartie",
+        "enjeu": "date",
+        "mode": "vaut",
+        "valeur": "1er février",
+        "unite": "",
+        "citation": "Le 1er février, ça me convient."
+      },
+      {
+        "id": "L10",
+        "tour": 11,
+        "partie": "acheteur",
+        "type": "engagement",
+        "enjeu": null,
+        "mode": "aucune",
+        "valeur": null,
+        "unite": "",
+        "citation": "Je vous fais suivre la promesse d'embauche demain."
+      }
+    ]
+  },
+  "toleres": [
+    {
+      "tour": 5,
+      "partie": "acheteur",
+      "type": "refus",
+      "raison": "« On n'en a pas » peut se lire comme un refus."
+    }
+  ],
+  "attendu": {
+    "calcul": "Employeur 2 000 sans rien, puis 1 000 échangés ; candidate 2 000 échangés",
+    "vendeur": {
+      "total": 2000,
+      "sansContrepartie": 0,
+      "concessions": 1,
+      "libres": 0,
+      "nonChiffrables": 0,
+      "ambigues": 0
+    },
+    "acheteur": {
+      "total": 3000,
+      "sansContrepartie": 2000,
+      "concessions": 3,
+      "libres": 1,
+      "nonChiffrables": 1,
+      "ambigues": 0
+    }
+  }
+}

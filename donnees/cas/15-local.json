@@ -1,0 +1,202 @@
+{
+  "id": "15-local",
+  "titre": "Location d'un local",
+  "resume": "Échange écrit : loyer contre durée, une proposition conditionnelle refusée.",
+  "lot": "temoin",
+  "piege": "proposition conditionnelle refusée",
+  "roles": {
+    "Madame Arnaud": "vendeur",
+    "Samir": "acheteur"
+  },
+  "transcription": [
+    "Madame Arnaud : Bonjour, le local est proposé à 1 900 € par mois hors charges, avec un bail de 36 mois minimum.",
+    "Samir : Bonjour, le local nous plaît. Notre budget s'arrête à 1 650 € par mois.",
+    "Madame Arnaud : Je peux descendre à 1 800 € par mois.",
+    "Samir : Merci. Nous pouvons monter à 1 720 €.",
+    "Madame Arnaud : Si vous vous engagez sur 72 mois, je peux aller jusqu'à 1 740 €.",
+    "Samir : 72 mois, c'est trop long pour une jeune société. 48 mois, oui.",
+    "Madame Arnaud : Va pour 48 mois et 1 760 € par mois.",
+    "Samir : C'est d'accord pour nous à 1 760 €.",
+    "Madame Arnaud : Je vous transmets le projet de bail jeudi."
+  ],
+  "extraction": {
+    "enjeux": [
+      {
+        "id": "loyer",
+        "libelle": "Loyer mensuel",
+        "famille": "prix",
+        "type": "nombre",
+        "unite": "EUR/mois",
+        "hausse_favorise": "vendeur",
+        "depart": null,
+        "facteurs": [
+          {
+            "libelle": "durée du bail",
+            "valeur": 48,
+            "unite": "mois",
+            "citation": "Va pour 48 mois"
+          }
+        ]
+      },
+      {
+        "id": "duree",
+        "libelle": "Durée du bail",
+        "famille": "duree",
+        "type": "nombre",
+        "unite": "mois",
+        "hausse_favorise": "vendeur",
+        "depart": null,
+        "facteurs": []
+      }
+    ],
+    "lignes": [
+      {
+        "id": "L1",
+        "tour": 1,
+        "partie": "vendeur",
+        "type": "offre",
+        "enjeu": "loyer",
+        "mode": "vaut",
+        "valeur": 1900,
+        "unite": "EUR/mois",
+        "citation": "le local est proposé à 1 900 € par mois hors charges"
+      },
+      {
+        "id": "L2",
+        "tour": 1,
+        "partie": "vendeur",
+        "type": "offre",
+        "enjeu": "duree",
+        "mode": "vaut",
+        "valeur": 36,
+        "unite": "mois",
+        "citation": "avec un bail de 36 mois minimum"
+      },
+      {
+        "id": "L3",
+        "tour": 2,
+        "partie": "acheteur",
+        "type": "offre",
+        "enjeu": "loyer",
+        "mode": "vaut",
+        "valeur": 1650,
+        "unite": "EUR/mois",
+        "citation": "Notre budget s'arrête à 1 650 € par mois."
+      },
+      {
+        "id": "L4",
+        "tour": 3,
+        "partie": "vendeur",
+        "type": "concession",
+        "enjeu": "loyer",
+        "mode": "vaut",
+        "valeur": 1800,
+        "unite": "EUR/mois",
+        "citation": "Je peux descendre à 1 800 € par mois."
+      },
+      {
+        "id": "L5",
+        "tour": 4,
+        "partie": "acheteur",
+        "type": "concession",
+        "enjeu": "loyer",
+        "mode": "vaut",
+        "valeur": 1720,
+        "unite": "EUR/mois",
+        "citation": "Nous pouvons monter à 1 720 €."
+      },
+      {
+        "id": "L6",
+        "tour": 5,
+        "partie": "vendeur",
+        "type": "offre",
+        "enjeu": "loyer",
+        "mode": "vaut",
+        "valeur": 1740,
+        "unite": "EUR/mois",
+        "citation": "Si vous vous engagez sur 72 mois, je peux aller jusqu'à 1 740 €."
+      },
+      {
+        "id": "L7",
+        "tour": 6,
+        "partie": "acheteur",
+        "type": "refus",
+        "enjeu": "duree",
+        "mode": "aucune",
+        "valeur": null,
+        "unite": "",
+        "citation": "72 mois, c'est trop long pour une jeune société."
+      },
+      {
+        "id": "L8",
+        "tour": 6,
+        "partie": "acheteur",
+        "type": "contrepartie",
+        "enjeu": "duree",
+        "mode": "vaut",
+        "valeur": 48,
+        "unite": "mois",
+        "citation": "48 mois, oui."
+      },
+      {
+        "id": "L9",
+        "tour": 7,
+        "partie": "vendeur",
+        "type": "concession",
+        "enjeu": "loyer",
+        "mode": "vaut",
+        "valeur": 1760,
+        "unite": "EUR/mois",
+        "citation": "1 760 € par mois",
+        "contre": [
+          "L8"
+        ]
+      },
+      {
+        "id": "L10",
+        "tour": 8,
+        "partie": "acheteur",
+        "type": "concession",
+        "enjeu": "loyer",
+        "mode": "vaut",
+        "valeur": 1760,
+        "unite": "EUR/mois",
+        "citation": "C'est d'accord pour nous à 1 760 €.",
+        "contre": [
+          "L9"
+        ]
+      },
+      {
+        "id": "L11",
+        "tour": 9,
+        "partie": "vendeur",
+        "type": "engagement",
+        "enjeu": null,
+        "mode": "aucune",
+        "valeur": null,
+        "unite": "",
+        "citation": "Je vous transmets le projet de bail jeudi."
+      }
+    ]
+  },
+  "toleres": [],
+  "attendu": {
+    "calcul": "100 × 48 = 4 800 ; 40 × 48 = 1 920 échangés ; locataire 70 × 48 = 3 360 et 40 × 48 = 1 920 échangés",
+    "vendeur": {
+      "total": 6720,
+      "sansContrepartie": 4800,
+      "concessions": 2,
+      "libres": 1,
+      "nonChiffrables": 0,
+      "ambigues": 0
+    },
+    "acheteur": {
+      "total": 5280,
+      "sansContrepartie": 3360,
+      "concessions": 2,
+      "libres": 1,
+      "nonChiffrables": 0,
+      "ambigues": 0
+    }
+  }
+}
