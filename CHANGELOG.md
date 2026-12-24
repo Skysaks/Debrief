@@ -2,6 +2,19 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions datées.
 
+## [1.1.0] — 2026-12-24
+
+### Ajouté
+
+- Autopsie de l'accord signé, avec un mandat PARETO : valeur face à la réserve, écarts au mandat, et meilleur accord qui existait sans perte estimée pour l'autre, avec sa solidité.
+- Valeur des contreparties, en points ou en euros ; contreparties symboliques signalées.
+- Termes signés lus dans l'échange avec leur citation, corrigeables, enregistrés avec l'analyse et repris dans le compte rendu.
+- Mandat fictif pour l'exemple « Licences », et test de la chaîne PARETO, MANDAT, DÉBRIEF.
+
+### Corrigé
+
+- Journal MANDAT : quand l'autre choisit une option d'une proposition multiple, ce sont ses termes qui font l'accord.
+
 ## [1.0.0] — 2026-12-23
 
 ### Ajouté

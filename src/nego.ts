@@ -112,11 +112,13 @@ export function importerJournal(n: Nego, existante?: { t: Transcription; roles: 
   const table: Record<Role, Record<string, Valeur>> = { vendeur: {}, acheteur: {} };
   let proposees = rejets.length;
   let dernierTour = 0;
+  let accord: Record<string, Valeur> | undefined;
   valides.forEach((c, i) => {
     const partie = roleDe.get(c.partie)!;
     const autre: Role = partie === "vendeur" ? "acheteur" : "vendeur";
     // « J'accepte » vaut adoption de la dernière position adverse : la concession est réelle même si le journal ne la nomme pas.
     const termes: Record<string, Valeur> = c.type === "acceptation" && !Object.keys(c.termes ?? {}).length ? { ...table[autre] } : { ...(c.termes ?? {}) };
+    if (c.type === "acceptation") accord = { ...table[autre], ...termes };
     const bouges = Object.entries(termes).filter(([id, v]) => enjeux.some((e) => e.id === id) && !(id in table[partie] && table[partie][id] === v));
     const rupture = c.type === "retrait" && !Object.keys(c.termes ?? {}).length; // MANDAT quitte la table
     const entrees: [string | null, Valeur][] = rupture || c.type === "refus" || (c.type === "acceptation" && !bouges.length) || !bouges.length ? [[null, null]] : bouges;
@@ -144,7 +146,7 @@ export function importerJournal(n: Nego, existante?: { t: Transcription; roles: 
     }
   });
   lierPaquets(lignes);
-  return { t, roles, registre: { enjeux, lignes, rejets, proposees } };
+  return { t, roles, registre: { enjeux, lignes, rejets, proposees, ...(accord ? { accord } : {}) } };
 }
 
 /** Premier message suivant de la partie qui énonce toutes les valeurs du coup : la citation est alors ce message entier. */

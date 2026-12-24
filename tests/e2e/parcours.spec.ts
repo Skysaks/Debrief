@@ -113,3 +113,16 @@ test("fichiers : analyse rouverte, journal MANDAT, mandat, export commun", async
   await page.click("[data-export=nego]");
   expect(JSON.parse(readFileSync((await (await exporte).path())!, "utf8")).schema).toBe("nego/1");
 });
+
+test("l'accord signé face au mandat : terme corrigé, recalcul, retour à ce qui a été dit", async ({ page }) => {
+  await page.goto(PAGE);
+  await expect(page.locator("#titre-autopsie")).toHaveText(/Signé sous votre réserve, alors qu'un accord à 39 existait/);
+  await page.selectOption("#accord-1", "36");
+  await expect(page.locator("#titre-autopsie")).not.toHaveText(/Signé sous/);
+  await expect(page.locator("#autopsie .ecarts")).toHaveCount(0);
+  await page.click("[data-accord-oter=duree]");
+  await expect(page.locator("#titre-autopsie")).toHaveText(/Signé sous votre réserve/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.click("[data-exemple='03-transport']");
+  await expect(page.locator("#bloc-autopsie")).toBeHidden();
+});

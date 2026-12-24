@@ -18,11 +18,14 @@ Call-analysis tools score the salesperson. DÉBRIEF prices what was given away f
 
 - **AI spots, code checks and calculates.** Every line needs a quote found word for word in the transcript, spoken by the right party. Otherwise it is rejected and reported.
 - **No estimates.** Missing data? The line reads "non chiffrable" (cannot be priced) and says what is missing.
+- **Was there a better deal?** With a [PARETO](https://github.com/Skysaks/Pareto) mandate, the tool compares the signed deal with every deal that was allowed.
 - **Every line can be corrected in one step**, with instant recalculation and undo.
 
 | Desktop | Phone |
 |---|---|
 | ![Ledger and transcript side by side](docs/captures/registre.png) | <img src="docs/captures/index-mobile.png" alt="DÉBRIEF on a phone" width="260"> |
+
+![The signed deal is worth 23, below the reserve of 30; a deal worth 39 was possible](docs/captures/autopsie.png)
 
 ## Try it
 
@@ -51,12 +54,17 @@ Command line: `npm run extraire -- call.txt --modele gemma4:12b`
 | Check that units reduce to euros | code | `src/unites.ts` |
 | Compute costs, take-backs, unreciprocated share, speed, size | code | `src/calcul.ts` |
 | Suggest a counterpart that could have been asked for | rules | `src/pistes.ts` |
+| Compare the signed deal with the deals the mandate allowed | code | `src/autopsie.ts` |
 
 **Quote check.** Only typing differences are tolerated: apostrophe, quotation mark and dash shapes, number of spaces. Case, accents, punctuation and words must match. The displayed text is cut from the transcript, never copied from the model's answer. A number missing from the quote is erased.
 
 **Cost of a concession.** Gap from the same party's previous position, times factors that are quoted or typed in: €3 × 120 licences × 12 months = €4,320. If the product does not come out in euros, no amount is shown.
 
 **A step back** first takes back the latest concession on the same issue.
+
+**What a counterpart is worth.** What was obtained is counted in the same unit as what was given up: points if a mandate allows it, euros otherwise. Below a quarter of the value given up, the counterpart is flagged as token.
+
+**The deal autopsy.** Each signed term is read from the exchange, with its quote, or typed in. The code then lists every deal the mandate allowed and keeps those worth more to you without being worth less to the other side. Since their priorities are an estimate, each candidate is replayed on 200 variants of those priorities: the tool picks the one whose gain holds up best, and shows in what share of the variants it still suited them.
 
 ## Results
 
@@ -87,6 +95,8 @@ Details, error by error, go to `resultats/`. An ambiguous concession read as fir
 | Falsified reference quotes (word altered, removed or added, number changed) | 302 rejected of 302 |
 | Lines attributed to the wrong party | all rejected |
 | Totals of the 12 cases, worked out without the code | 12 matched of 12 |
+| Better deal, compared with a separately written enumeration | same list of allowed deals, same values |
+| Full chain: PARETO mandate, negotiated by MANDAT, read back here | signed terms recovered |
 
 `npm test` replays everything.
 
@@ -109,7 +119,8 @@ One bug found by the reference totals: the share left after a take-back was roun
 - **An exact quote does not prove the reading.** The check guarantees that the sentence exists and who said it, not that it is a concession. Hence manual correction.
 - **Cost is not lost margin.** It starts from the opening position: opening higher inflates the amounts given up.
 - **Costs are computed one at a time.** If volume changes along the way, the total may differ from the final contract.
-- **The concession/counterpart link is binary.** A token counterpart is enough to take a concession out of the "for nothing" share.
+- **The concession/counterpart link is still binary in the totals.** A token counterpart still takes a concession out of the "for nothing" share, but it is flagged whenever its value can be computed.
+- **"A better deal existed" does not mean "they would have accepted it".** The calculation rests on your mandate and an estimate of the other side. Without that estimate in the mandate, the tool claims nothing.
 - **Suggestions are negotiation practice**, not predictions.
 - **Length**: about 26,000 characters locally, or half an hour of conversation. Beyond that, the tool refuses rather than truncates.
 - **Euros only.**
@@ -128,8 +139,8 @@ One bug found by the reference totals: the share left after a take-back was roun
 
 DÉBRIEF reads and writes the format shared with MANDAT (negotiation agent) and PARETO (offer designer), with no added key.
 
-- A **PARETO mandate** adds a cost in utility points, limit breaches, and the counterparts the mandate required.
-- A **MANDAT log** becomes a ledger. MANDAT does not quote its own messages: paste the transcript too, and the code finds the sentences there. Without it, those lines are rejected.
+- A **PARETO mandate** adds a cost in utility points, limit breaches, the counterparts the mandate required, and the deal autopsy.
+- A **MANDAT log** becomes a ledger. Since version 1.1, MANDAT includes its own messages. With an older log, paste the transcript too: the code finds the sentences there, otherwise those lines are rejected.
 
 How open points are read, and what the format does not carry: [docs/FORMAT.md](docs/FORMAT.md) (in French).
 

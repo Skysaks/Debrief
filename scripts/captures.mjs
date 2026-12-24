@@ -54,6 +54,7 @@ for (const entry of config.pages.filter((p) => p.captures !== false)) {
 {
   const entry = config.pages[0];
   await shoot(entry, { width: 1280, height: 900, scale: 1, mobile: false, file: 'registre.png', steps: [{ eval: "scrollTo(0, document.querySelector('.deux').getBoundingClientRect().top + scrollY - 28)" }] });
+  await shoot(entry, { width: 1280, height: 860, scale: 1, mobile: false, file: 'autopsie.png', steps: [{ eval: "scrollTo(0, document.querySelector('#bloc-autopsie').getBoundingClientRect().top + scrollY - 40)" }] });
 }
 
 // Image de partage 1280 × 640 (Settings → Social preview, et aperçu des liens sur X).

@@ -1,9 +1,11 @@
 import journalExemple from "../../donnees/nego/journal-mandat.json" with { type: "json" };
+import mandatLicences from "../../donnees/nego/mandat-licences.json" with { type: "json" };
 import mandatExemple from "../../donnees/nego/mandat-pareto.json" with { type: "json" };
 import casLicences from "../../donnees/cas/01-licences.json" with { type: "json" };
 import casTransport from "../../donnees/cas/03-transport.json" with { type: "json" };
 import casTraiteur from "../../donnees/cas/06-traiteur.json" with { type: "json" };
 import { anonymiser, demasquer, type Anonymisation } from "../anonymiser.ts";
+import { autopsier, type Autopsie, type Terme } from "../autopsie.ts";
 import { analyser, positionDe, valeurLisible, type Analyse, type LigneCalculee } from "../calcul.ts";
 import { transcriptionDuCas, type Cas } from "../cas.ts";
 import { enMarkdown } from "../markdown.ts";
@@ -15,7 +17,7 @@ import { proposerPiste, RESERVE } from "../pistes.ts";
 import { construirePrompt } from "../prompt.ts";
 import { estSession, rouvrir, type Session } from "../session.ts";
 import { devinerRoles, lireTranscription } from "../texte.ts";
-import { ROLES, TYPES_LIGNE, type Enjeu, type Ligne, type Nego, type Preuve, type Registre, type Role, type Roles, type Transcription, type TypeLigne } from "../types.ts";
+import { ROLES, TYPES_LIGNE, type Enjeu, type Ligne, type Nego, type Preuve, type Registre, type Role, type Roles, type Transcription, type TypeLigne, type Valeur } from "../types.ts";
 import { euros, nombre, uniteLisible } from "../unites.ts";
 import { estContrepartiePossible, lireReponse, trier, verifier } from "../verifier.ts";
 import { dessinerFrise, glyphe } from "./frise.ts";
@@ -23,24 +25,27 @@ import { $, copier, e, enregistrer, horloge, options } from "./html.ts";
 
 /* ---------- État ---------- */
 
-interface Etat { titre: string; provenance: string; t: Transcription; roles: Roles; registre: Registre; mandat: Nego | null; exemple: string | null }
+interface Etat { titre: string; provenance: string; t: Transcription; roles: Roles; registre: Registre; mandat: Nego | null; exemple: string | null; accord?: Record<string, Valeur> }
 
 const EXEMPLES = [
-  { nom: "Licences", cas: casLicences as unknown as Cas },
+  { nom: "Licences", cas: casLicences as unknown as Cas, mandat: mandatLicences as unknown },
   { nom: "Traiteur", cas: casTraiteur as unknown as Cas },
   { nom: "Transport", cas: casTransport as unknown as Cas },
 ];
 const FICTIF = "Exemple fictif. Registre de référence, pas une extraction par modèle.";
 
-let etat: Etat = depuisCas(EXEMPLES[0]!.cas);
+let etat: Etat = depuisCas(EXEMPLES[0]!);
 let camp: Role = "vendeur";
 let analyse: Analyse;
 let historique: string[] = [];
 let rejetsOuverts = false;
 
-function depuisCas(c: Cas): Etat {
+function depuisCas({ cas: c, mandat: m }: { cas: Cas; mandat?: unknown }): Etat {
   const t = transcriptionDuCas(c);
-  return { titre: c.titre, provenance: FICTIF, t, roles: c.roles, registre: verifier(c.extraction, t, c.roles, "reference"), mandat: null, exemple: c.id };
+  const registre = verifier(c.extraction, t, c.roles, "reference");
+  const mandat = m ? lireNego(structuredClone(m)).nego : null;
+  if (mandat) rattacher(registre, mandat);
+  return { titre: c.titre, provenance: mandat ? `${FICTIF} Mandat du vendeur fictif lui aussi.` : FICTIF, t, roles: c.roles, registre, mandat, exemple: c.id };
 }
 
 function ouvrir(nouveau: Etat): void {
@@ -91,6 +96,7 @@ function afficher(): void {
   $("#faits").innerHTML = faits();
   tracer();
   afficherMoments();
+  afficherAutopsie();
   afficherControle();
   $("#registre").innerHTML = analyse.lignes.map(entree).join("") || `<p class="vide">Le registre est vide. Touchez + en face d'une réplique pour créer la première ligne.</p>`;
   $("#enjeux").innerHTML = etat.registre.enjeux.map(blocEnjeu).join("") + `<button data-enjeu-ajouter>Ajouter un enjeu</button>`;
@@ -99,8 +105,8 @@ function afficher(): void {
   const m = etat.mandat;
   $("#ajouter-mandat").textContent = m ? "Retirer le mandat" : "Ajouter un mandat PARETO";
   $("#etat-mandat").innerHTML = m
-    ? `Mandat chargé : ${e(m.enjeux.map((x) => x.libelle).join(", "))}. Les coûts s'affichent aussi en points d'utilité.`
-    : `Le mandat ajoute un coût en points et des pistes tirées de vos priorités. ${etat.exemple === "06-traiteur" ? `<button class="discret" data-mandat-exemple>Essayer avec un mandat d'exemple</button>` : ""}`;
+    ? `Mandat chargé : ${e(m.enjeux.map((x) => x.libelle).join(", "))}. Les coûts s'affichent aussi en points, et l'accord signé est comparé à ceux qui étaient possibles.`
+    : `Avec un mandat préparé dans PARETO, l'outil cherche si un meilleur accord existait. ${etat.exemple === "06-traiteur" ? `<button class="discret" data-mandat-exemple>Essayer avec un mandat d'exemple</button>` : ""}`;
   if (actif) document.getElementById(actif)?.focus({ preventScroll: true });
 }
 
@@ -151,10 +157,66 @@ function afficherMoments(): void {
       <p class="gros">${euros(c.net!)}</p>
       <small>Tour ${c.ligne.preuve.tour}${instant(c.ligne.preuve.tour)}, ${e(c.enjeu!.libelle.toLowerCase())}${c.reste < 1 ? `. Coût net d'une reprise de ${euros(c.cout! - c.net!)}` : ""}</small>
       <blockquote data-aller="${e(c.ligne.id)}">«\u00a0${e(c.ligne.preuve.texte)}\u00a0»</blockquote>
-      <p>${c.libre ? "Rien obtenu en échange." : `Obtenu : ${e(c.obtenu.map(resume).join(", "))}.`}</p>
+      <p>${c.libre ? "Rien obtenu en échange." : `Obtenu : ${e(c.obtenu.map(resume).join(", "))}.${echange(c)}`}</p>
       <p class="piste">${e(p.texte)}<small>${RESERVE}</small></p>
     </article>`;
   }).join("") || `<p class="aide">Aucune concession chiffrable : complétez les données manquantes dans le registre.</p>`;
+}
+
+const pts = (n: number) => nombre(Math.round(n * 10) / 10);
+/** Ce que rapporte l'échange, dans la même unité que ce qu'il coûte. */
+function echange(c: LigneCalculee): string {
+  if (c.recu.points !== null && c.points !== null) return ` Cédé ${pts(c.points)} points, reçu ${pts(c.recu.points)}.`;
+  return c.recu.euros !== null && c.net !== null ? ` Cédé ${euros(c.net)}, reçu ${euros(c.recu.euros)}.` : "";
+}
+
+/* ---------- L'accord signé, face au mandat ---------- */
+
+const ORIGINES: Record<Terme["origine"], string> = { accord: "Accord des deux parties", avance: "Dernier mot dit", cite: "Cité dans l'échange", saisi: "Saisi à la main", inconnu: "Jamais évoqué : à compléter" };
+const lisible = (v: Valeur, unite: string) => (typeof v === "number" ? `${nombre(v)}\u00a0${uniteLisible(unite, v)}`.trim() : String(v ?? "?"));
+
+function titreAutopsie(x: Autopsie): string {
+  if (x.manquants.length) return `Complétez l'accord signé pour savoir s'il en existait un meilleur.`;
+  if (x.moi === null) return "L'accord signé contient un terme que le mandat ne permet pas d'évaluer.";
+  const sous = x.moi < x.reserve ? "Signé sous votre réserve" : null;
+  if (x.mieux) return `${sous ? `${sous}, alors qu'un` : "Un"} accord à ${Math.round(x.mieux.moi)} existait, sans perte estimée pour lui.`;
+  if (sous) return `${sous} : ${Math.round(x.moi)} sur 100, pour un minimum de ${nombre(x.reserve)}.`;
+  return x.autreEstime ? "Aucun accord nettement meilleur pour vous sans perte pour lui." : `L'accord vaut ${Math.round(x.moi)} sur 100 pour vous, au-dessus de votre réserve.`;
+}
+
+function champTerme(t: Terme, i: number): string {
+  const connus = t.domaine.map(String);
+  const v = t.valeur === null ? "" : String(t.valeur);
+  if (t.type === "nombre" && t.domaine.length === 2) return `<input id="accord-${i}" data-accord="${i}" type="text" inputmode="decimal" enterkeyhint="done" aria-label="${e(t.libelle)}, signé" value="${typeof t.valeur === "number" ? e(nombre(t.valeur)) : ""}">`;
+  const l = v && !connus.includes(v) ? [...connus, v] : connus;
+  return `<select id="accord-${i}" data-accord="${i}" aria-label="${e(t.libelle)}, signé">${options([...(v ? [] : [["", "?"] as [string, string]]), ...l.map((o) => [o, t.type === "nombre" ? lisible(Number(o), t.unite) : o] as [string, string])], v)}</select>`;
+}
+
+function afficherAutopsie(): void {
+  const x = autopsier(analyse, etat.mandat, etat.accord, etat.registre.accord);
+  $("#bloc-autopsie").hidden = !x;
+  if (!x) return;
+  $("#titre-autopsie").textContent = titreAutopsie(x);
+  const m = x.mieux;
+  const place = (n: number) => `left:${Math.min(100, Math.max(0, n))}%`;
+  const proches = m !== null && x.moi !== null && m.moi - x.moi < 34;
+  const echelle = x.moi === null ? "" : `<div class="echelle" role="img" aria-label="Valeur pour vous : signé ${Math.round(x.moi)}${m ? `, possible ${Math.round(m.moi)}` : ""}, réserve ${nombre(x.reserve)}">
+    ${m ? `<i class="gain" style="${place(x.moi)};width:${m.moi - x.moi}%"></i>` : ""}
+    <span class="seuil" style="${place(x.reserve)}"><b>Réserve ${nombre(x.reserve)}</b></span>
+    <span class="${proches || x.moi > 88 ? "gauche" : x.moi < 12 ? "droite" : ""}" style="${place(x.moi)}"><b>Signé ${Math.round(x.moi)}</b></span>
+    ${m ? `<span class="possible ${proches ? "droite" : ""}" style="${place(m.moi)}"><b>Possible ${Math.round(m.moi)}</b></span>` : ""}</div>`;
+  const signe = (n: number) => `${Math.round(n) > 0 ? "+" : Math.round(n) < 0 ? "−" : ""}${Math.abs(Math.round(n))}`;
+  const lignes = x.termes.map((t, i) => {
+    const c = m?.changements.find((k) => k.libelle === t.libelle);
+    const origine = t.preuve ? `<small><button class="lien" data-tour="${t.preuve.tour}">${ORIGINES[t.origine]}, tour ${t.preuve.tour}</button></small>` : `<small>${ORIGINES[t.origine]}${t.origine === "saisi" ? ` <button class="lien" data-accord-oter="${e(t.enjeu)}">Annuler</button>` : ""}</small>`;
+    return `<tr class="${c ? "bouge" : ""}"><th scope="row">${e(t.libelle)}</th><td class="${t.valeur === null ? "vide" : ""}">${champTerme(t, i)}${origine}</td>${m ? `<td>${c ? `<b>${e(lisible(c.a, t.unite))}</b><small>${signe(c.pourMoi)} pour vous, ${signe(c.pourLui)} pour lui</small>` : `<small>Inchangé</small>`}</td>` : ""}</tr>`;
+  }).join("");
+  $("#autopsie").innerHTML = `${echelle}
+    ${x.ecarts.length ? `<ul class="ecarts">${x.ecarts.map((k) => `<li>${e(k)}</li>`).join("")}</ul>` : ""}
+    <table class="termes"><colgroup><col><col>${m ? "<col>" : ""}</colgroup><thead><tr><th>Enjeu</th><th>Signé</th>${m ? "<th>Possible</th>" : ""}</tr></thead><tbody>${lignes}</tbody>
+    ${m && x.lui !== null ? `<tfoot><tr><th scope="row">Valeur pour lui, estimée</th><td>${Math.round(x.lui)}</td><td>${Math.round(m.lui)}</td></tr></tfoot>` : ""}</table>
+    <p class="aide">${m ? `Meilleur compromis parmi ${nombre(x.possibles)} accords permis par le mandat. Il lui convient au moins autant dans ${Math.round(m.tenue * 100)}\u00a0% des variantes testées de ses priorités, qui restent une estimation. Rien ne dit qu'il l'aurait accepté.`
+      : x.autreEstime ? "Les priorités de l'autre partie sont une estimation, tirée du mandat." : "Le mandat ne décrit pas les priorités de l'autre partie : impossible de dire si un meilleur accord existait. Un export de PARETO les contient."}</p>`;
 }
 
 const instant = (tour: number) => { const s = etat.t.tours[tour - 1]?.temps; return s === null || s === undefined ? "" : ` (${horloge(s)})`; };
@@ -336,6 +398,14 @@ function modifierEnjeu(z: HTMLInputElement | HTMLSelectElement): void {
   });
 }
 
+function saisirAccord(rang: number, v: string): void {
+  const t = etat.mandat!.enjeux[rang]!;
+  const n = t.type === "nombre" ? lireNombre(v) : v || null;
+  if (n === null && v.trim()) annoncer("Entrez un nombre, par exemple 12.");
+  else etat.accord = { ...etat.accord, [t.id]: n };
+  afficher();
+}
+
 /* ---------- Nouvelle analyse ---------- */
 
 const saisie = $<HTMLDialogElement>("#saisie");
@@ -446,7 +516,7 @@ async function lireFichier(f: File, pourMandat: boolean): Promise<void> {
     if (estSession(v)) {
       const s = rouvrir(v);
       saisie.close();
-      ouvrir({ titre: s.titre, provenance: "Analyse rouverte, citations revérifiées.", t: s.transcription, roles: s.roles, registre: s.registre, mandat: s.mandat, exemple: null });
+      ouvrir({ titre: s.titre, provenance: "Analyse rouverte, citations revérifiées.", t: s.transcription, roles: s.roles, registre: s.registre, mandat: s.mandat, accord: s.accord, exemple: null });
     } else if (estNego(v)) chargerNego(v);
     else throw new Error("Fichier non reconnu. Attendu : nego/1 ou une analyse DÉBRIEF.");
   } catch (x) {
@@ -465,6 +535,7 @@ function chargerNego(v: unknown): void {
   } else {
     corriger((r) => rattacher(r, nego));
     etat.mandat = nego;
+    delete etat.accord;
     afficher();
     if (saisie.open) saisie.close();
     annoncer("Mandat ajouté.");
@@ -501,7 +572,7 @@ document.addEventListener("click", (ev) => {
   if (!z) return;
   const d = z.dataset;
   const id = z.closest<HTMLElement>("[data-ligne]")?.dataset["ligne"];
-  if (d["exemple"]) { camp = "vendeur"; ouvrir(depuisCas(EXEMPLES.find((x) => x.cas.id === d["exemple"])!.cas)); }
+  if (d["exemple"]) { camp = "vendeur"; ouvrir(depuisCas(EXEMPLES.find((x) => x.cas.id === d["exemple"])!)); }
   else if (d["camp"]) { camp = d["camp"] as Role; afficher(); }
   else if (d["aller"]) viser(`ligne-${d["aller"]}`);
   else if (d["tour"]) viser(`tour-${d["tour"]}`);
@@ -516,6 +587,7 @@ document.addEventListener("click", (ev) => {
   else if ("enjeuAjouter" in d) corriger((r) => { creerEnjeu(r, "Nouvel enjeu", "EUR"); });
   else if ("facteurOter" in d) { const i = Number(z.closest<HTMLElement>("[data-enjeu]")!.dataset["enjeu"]), j = Number(z.closest<HTMLElement>("[data-facteur]")!.dataset["facteur"]); corriger((r) => { r.enjeux[i]!.facteurs.splice(j, 1); }); }
   else if ("mandatExemple" in d) chargerNego(structuredClone(mandatExemple));
+  else if (d["accordOter"]) { const { [d["accordOter"]]: _, ...reste } = etat.accord ?? {}; etat.accord = reste; afficher(); }
   else if (d["export"]) void exporter(d["export"]);
   else if (d["qui"]) {
     const n = brouillon!.t.interlocuteurs[Number(d["qui"])]!, r = brouillon!.roles[n];
@@ -537,6 +609,7 @@ document.addEventListener("change", (ev) => {
   if (id && z.dataset["champ"]) modifier(id, z.dataset["champ"], z.value);
   else if (id && z.dataset["manque"]) completer(id, Number(z.dataset["manque"]), z.value);
   else if (z.dataset["e"]) modifierEnjeu(z);
+  else if (z.dataset["accord"]) saisirAccord(Number(z.dataset["accord"]), z.value);
 });
 document.addEventListener("keydown", (ev) => {
   const z = ev.target as HTMLElement;
@@ -557,7 +630,7 @@ const fichier = $<HTMLInputElement>("#fichier");
 let pourMandat = false;
 $("#ouvrir").addEventListener("click", () => { pourMandat = false; fichier.click(); });
 $("#ajouter-mandat").addEventListener("click", () => {
-  if (etat.mandat) { etat.mandat = null; afficher(); return; }
+  if (etat.mandat) { etat.mandat = null; delete etat.accord; afficher(); return; }
   pourMandat = true;
   fichier.click();
 });
@@ -587,10 +660,10 @@ $("#vide").addEventListener("click", () => finir({ enjeux: [], lignes: [], rejet
 
 async function exporter(quoi: string): Promise<void> {
   try {
-    if (quoi === "md") annoncer((await copier(enMarkdown(etat.registre, etat.t, etat.mandat))) ? "Registre copié en Markdown." : "Copie refusée par le navigateur.");
+    if (quoi === "md") annoncer((await copier(enMarkdown(etat.registre, etat.t, etat.mandat, etat.accord))) ? "Registre copié en Markdown." : "Copie refusée par le navigateur.");
     else if (quoi === "nego") await enregistrer("debrief-nego1.json", JSON.stringify(exporterNego(etat.registre, etat.t, etat.mandat), null, 2), "application/json");
     else {
-      const s: Session = { schema: "debrief/1", titre: etat.titre, transcription: etat.t, roles: etat.roles, registre: etat.registre, mandat: etat.mandat };
+      const s: Session = { schema: "debrief/1", titre: etat.titre, transcription: etat.t, roles: etat.roles, registre: etat.registre, mandat: etat.mandat, accord: etat.accord };
       await enregistrer("analyse-debrief.json", JSON.stringify(s, null, 2), "application/json");
     }
   } catch { annoncer("Enregistrement annulé."); }

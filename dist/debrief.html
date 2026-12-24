@@ -129,6 +129,37 @@ summary { cursor: pointer; padding: 14px 0; font-weight: 560; min-height: 44px; 
 .facteur input, .facteur select { width: 100%; } .facteur small { grid-column: 1 / -1; color: var(--doux); font-size: 13px; }
 .facteur button { min-height: 36px; padding: 0 10px; background: none; color: var(--doux); }
 
+/* L'accord signé, face à ce que le mandat permettait. */
+#bloc-autopsie { margin-top: clamp(48px, 7vw, 88px); }
+#titre-autopsie { font-size: clamp(26px, 3.4vw, 38px); letter-spacing: -.03em; line-height: 1.1; max-width: 26ch; text-wrap: balance; }
+#autopsie { display: grid; gap: 26px; margin-top: 24px; }
+.echelle { position: relative; height: 92px; margin-inline: 4px; }
+.echelle::before { content: ""; position: absolute; inset: 44px 0 auto; height: 4px; border-radius: 2px; background: var(--trait); }
+.echelle .gain { position: absolute; top: 44px; height: 4px; background: var(--cede); }
+.echelle span { position: absolute; top: 46px; width: 0; }
+.echelle span::before { content: ""; position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%; background: var(--encre); box-shadow: 0 0 0 3px var(--fond); }
+.echelle .possible::before { background: var(--cede); }
+.echelle .seuil::before { left: -1px; top: -15px; width: 2px; height: 30px; border-radius: 1px; background: var(--doux); box-shadow: none; }
+.echelle b { position: absolute; left: 0; transform: translateX(-50%); white-space: nowrap; font-size: 15px; font-weight: 620; top: -40px; }
+.echelle .seuil b { top: 20px; color: var(--doux); font-weight: 500; font-size: 14px; }
+.echelle .gauche b { transform: translateX(calc(-100% + 9px)); } .echelle .droite b { transform: translateX(-9px); }
+.termes { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.termes th, .termes td { text-align: left; vertical-align: top; padding: 12px 14px 12px 0; border-top: 1px solid var(--trait); overflow-wrap: anywhere; }
+.termes thead th { border: 0; color: var(--doux); font-size: 14px; font-weight: 500; padding-block: 0 8px; }
+.termes th[scope=row] { font-weight: 560; }
+.termes small { display: block; color: var(--doux); font-size: 13px; line-height: 1.35; margin-top: 4px; }
+#autopsie button.lien { min-height: 0; padding: 6px 0; background: none; border-radius: 0; font-size: 13px; font-weight: 500; color: var(--doux); text-align: left; text-decoration: underline; text-decoration-color: var(--trait); text-underline-offset: 3px; }
+.termes select, .termes input { min-height: 40px; padding: 6px 10px; max-width: 260px; }
+.termes .vide select, .termes .vide input { border-color: var(--cede); }
+.termes td b { font-weight: 640; } .termes .bouge b { color: var(--cede-texte); }
+.termes tfoot td, .termes tfoot th { font-weight: 640; }
+.ecarts { margin: 0; padding: 14px 18px 14px 34px; background: var(--cede-fond); border-radius: 14px; display: grid; gap: 4px; }
+@media (max-width: 760px) {
+  .termes, .termes thead, .termes tbody, .termes tfoot { display: block; }
+  .termes tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--trait); padding-block: 12px; }
+  .termes thead tr { border: 0; padding: 0; } .termes thead th:first-child { display: none; }
+  .termes th, .termes td { border: 0; padding: 0 12px 0 0; } .termes th[scope=row] { grid-column: 1 / -1; padding-bottom: 6px; }
+}
 #transcription { margin-top: 12px; }
 .replique { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 0 8px; padding: 9px 0; scroll-margin: 90px; }
 .replique b { font-size: 13px; font-weight: 560; color: var(--doux); grid-column: 1; }
@@ -205,6 +236,11 @@ dialog > .boutons { margin-top: 10px; }
   <section id="bloc-moments">
     <h2>Les moments les plus coûteux</h2>
     <div id="moments"></div>
+  </section>
+
+  <section id="bloc-autopsie" hidden>
+    <h2 id="titre-autopsie"></h2>
+    <div id="autopsie"></div>
   </section>
 
   <div class="deux">
@@ -319,6 +355,224 @@ dialog > .boutons { margin-top: 10px; }
       { n: 4, partie: "client", type: "acceptation", termes: {}, citation: "C'est d'accord pour nous." },
       { n: 5, partie: "client", type: "acceptation", termes: {}, citation: "" }
     ]
+  };
+
+  // donnees/nego/mandat-licences.json
+  var mandat_licences_default = {
+    schema: "nego/1",
+    devise: "EUR",
+    parties: [
+      {
+        id: "editeur",
+        role: "vendeur"
+      },
+      {
+        id: "client",
+        role: "acheteur"
+      }
+    ],
+    enjeux: [
+      {
+        id: "prix",
+        libelle: "Prix par licence",
+        type: "nombre",
+        unite: "EUR/licence/mois",
+        domaine: [
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42
+        ]
+      },
+      {
+        id: "duree",
+        libelle: "Engagement",
+        type: "nombre",
+        unite: "mois",
+        domaine: [
+          12,
+          18,
+          24,
+          30,
+          36
+        ]
+      },
+      {
+        id: "paiement",
+        libelle: "Mode de règlement",
+        type: "choix",
+        unite: "",
+        domaine: [
+          "année d'avance",
+          "trimestriel",
+          "mensuel"
+        ]
+      },
+      {
+        id: "formation",
+        libelle: "Formation des équipes",
+        type: "choix",
+        unite: "",
+        domaine: [
+          "payante",
+          "moitié prix",
+          "offerte"
+        ]
+      }
+    ],
+    positions: {
+      editeur: {
+        source: "declare",
+        poids: {
+          prix: 0.42,
+          duree: 0.3,
+          paiement: 0.18,
+          formation: 0.1
+        },
+        utilites: {
+          prix: [
+            [
+              34,
+              0
+            ],
+            [
+              42,
+              100
+            ]
+          ],
+          duree: [
+            [
+              12,
+              0
+            ],
+            [
+              36,
+              100
+            ]
+          ],
+          paiement: [
+            [
+              "année d'avance",
+              100
+            ],
+            [
+              "trimestriel",
+              50
+            ],
+            [
+              "mensuel",
+              0
+            ]
+          ],
+          formation: [
+            [
+              "payante",
+              100
+            ],
+            [
+              "moitié prix",
+              50
+            ],
+            [
+              "offerte",
+              0
+            ]
+          ]
+        },
+        limites: {
+          prix: {
+            min: 34,
+            max: null
+          },
+          duree: {
+            min: 12,
+            max: null
+          }
+        },
+        reserve: 30
+      },
+      client: {
+        source: "estime",
+        poids: {
+          prix: 0.36,
+          duree: 0.1,
+          paiement: 0.14,
+          formation: 0.4
+        },
+        utilites: {
+          prix: [
+            [
+              34,
+              100
+            ],
+            [
+              42,
+              0
+            ]
+          ],
+          duree: [
+            [
+              12,
+              100
+            ],
+            [
+              36,
+              0
+            ]
+          ],
+          paiement: [
+            [
+              "année d'avance",
+              0
+            ],
+            [
+              "trimestriel",
+              50
+            ],
+            [
+              "mensuel",
+              100
+            ]
+          ],
+          formation: [
+            [
+              "payante",
+              0
+            ],
+            [
+              "moitié prix",
+              50
+            ],
+            [
+              "offerte",
+              100
+            ]
+          ]
+        },
+        limites: {},
+        reserve: 40
+      }
+    },
+    contreparties: [
+      {
+        si: {
+          prix: {
+            max: 37
+          }
+        },
+        alors: {
+          duree: {
+            min: 24
+          }
+        }
+      }
+    ],
+    coups: []
   };
 
   // donnees/nego/mandat-pareto.json
@@ -811,6 +1065,7 @@ dialog > .boutons { margin-top: 10px; }
   ];
 
   // src/calcul.ts
+  var SEUIL_SYMBOLIQUE = 0.25;
   var arrondi = (n) => Math.round(n * 1e6) / 1e6;
   var cle = (p, e2) => `${p}|${e2}`;
   function utilite(points, v) {
@@ -866,6 +1121,7 @@ dialog > .boutons { margin-top: 10px; }
       if (liees.length > c.obtenu.length) c.alertes.push("La contrepartie n'est pas ferme : elle n'est pas comptée.");
       c.libre = c.compte && c.obtenu.length === 0;
     }
+    for (const c of lignes) if (c.compte && c.obtenu.length) valoriser(c, lignes, mandat);
     const parRole = (f) => Object.fromEntries(ROLES.map((r) => [r, f(r)]));
     return {
       lignes,
@@ -873,6 +1129,21 @@ dialog > .boutons { margin-top: 10px; }
       rythmes: parRole((r) => rythme(lignes, r, t)),
       moments: parRole((r) => actives(lignes, r).filter((c) => (c.net ?? 0) > 0).sort((a, b) => b.net - a.net || a.ligne.preuve.tour - b.ligne.preuve.tour).slice(0, 3))
     };
+  }
+  function valoriser(c, lignes, mandat) {
+    const p = positionDe(mandat, c.ligne.partie);
+    const parts = c.obtenu.map((o) => {
+      const l = lignes.find((x) => x.ligne === o);
+      const nb = lignes.filter((x) => x.compte && x.ligne.partie === c.ligne.partie && x.ligne.contre.includes(o.id)).length || 1;
+      const courbe = l.enjeu && p?.utilites[l.enjeu.id];
+      const u0 = courbe ? utilite(courbe, l.avant) : null, u1 = courbe ? utilite(courbe, l.apres) : null;
+      return { euros: l.cout === null ? null : l.cout / nb, points: u0 === null || u1 === null ? null : (p.poids[l.enjeu.id] ?? 0) * (u1 - u0) / nb };
+    });
+    const somme = (k) => parts.some((x) => x[k] === null) ? null : arrondi(parts.reduce((s, x) => s + x[k], 0));
+    c.recu = { euros: somme("euros"), points: somme("points") };
+    if (c.recu.points !== null && c.points !== null && c.points > 0) c.rendement = c.recu.points / c.points;
+    else if (c.recu.euros !== null && c.net !== null && c.net > 0) c.rendement = c.recu.euros / c.net;
+    if (c.rendement !== null && c.rendement < SEUIL_SYMBOLIQUE) c.alertes.push(`Contrepartie symbolique : elle vaut ${Math.max(0, Math.round(c.rendement * 100))} % de ce qui a été cédé.`);
   }
   function calculerLigne(l, e2, position, mandat) {
     const c = {
@@ -891,6 +1162,8 @@ dialog > .boutons { margin-top: 10px; }
       compte: false,
       libre: false,
       obtenu: [],
+      recu: { euros: null, points: null },
+      rendement: null,
       alertes: [...l.alertes]
     };
     const mouvement = l.type === "concession" || l.type === "retrait" || l.type === "contrepartie";
@@ -979,7 +1252,7 @@ dialog > .boutons { margin-top: 10px; }
     const aucune = a.length > 0 && chiffrees.length === 0;
     const total = aucune ? null : somme(chiffrees);
     const sans = aucune ? null : somme(chiffrees.filter((c) => c.libre));
-    const pts = a.filter((c) => c.points !== null);
+    const pts2 = a.filter((c) => c.points !== null);
     return {
       total,
       sansContrepartie: sans,
@@ -988,7 +1261,7 @@ dialog > .boutons { margin-top: 10px; }
       libres: a.filter((c) => c.libre).length,
       nonChiffrables: a.length - chiffrees.length,
       ambigues: lignes.filter((c) => c.ligne.partie === r && c.ligne.type === "concession" && !c.ligne.ferme).length,
-      points: pts.length ? arrondi(pts.reduce((s, c) => s + c.points, 0)) : null
+      points: pts2.length ? arrondi(pts2.reduce((s, c) => s + c.points, 0)) : null
     };
   }
   function tendance(t) {
@@ -1024,6 +1297,168 @@ dialog > .boutons { margin-top: 10px; }
     };
   }
   var valeurLisible = (v, e2) => v === null ? "?" : typeof v === "string" ? v : e2?.unite === "EUR" ? euros(v) : `${nombre(v)} ${uniteLisible(e2?.unite ?? "", v)}`.trim();
+
+  // src/autopsie.ts
+  var MAX_ACCORDS = 6e4;
+  var GAIN_MIN = 2;
+  var VARIANTES = 200;
+  function termesFinaux(a, mandat, saisis = {}, signes = {}) {
+    return mandat.enjeux.map((e2) => {
+      const base = { enjeu: e2.id, libelle: e2.libelle || e2.id, type: e2.type, unite: e2.unite ?? "", domaine: e2.domaine };
+      if (saisis[e2.id] !== void 0 && saisis[e2.id] !== null) return { ...base, valeur: saisis[e2.id], origine: "saisi", preuve: null };
+      if (signes[e2.id] !== void 0 && signes[e2.id] !== null) return { ...base, valeur: signes[e2.id], origine: "accord", preuve: null };
+      const lignes = a.lignes.filter((l) => l.enjeu?.id === e2.id && l.ligne.ferme && l.apres !== null && l.ligne.type !== "refus");
+      const dernier = (r) => lignes.findLast((l) => l.ligne.partie === r);
+      const [v, x] = [dernier("vendeur"), dernier("acheteur")];
+      const derniere = lignes.at(-1);
+      if (v && x && v.apres === x.apres) return { ...base, valeur: v.apres, origine: "accord", preuve: derniere.ligne.preuve };
+      if (derniere) return { ...base, valeur: derniere.apres, origine: "avance", preuve: derniere.ligne.preuve };
+      if (e2.type === "nombre" && e2.unite && !e2.unite.includes("/")) {
+        const f = a.lignes.flatMap((l) => l.enjeu?.facteurs ?? []).find((y) => y.preuve && y.unite === e2.unite && [...dimension(y.unite).exposants.keys()][0] !== "EUR");
+        if (f) return { ...base, valeur: f.valeur, origine: "cite", preuve: f.preuve };
+      }
+      return { ...base, valeur: null, origine: "inconnu", preuve: null };
+    });
+  }
+  var valeurPour = (p, t) => {
+    let s = 0;
+    for (const [id, poids] of Object.entries(p.poids)) {
+      const u = p.utilites[id] && t[id] !== void 0 ? utilite(p.utilites[id], t[id]) : null;
+      if (u === null) {
+        if (poids > 0) return null;
+        continue;
+      }
+      s += poids * u;
+    }
+    return s;
+  };
+  function ecartsAuMandat(m, p, t) {
+    const nom = (id) => m.enjeux.find((e2) => e2.id === id)?.libelle || id;
+    const l = [];
+    for (const e2 of m.enjeux) {
+      const v = t[e2.id], lim = p.limites[e2.id];
+      if (typeof v === "number" && lim && (lim.min != null && v < lim.min || lim.max != null && v > lim.max)) l.push(`${nom(e2.id)} : au-delà de votre limite.`);
+      if (e2.type === "choix" && v !== void 0 && !p.utilites[e2.id]?.some(([o]) => String(o) === String(v))) l.push(`${nom(e2.id)} : option que le mandat n'autorisait pas.`);
+    }
+    for (const c of m.contreparties) {
+      if (!Object.entries(c.si).every(([id, k]) => satisfait(k, t[id] ?? null))) continue;
+      for (const [id, k] of Object.entries(c.alors)) if (!satisfait(k, t[id] ?? null)) l.push(`${nom(id)} : la contrepartie exigée en échange de « ${Object.keys(c.si).map(nom).join(", ")} » n'a pas été obtenue.`);
+    }
+    return l;
+  }
+  function niveaux(m, p, signe, pas) {
+    return m.enjeux.map((e2) => {
+      if (e2.type === "choix") return e2.domaine.filter((v) => p.utilites[e2.id]?.some(([o]) => String(o) === String(v)));
+      const d = e2.domaine;
+      const lim = p.limites[e2.id];
+      const [a, b] = [Math.max(d[0], lim?.min ?? -Infinity), Math.min(d.at(-1), lim?.max ?? Infinity)];
+      const l = d.length > 2 ? d.filter((_, i) => i % Math.max(1, Math.round(d.length / pas)) === 0 || i === d.length - 1) : Array.from({ length: pas + 1 }, (_, i) => rond(a + (b - a) * i / pas, (b - a) / pas));
+      return [.../* @__PURE__ */ new Set([...l, a, b, signe[e2.id]])].filter((v) => v >= a && v <= b).sort((x, y) => x - y);
+    });
+  }
+  function rond(v, pas) {
+    const u = 10 ** Math.floor(Math.log10(pas || 1));
+    return Number((Math.round(v / u) * u).toPrecision(10));
+  }
+  function variantes(poids) {
+    let g = 20261224;
+    const h = () => {
+      g = g + 1831565813 >>> 0;
+      let t = g;
+      t = Math.imul(t ^ t >>> 15, t | 1);
+      t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+    const normale = () => Math.sqrt(-2 * Math.log(1 - h())) * Math.cos(2 * Math.PI * h());
+    return Array.from({ length: VARIANTES }, () => {
+      const w = poids.map((p) => p * Math.exp(0.6 * normale()));
+      const s = w.reduce((a, b) => a + b, 0) || 1;
+      return w.map((x) => x / s);
+    });
+  }
+  function autopsier(a, mandat, saisis = {}, signes = {}) {
+    const partie = titulaire(mandat);
+    const p = partie && positionDe(mandat, partie);
+    if (!mandat || !partie || !p) return null;
+    const q = positionDe(mandat, partie === "vendeur" ? "acheteur" : "vendeur");
+    const termes = termesFinaux(a, mandat, saisis, signes);
+    const manquants = termes.filter((t) => t.valeur === null).map((t) => t.libelle);
+    const signe = Object.fromEntries(termes.filter((t) => t.valeur !== null).map((t) => [t.enjeu, t.valeur]));
+    const res = {
+      partie,
+      termes,
+      manquants,
+      moi: null,
+      lui: null,
+      reserve: p.reserve,
+      ecarts: ecartsAuMandat(mandat, p, signe),
+      autreEstime: !!q && mandat.enjeux.every((e2) => q.utilites[e2.id]?.length && typeof q.poids[e2.id] === "number"),
+      possibles: 0,
+      mieux: null
+    };
+    if (manquants.length) return res;
+    res.moi = valeurPour(p, signe);
+    if (!q || !res.autreEstime || res.moi === null) return res;
+    res.lui = valeurPour(q, signe);
+    if (res.lui === null) return res;
+    const ids = mandat.enjeux.map((e2) => e2.id);
+    const wp = ids.map((i) => p.poids[i] ?? 0), wq = ids.map((i) => q.poids[i] ?? 0);
+    let pas = 20, l = niveaux(mandat, p, signe, pas);
+    while (l.reduce((s, x) => s * x.length, 1) > MAX_ACCORDS && pas > 2) l = niveaux(mandat, p, signe, pas = Math.floor(pas / 1.4));
+    if (l.some((x) => !x.length) || l.reduce((s, x) => s * x.length, 1) > 4 * MAX_ACCORDS) return res;
+    const u = (pos) => l.map((x, i) => x.map((v) => utilite(pos.utilites[ids[i]], v) ?? 0));
+    const up = u(p), uq = u(q);
+    const sq = ids.map((i) => utilite(q.utilites[i], signe[i]) ?? 0);
+    const candidats = [];
+    const c = ids.map(() => 0);
+    for (; ; ) {
+      let moi = 0, lui = 0;
+      for (let i2 = 0; i2 < c.length; i2++) {
+        moi += wp[i2] * up[i2][c[i2]];
+        lui += wq[i2] * uq[i2][c[i2]];
+      }
+      const t = () => Object.fromEntries(ids.map((id, i2) => [id, l[i2][c[i2]]]));
+      const permis = !mandat.contreparties.length || mandat.contreparties.every((k) => {
+        const x = t();
+        return !Object.entries(k.si).every(([id, y]) => satisfait(y, x[id])) || Object.entries(k.alors).every(([id, y]) => satisfait(y, x[id]));
+      });
+      if (permis) {
+        res.possibles++;
+        if (moi >= res.moi + GAIN_MIN && moi >= p.reserve && lui >= res.lui - 1e-9) candidats.push({ c: [...c], moi, lui });
+      }
+      let i = 0;
+      while (i < c.length && ++c[i] === l[i].length) c[i++] = 0;
+      if (i === c.length) break;
+    }
+    if (!candidats.length) return res;
+    const essais = variantes(wq);
+    candidats.sort((x, y) => y.moi - x.moi);
+    let note = -1;
+    for (const k of candidats.slice(0, 4e3)) {
+      if (k.moi - res.moi <= note) break;
+      const d = k.c.map((n, i) => uq[i][n] - sq[i]);
+      const tenue = essais.reduce((s, w) => s + (w.reduce((z, x, i) => z + x * d[i], 0) >= -1e-9 ? 1 : 0), 0) / VARIANTES;
+      const v = (k.moi - res.moi) * tenue;
+      if (v <= note) continue;
+      note = v;
+      const t = Object.fromEntries(ids.map((id, i) => [id, l[i][k.c[i]]]));
+      res.mieux = {
+        termes: t,
+        moi: k.moi,
+        lui: k.lui,
+        tenue,
+        changements: mandat.enjeux.flatMap((e2, i) => t[e2.id] === signe[e2.id] ? [] : [{
+          libelle: e2.libelle || e2.id,
+          unite: e2.unite ?? "",
+          de: signe[e2.id],
+          a: t[e2.id],
+          pourMoi: wp[i] * (up[i][k.c[i]] - (utilite(p.utilites[e2.id], signe[e2.id]) ?? 0)),
+          pourLui: wq[i] * d[i]
+        }])
+      };
+    }
+    return res;
+  }
 
   // src/cas.ts
   var transcriptionDuCas = (c) => lireTranscription(c.transcription.join("\n"));
@@ -1164,7 +1599,7 @@ dialog > .boutons { margin-top: 10px; }
 
   // src/markdown.ts
   var cellule = (s) => s.replace(/\|/g, "\\|").replace(/\n/g, " ");
-  function enMarkdown(reg, t, mandat = null) {
+  function enMarkdown(reg, t, mandat = null, accord = {}) {
     const a = analyser(reg, t, mandat);
     const out = ["# Registre des concessions", ""];
     for (const r of ROLES) {
@@ -1176,7 +1611,7 @@ dialog > .boutons { margin-top: 10px; }
     for (const c of a.lignes) {
       const l = c.ligne;
       const cout = l.type === "concession" || l.type === "retrait" ? c.cout === null ? "non chiffrable" : euros(c.cout) : "";
-      const contre = l.type !== "concession" ? "" : c.obtenu.map((x) => `tour ${x.preuve.tour}`).join(", ") || "rien";
+      const contre = l.type !== "concession" ? "" : c.obtenu.map((x2) => `tour ${x2.preuve.tour}`).join(", ") || "rien";
       out.push(`| ${l.preuve.tour} | ${l.partie} | ${l.type}${l.ferme ? "" : " (ambigu)"} | ${cellule(c.enjeu?.libelle ?? "")} | ${c.apres === null ? "" : cellule(`${valeurLisible(c.avant, c.enjeu)} → ${valeurLisible(c.apres, c.enjeu)}`)} | ${cout} | ${contre} | ${cellule(l.preuve.texte)} |`);
     }
     for (const r of ROLES) {
@@ -1185,6 +1620,12 @@ dialog > .boutons { margin-top: 10px; }
       out.push("", `## Moments les plus coûteux, côté ${r}`, "");
       for (const c of a.moments[r]) out.push(`- Tour ${c.ligne.preuve.tour}, ${euros(c.net)} (${c.enjeu.libelle}) : « ${c.ligne.preuve.texte} ». ${proposerPiste(c, a, mandat, dites).texte}`);
       out.push("", RESERVE);
+    }
+    const x = autopsier(a, mandat, accord, reg.accord);
+    if (x && x.moi !== null) {
+      const v = (y, u) => typeof y === "number" ? `${nombre(y)} ${uniteLisible(u, y)}`.trim() : String(y ?? "?");
+      out.push("", `## L'accord signé, face au mandat (côté ${x.partie})`, "", `Vaut ${nombre(Math.round(x.moi))} points sur 100, pour une réserve de ${nombre(x.reserve)}.`, "", ...x.ecarts.map((e2) => `- ${e2}`));
+      if (x.mieux) out.push("", `Un accord à ${nombre(Math.round(x.mieux.moi))} points existait, sans perte pour l'autre partie selon l'estimation de ses priorités :`, "", ...x.mieux.changements.map((k) => `- ${k.libelle} : ${v(k.de, k.unite)} → ${v(k.a, k.unite)}`), "", `Vrai pour ${Math.round(100 * x.mieux.tenue)} % des variantes testées de ses priorités. Rien ne dit qu'il l'aurait accepté.`);
     }
     if (reg.rejets.length) out.push("", "## Lignes rejetées", "", ...reg.rejets.map((r) => `- ${r.objet} : « ${r.citation} ». ${r.motif}`));
     return out.join("\n") + "\n";
@@ -1348,10 +1789,12 @@ dialog > .boutons { margin-top: 10px; }
     const table = { vendeur: {}, acheteur: {} };
     let proposees = rejets.length;
     let dernierTour = 0;
+    let accord;
     valides.forEach((c, i) => {
       const partie = roleDe.get(c.partie);
       const autre = partie === "vendeur" ? "acheteur" : "vendeur";
       const termes = c.type === "acceptation" && !Object.keys(c.termes ?? {}).length ? { ...table[autre] } : { ...c.termes ?? {} };
+      if (c.type === "acceptation") accord = { ...table[autre], ...termes };
       const bouges = Object.entries(termes).filter(([id, v]) => enjeux.some((e2) => e2.id === id) && !(id in table[partie] && table[partie][id] === v));
       const rupture = c.type === "retrait" && !Object.keys(c.termes ?? {}).length;
       const entrees = rupture || c.type === "refus" || c.type === "acceptation" && !bouges.length || !bouges.length ? [[null, null]] : bouges;
@@ -1389,7 +1832,7 @@ dialog > .boutons { margin-top: 10px; }
       }
     });
     lierPaquets(lignes);
-    return { t, roles, registre: { enjeux, lignes, rejets, proposees } };
+    return { t, roles, registre: { enjeux, lignes, rejets, proposees, ...accord ? { accord } : {} } };
   }
   function retrouver(t, roles, partie, termes, apres) {
     const enonce = (texte2, v) => {
@@ -1899,19 +2342,22 @@ ${tours}
 
   // src/ui/app.ts
   var EXEMPLES = [
-    { nom: "Licences", cas: licences_default },
+    { nom: "Licences", cas: licences_default, mandat: mandat_licences_default },
     { nom: "Traiteur", cas: traiteur_default },
     { nom: "Transport", cas: transport_default }
   ];
   var FICTIF = "Exemple fictif. Registre de référence, pas une extraction par modèle.";
-  var etat = depuisCas(EXEMPLES[0].cas);
+  var etat = depuisCas(EXEMPLES[0]);
   var camp = "vendeur";
   var analyse;
   var historique = [];
   var rejetsOuverts = false;
-  function depuisCas(c) {
+  function depuisCas({ cas: c, mandat: m }) {
     const t = transcriptionDuCas(c);
-    return { titre: c.titre, provenance: FICTIF, t, roles: c.roles, registre: verifier(c.extraction, t, c.roles, "reference"), mandat: null, exemple: c.id };
+    const registre = verifier(c.extraction, t, c.roles, "reference");
+    const mandat = m ? lireNego(structuredClone(m)).nego : null;
+    if (mandat) rattacher(registre, mandat);
+    return { titre: c.titre, provenance: mandat ? `${FICTIF} Mandat du vendeur fictif lui aussi.` : FICTIF, t, roles: c.roles, registre, mandat, exemple: c.id };
   }
   function ouvrir(nouveau) {
     etat = nouveau;
@@ -1953,6 +2399,7 @@ ${tours}
     $("#faits").innerHTML = faits();
     tracer();
     afficherMoments();
+    afficherAutopsie();
     afficherControle();
     $("#registre").innerHTML = analyse.lignes.map(entree).join("") || `<p class="vide">Le registre est vide. Touchez + en face d'une réplique pour créer la première ligne.</p>`;
     $("#enjeux").innerHTML = etat.registre.enjeux.map(blocEnjeu).join("") + `<button data-enjeu-ajouter>Ajouter un enjeu</button>`;
@@ -1960,7 +2407,7 @@ ${tours}
     $("#annuler").hidden = historique.length === 0;
     const m = etat.mandat;
     $("#ajouter-mandat").textContent = m ? "Retirer le mandat" : "Ajouter un mandat PARETO";
-    $("#etat-mandat").innerHTML = m ? `Mandat chargé : ${e(m.enjeux.map((x) => x.libelle).join(", "))}. Les coûts s'affichent aussi en points d'utilité.` : `Le mandat ajoute un coût en points et des pistes tirées de vos priorités. ${etat.exemple === "06-traiteur" ? `<button class="discret" data-mandat-exemple>Essayer avec un mandat d'exemple</button>` : ""}`;
+    $("#etat-mandat").innerHTML = m ? `Mandat chargé : ${e(m.enjeux.map((x) => x.libelle).join(", "))}. Les coûts s'affichent aussi en points, et l'accord signé est comparé à ceux qui étaient possibles.` : `Avec un mandat préparé dans PARETO, l'outil cherche si un meilleur accord existait. ${etat.exemple === "06-traiteur" ? `<button class="discret" data-mandat-exemple>Essayer avec un mandat d'exemple</button>` : ""}`;
     if (actif) document.getElementById(actif)?.focus({ preventScroll: true });
   }
   function verdict() {
@@ -2007,10 +2454,57 @@ ${tours}
       <p class="gros">${euros(c.net)}</p>
       <small>Tour ${c.ligne.preuve.tour}${instant(c.ligne.preuve.tour)}, ${e(c.enjeu.libelle.toLowerCase())}${c.reste < 1 ? `. Coût net d'une reprise de ${euros(c.cout - c.net)}` : ""}</small>
       <blockquote data-aller="${e(c.ligne.id)}">« ${e(c.ligne.preuve.texte)} »</blockquote>
-      <p>${c.libre ? "Rien obtenu en échange." : `Obtenu : ${e(c.obtenu.map(resume).join(", "))}.`}</p>
+      <p>${c.libre ? "Rien obtenu en échange." : `Obtenu : ${e(c.obtenu.map(resume).join(", "))}.${echange(c)}`}</p>
       <p class="piste">${e(p.texte)}<small>${RESERVE}</small></p>
     </article>`;
     }).join("") || `<p class="aide">Aucune concession chiffrable : complétez les données manquantes dans le registre.</p>`;
+  }
+  var pts = (n) => nombre(Math.round(n * 10) / 10);
+  function echange(c) {
+    if (c.recu.points !== null && c.points !== null) return ` Cédé ${pts(c.points)} points, reçu ${pts(c.recu.points)}.`;
+    return c.recu.euros !== null && c.net !== null ? ` Cédé ${euros(c.net)}, reçu ${euros(c.recu.euros)}.` : "";
+  }
+  var ORIGINES = { accord: "Accord des deux parties", avance: "Dernier mot dit", cite: "Cité dans l'échange", saisi: "Saisi à la main", inconnu: "Jamais évoqué : à compléter" };
+  var lisible = (v, unite) => typeof v === "number" ? `${nombre(v)} ${uniteLisible(unite, v)}`.trim() : String(v ?? "?");
+  function titreAutopsie(x) {
+    if (x.manquants.length) return `Complétez l'accord signé pour savoir s'il en existait un meilleur.`;
+    if (x.moi === null) return "L'accord signé contient un terme que le mandat ne permet pas d'évaluer.";
+    const sous = x.moi < x.reserve ? "Signé sous votre réserve" : null;
+    if (x.mieux) return `${sous ? `${sous}, alors qu'un` : "Un"} accord à ${Math.round(x.mieux.moi)} existait, sans perte estimée pour lui.`;
+    if (sous) return `${sous} : ${Math.round(x.moi)} sur 100, pour un minimum de ${nombre(x.reserve)}.`;
+    return x.autreEstime ? "Aucun accord nettement meilleur pour vous sans perte pour lui." : `L'accord vaut ${Math.round(x.moi)} sur 100 pour vous, au-dessus de votre réserve.`;
+  }
+  function champTerme(t, i) {
+    const connus = t.domaine.map(String);
+    const v = t.valeur === null ? "" : String(t.valeur);
+    if (t.type === "nombre" && t.domaine.length === 2) return `<input id="accord-${i}" data-accord="${i}" type="text" inputmode="decimal" enterkeyhint="done" aria-label="${e(t.libelle)}, signé" value="${typeof t.valeur === "number" ? e(nombre(t.valeur)) : ""}">`;
+    const l = v && !connus.includes(v) ? [...connus, v] : connus;
+    return `<select id="accord-${i}" data-accord="${i}" aria-label="${e(t.libelle)}, signé">${options([...v ? [] : [["", "?"]], ...l.map((o) => [o, t.type === "nombre" ? lisible(Number(o), t.unite) : o])], v)}</select>`;
+  }
+  function afficherAutopsie() {
+    const x = autopsier(analyse, etat.mandat, etat.accord, etat.registre.accord);
+    $("#bloc-autopsie").hidden = !x;
+    if (!x) return;
+    $("#titre-autopsie").textContent = titreAutopsie(x);
+    const m = x.mieux;
+    const place = (n) => `left:${Math.min(100, Math.max(0, n))}%`;
+    const proches = m !== null && x.moi !== null && m.moi - x.moi < 34;
+    const echelle = x.moi === null ? "" : `<div class="echelle" role="img" aria-label="Valeur pour vous : signé ${Math.round(x.moi)}${m ? `, possible ${Math.round(m.moi)}` : ""}, réserve ${nombre(x.reserve)}">
+    ${m ? `<i class="gain" style="${place(x.moi)};width:${m.moi - x.moi}%"></i>` : ""}
+    <span class="seuil" style="${place(x.reserve)}"><b>Réserve ${nombre(x.reserve)}</b></span>
+    <span class="${proches || x.moi > 88 ? "gauche" : x.moi < 12 ? "droite" : ""}" style="${place(x.moi)}"><b>Signé ${Math.round(x.moi)}</b></span>
+    ${m ? `<span class="possible ${proches ? "droite" : ""}" style="${place(m.moi)}"><b>Possible ${Math.round(m.moi)}</b></span>` : ""}</div>`;
+    const signe = (n) => `${Math.round(n) > 0 ? "+" : Math.round(n) < 0 ? "−" : ""}${Math.abs(Math.round(n))}`;
+    const lignes = x.termes.map((t, i) => {
+      const c = m?.changements.find((k) => k.libelle === t.libelle);
+      const origine = t.preuve ? `<small><button class="lien" data-tour="${t.preuve.tour}">${ORIGINES[t.origine]}, tour ${t.preuve.tour}</button></small>` : `<small>${ORIGINES[t.origine]}${t.origine === "saisi" ? ` <button class="lien" data-accord-oter="${e(t.enjeu)}">Annuler</button>` : ""}</small>`;
+      return `<tr class="${c ? "bouge" : ""}"><th scope="row">${e(t.libelle)}</th><td class="${t.valeur === null ? "vide" : ""}">${champTerme(t, i)}${origine}</td>${m ? `<td>${c ? `<b>${e(lisible(c.a, t.unite))}</b><small>${signe(c.pourMoi)} pour vous, ${signe(c.pourLui)} pour lui</small>` : `<small>Inchangé</small>`}</td>` : ""}</tr>`;
+    }).join("");
+    $("#autopsie").innerHTML = `${echelle}
+    ${x.ecarts.length ? `<ul class="ecarts">${x.ecarts.map((k) => `<li>${e(k)}</li>`).join("")}</ul>` : ""}
+    <table class="termes"><colgroup><col><col>${m ? "<col>" : ""}</colgroup><thead><tr><th>Enjeu</th><th>Signé</th>${m ? "<th>Possible</th>" : ""}</tr></thead><tbody>${lignes}</tbody>
+    ${m && x.lui !== null ? `<tfoot><tr><th scope="row">Valeur pour lui, estimée</th><td>${Math.round(x.lui)}</td><td>${Math.round(m.lui)}</td></tr></tfoot>` : ""}</table>
+    <p class="aide">${m ? `Meilleur compromis parmi ${nombre(x.possibles)} accords permis par le mandat. Il lui convient au moins autant dans ${Math.round(m.tenue * 100)} % des variantes testées de ses priorités, qui restent une estimation. Rien ne dit qu'il l'aurait accepté.` : x.autreEstime ? "Les priorités de l'autre partie sont une estimation, tirée du mandat." : "Le mandat ne décrit pas les priorités de l'autre partie : impossible de dire si un meilleur accord existait. Un export de PARETO les contient."}</p>`;
   }
   var instant = (tour) => {
     const s = etat.t.tours[tour - 1]?.temps;
@@ -2220,6 +2714,13 @@ ${tours}
       }
     });
   }
+  function saisirAccord(rang, v) {
+    const t = etat.mandat.enjeux[rang];
+    const n = t.type === "nombre" ? lireNombre(v) : v || null;
+    if (n === null && v.trim()) annoncer("Entrez un nombre, par exemple 12.");
+    else etat.accord = { ...etat.accord, [t.id]: n };
+    afficher();
+  }
   var saisie = $("#saisie");
   var source = $("#source");
   var LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === "file:";
@@ -2329,7 +2830,7 @@ ${tours}
       if (estSession(v)) {
         const s = rouvrir(v);
         saisie.close();
-        ouvrir({ titre: s.titre, provenance: "Analyse rouverte, citations revérifiées.", t: s.transcription, roles: s.roles, registre: s.registre, mandat: s.mandat, exemple: null });
+        ouvrir({ titre: s.titre, provenance: "Analyse rouverte, citations revérifiées.", t: s.transcription, roles: s.roles, registre: s.registre, mandat: s.mandat, accord: s.accord, exemple: null });
       } else if (estNego(v)) chargerNego(v);
       else throw new Error("Fichier non reconnu. Attendu : nego/1 ou une analyse DÉBRIEF.");
     } catch (x) {
@@ -2348,6 +2849,7 @@ ${tours}
     } else {
       corriger((r) => rattacher(r, nego));
       etat.mandat = nego;
+      delete etat.accord;
       afficher();
       if (saisie.open) saisie.close();
       annoncer("Mandat ajouté.");
@@ -2381,7 +2883,7 @@ ${tours}
     const id = z.closest("[data-ligne]")?.dataset["ligne"];
     if (d["exemple"]) {
       camp = "vendeur";
-      ouvrir(depuisCas(EXEMPLES.find((x) => x.cas.id === d["exemple"]).cas));
+      ouvrir(depuisCas(EXEMPLES.find((x) => x.cas.id === d["exemple"])));
     } else if (d["camp"]) {
       camp = d["camp"];
       afficher();
@@ -2414,7 +2916,11 @@ ${tours}
         r.enjeux[i].facteurs.splice(j, 1);
       });
     } else if ("mandatExemple" in d) chargerNego(structuredClone(mandat_pareto_default));
-    else if (d["export"]) void exporter(d["export"]);
+    else if (d["accordOter"]) {
+      const { [d["accordOter"]]: _, ...reste } = etat.accord ?? {};
+      etat.accord = reste;
+      afficher();
+    } else if (d["export"]) void exporter(d["export"]);
     else if (d["qui"]) {
       const n = brouillon.t.interlocuteurs[Number(d["qui"])], r = brouillon.roles[n];
       brouillon.roles = { ...brouillon.roles, [n]: r === "vendeur" ? "acheteur" : r === "acheteur" ? null : "vendeur" };
@@ -2441,6 +2947,7 @@ ${tours}
     if (id && z.dataset["champ"]) modifier(id, z.dataset["champ"], z.value);
     else if (id && z.dataset["manque"]) completer(id, Number(z.dataset["manque"]), z.value);
     else if (z.dataset["e"]) modifierEnjeu(z);
+    else if (z.dataset["accord"]) saisirAccord(Number(z.dataset["accord"]), z.value);
   });
   document.addEventListener("keydown", (ev) => {
     const z = ev.target;
@@ -2485,6 +2992,7 @@ ${tours}
   $("#ajouter-mandat").addEventListener("click", () => {
     if (etat.mandat) {
       etat.mandat = null;
+      delete etat.accord;
       afficher();
       return;
     }
@@ -2535,10 +3043,10 @@ ${tours}
   $("#vide").addEventListener("click", () => finir({ enjeux: [], lignes: [], rejets: [], proposees: 0 }, "Registre tenu à la main."));
   async function exporter(quoi) {
     try {
-      if (quoi === "md") annoncer(await copier(enMarkdown(etat.registre, etat.t, etat.mandat)) ? "Registre copié en Markdown." : "Copie refusée par le navigateur.");
+      if (quoi === "md") annoncer(await copier(enMarkdown(etat.registre, etat.t, etat.mandat, etat.accord)) ? "Registre copié en Markdown." : "Copie refusée par le navigateur.");
       else if (quoi === "nego") await enregistrer("debrief-nego1.json", JSON.stringify(exporterNego(etat.registre, etat.t, etat.mandat), null, 2), "application/json");
       else {
-        const s = { schema: "debrief/1", titre: etat.titre, transcription: etat.t, roles: etat.roles, registre: etat.registre, mandat: etat.mandat };
+        const s = { schema: "debrief/1", titre: etat.titre, transcription: etat.t, roles: etat.roles, registre: etat.registre, mandat: etat.mandat, accord: etat.accord };
         await enregistrer("analyse-debrief.json", JSON.stringify(s, null, 2), "application/json");
       }
     } catch {

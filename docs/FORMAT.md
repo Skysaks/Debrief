@@ -21,7 +21,8 @@ DÉBRIEF lit et écrit le format commun à MANDAT et PARETO, sans clé ajoutée.
 - Un coup à plusieurs termes donne une ligne par enjeu qui a bougé. Le sens (céder ou demander) est lu enjeu par enjeu.
 - Une `acceptation` sans termes vaut adoption de la dernière position adverse : c'est une concession si elle coûte quelque chose.
 - Un `retrait` sans termes est une rupture, pas une reprise : il devient un refus.
-- **MANDAT laisse `citation` vide pour ses propres coups.** Avec la transcription, DÉBRIEF cherche le premier message suivant de cette partie qui énonce toutes les valeurs du coup. Sans elle, ces lignes sont rejetées et signalées : aucune ligne ne s'affiche sans citation.
+- Une `acceptation` avec termes donne l'accord signé, même s'il ne reprend la dernière position de personne : l'autre a pu choisir une des options d'une proposition multiple.
+- **Jusqu'à la version 1.0, MANDAT laissait `citation` vide pour ses propres coups.** Avec la transcription, DÉBRIEF cherche le premier message suivant de cette partie qui énonce toutes les valeurs du coup. Sans elle, ces lignes sont rejetées et signalées : aucune ligne ne s'affiche sans citation.
 
 ## Écrire
 

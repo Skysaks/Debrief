@@ -6,7 +6,7 @@ DÉBRIEF est une application monopage en TypeScript, sans dépendance d'exécuti
 
 ```
 src/index.html ──┐
-src/styles/*.css ├─ scripts/build.mjs ──► dist/debrief.html (≈ 205 Ko, autonome)
+src/styles/*.css ├─ scripts/build.mjs ──► dist/debrief.html (≈ 230 Ko, autonome)
 src/fonts/*.woff2┤     • <link rel="stylesheet"> → <style> (police → data:font/woff2)
 src/ui/app.ts ───┘     • <script src> → modules assemblés par esbuild, non minifiés
 ```
@@ -36,6 +36,7 @@ La réponse d'un modèle n'atteint l'interface qu'à travers `verifier.ts`. Règ
 | `verifier.ts` | citations, auteurs, nombres, doublons, liens entre lignes |
 | `unites.ts` | analyse dimensionnelle : le produit doit donner des euros |
 | `calcul.ts` | positions, écarts, reprises, bilans, rythme, points du mandat |
+| `autopsie.ts` | accord signé, énumération des accords permis, meilleur accord et sa solidité |
 | `pistes.ts` | contreparties à demander : mandat d'abord, usages ensuite |
 | `nego.ts`, `session.ts` | fichiers lus et écrits |
 | `naif.ts` | repérage par expressions régulières : brouillon hors ligne et plancher du banc d'essai |
@@ -51,6 +52,13 @@ La réponse d'un modèle n'atteint l'interface qu'à travers `verifier.ts`. Règ
 
 Une ligne ambiguë ne change ni les positions ni les totaux. Un retrait reprend d'abord la dernière concession faite sur le même enjeu. L'arrondi n'a lieu qu'à l'affichage et sur le montant final.
 
+## Autopsie de l'accord
+
+1. Le terme signé : saisi à la main, donné par un journal, sinon le dernier mot dit sur l'enjeu, sinon une donnée citée (« un contrat de 12 mois »). S'il en manque un, rien n'est comparé.
+2. L'énumération : 60 000 accords au plus ; au-delà, le pas des intervalles s'élargit. Limites et contreparties du mandat s'appliquent.
+3. Le tri : au moins 2 points de mieux pour moi, au-dessus de ma réserve, et pas moins pour l'autre.
+4. La solidité : 200 variantes des priorités de l'autre, chacune multipliée ou divisée au hasard (écart type de 0,6 en logarithme, graine fixe). L'accord retenu maximise gain × part des variantes où il lui convient encore. Le facteur 0,6 est un choix de conception, pas une mesure.
+
 ## Corriger
 
 Chaque correction copie le registre dans l'historique, le modifie, puis recalcule tout. Le registre est petit : aucun calcul incrémental n'est nécessaire.
@@ -61,7 +69,8 @@ Chaque correction copie le registre dans l'historique, le modifie, puis recalcul
 |---|---|
 | `reference.test.ts` | les 12 cas : citations de référence valides, totaux posés à part retrouvés |
 | `controle.test.ts` | 302 falsifications rejetées, attribution, nombres, unités, formats, masquage |
-| `nego.test.ts` | mandat PARETO, journal MANDAT avec et sans citations, export et relecture |
+| `nego.test.ts` | mandat PARETO, journal MANDAT avec et sans citations, chaîne complète des trois outils, export et relecture |
+| `autopsie.test.ts` | accord signé, meilleur accord comparé à une seconde énumération, contreparties symboliques |
 | `ollama.test.ts` | échange avec un faux serveur, erreurs |
 | `build.test.mjs` | `dist/` à jour, autonome, complet, sans trace personnelle |
 | `e2e/` | parcours réels sur le fichier construit, en 1440 × 900 et en 390 × 844 tactile |

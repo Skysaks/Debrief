@@ -29,6 +29,10 @@ export interface LigneCalculee {
   compte: boolean;
   libre: boolean;
   obtenu: Ligne[];
+  /** Ce que valent, pour celui qui a cédé, les contreparties obtenues. null : non chiffrable. */
+  recu: { euros: number | null; points: number | null };
+  /** Valeur reçue pour 1 cédé, en points si un mandat le permet, sinon en euros. */
+  rendement: number | null;
   alertes: string[];
 }
 
@@ -63,6 +67,9 @@ export interface Analyse {
   rythmes: Record<Role, Rythme>;
   moments: Record<Role, LigneCalculee[]>;
 }
+
+/** Sous ce rendement, une contrepartie est symbolique : elle ne paie pas la concession. */
+export const SEUIL_SYMBOLIQUE = 0.25;
 
 const arrondi = (n: number) => Math.round(n * 1e6) / 1e6;
 const cle = (p: Role, e: string) => `${p}|${e}`;
@@ -137,6 +144,9 @@ export function analyser(reg: Registre, t: Transcription, mandat?: Nego | null):
     c.libre = c.compte && c.obtenu.length === 0;
   }
 
+  // Une même contrepartie peut payer plusieurs concessions : sa valeur est partagée entre elles.
+  for (const c of lignes) if (c.compte && c.obtenu.length) valoriser(c, lignes, mandat);
+
   const parRole = <T>(f: (r: Role) => T) => Object.fromEntries(ROLES.map((r) => [r, f(r)])) as Record<Role, T>;
   return {
     lignes,
@@ -146,10 +156,26 @@ export function analyser(reg: Registre, t: Transcription, mandat?: Nego | null):
   };
 }
 
+function valoriser(c: LigneCalculee, lignes: LigneCalculee[], mandat?: Nego | null): void {
+  const p = positionDe(mandat, c.ligne.partie);
+  const parts = c.obtenu.map((o) => {
+    const l = lignes.find((x) => x.ligne === o)!;
+    const nb = lignes.filter((x) => x.compte && x.ligne.partie === c.ligne.partie && x.ligne.contre.includes(o.id)).length || 1;
+    const courbe = l.enjeu && p?.utilites[l.enjeu.id];
+    const u0 = courbe ? utilite(courbe, l.avant) : null, u1 = courbe ? utilite(courbe, l.apres) : null;
+    return { euros: l.cout === null ? null : l.cout / nb, points: u0 === null || u1 === null ? null : ((p!.poids[l.enjeu!.id] ?? 0) * (u1 - u0)) / nb };
+  });
+  const somme = (k: "euros" | "points") => (parts.some((x) => x[k] === null) ? null : arrondi(parts.reduce((s, x) => s + x[k]!, 0)));
+  c.recu = { euros: somme("euros"), points: somme("points") };
+  if (c.recu.points !== null && c.points !== null && c.points > 0) c.rendement = c.recu.points / c.points;
+  else if (c.recu.euros !== null && c.net !== null && c.net > 0) c.rendement = c.recu.euros / c.net;
+  if (c.rendement !== null && c.rendement < SEUIL_SYMBOLIQUE) c.alertes.push(`Contrepartie symbolique : elle vaut ${Math.max(0, Math.round(c.rendement * 100))}\u00a0% de ce qui a été cédé.`);
+}
+
 function calculerLigne(l: Ligne, e: Enjeu | null, position: Map<string, Valeur>, mandat?: Nego | null): LigneCalculee {
   const c: LigneCalculee = {
     ligne: l, enjeu: e, avant: null, apres: null, ecart: null, cout: null, net: null, reste: 1, points: null,
-    detail: "", raison: "", manques: [], compte: false, libre: false, obtenu: [], alertes: [...l.alertes],
+    detail: "", raison: "", manques: [], compte: false, libre: false, obtenu: [], recu: { euros: null, points: null }, rendement: null, alertes: [...l.alertes],
   };
   const mouvement = l.type === "concession" || l.type === "retrait" || l.type === "contrepartie";
   if (!e) {

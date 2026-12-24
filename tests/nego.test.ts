@@ -130,3 +130,19 @@ test("fichiers refusés avec un message clair", () => {
   n.positions["traiteur"]!.poids = { prix: 0.6, vaisselle: 0.6 };
   assert.match(lireNego(n).avertissements[0]!, /1\.200/);
 });
+
+test("chaîne complète : mandat PARETO, négocié par MANDAT, relu par DÉBRIEF", async () => {
+  const { autopsier } = await import("../src/autopsie.ts");
+  const n = lireNego(lire("nego/chaine-complete.json")).nego;
+  assert.ok(estJournal(n));
+  const { t, registre } = importerJournal(n);
+  assert.equal(registre.rejets.length, 0, "chaque coup de MANDAT porte son message");
+  const signe = n.coups.at(-1)!;
+  assert.equal(signe.type, "acceptation");
+  assert.deepEqual(registre.accord, signe.termes);
+  // Le client a choisi la deuxième option : ses termes, pas la dernière position de chacun.
+  const x = autopsier(analyser(registre, t, n), n, {}, registre.accord)!;
+  assert.deepEqual(Object.fromEntries(x.termes.map((y) => [y.enjeu, y.valeur])), signe.termes);
+  assert.deepEqual(x.ecarts, [], "MANDAT ne signe jamais hors mandat");
+  assert.ok(x.moi! >= x.reserve);
+});

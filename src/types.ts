@@ -95,6 +95,8 @@ export interface Registre {
   rejets: Rejet[];
   /** Nombre de lignes proposées avant contrôle : dénominateur du taux de rejet. */
   proposees: number;
+  /** Termes signés, quand le journal les donne en toutes lettres. Une conversation, elle, se lit ligne à ligne. */
+  accord?: Record<string, Valeur>;
 }
 
 /* ---------- Format commun MANDAT / PARETO / DÉBRIEF. Ne pas modifier seul. ---------- */

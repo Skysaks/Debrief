@@ -16,11 +16,14 @@ Les outils d'analyse d'appels notent le vendeur. DÉBRIEF chiffre ce qui a été
 
 - **L'IA repère, le code vérifie et calcule.** Chaque ligne doit porter une citation retrouvée mot pour mot dans la transcription, prononcée par la bonne partie. Sinon elle est rejetée et signalée.
 - **Aucune estimation.** Une donnée manque ? La ligne affiche « non chiffrable » et dit laquelle.
+- **Un meilleur accord existait-il ?** Avec un mandat [PARETO](https://github.com/Skysaks/Pareto), l'outil compare l'accord signé à tous ceux qui étaient permis.
 - **Tout se corrige en un geste**, avec recalcul immédiat et annulation.
 
 | Ordinateur | Téléphone |
 |---|---|
 | ![Le registre et la transcription côte à côte](docs/captures/registre.png) | <img src="docs/captures/index-mobile.png" alt="DÉBRIEF sur téléphone" width="260"> |
+
+![L'accord signé vaut 23, sous la réserve de 30 ; un accord à 39 était possible](docs/captures/autopsie.png)
 
 ## Essayer
 
@@ -49,12 +52,17 @@ En ligne de commande : `npm run extraire -- appel.txt --modele gemma4:12b`
 | Vérifier que les unités se réduisent à des euros | code | `src/unites.ts` |
 | Calculer coûts, reprises, part sans contrepartie, vitesse, taille | code | `src/calcul.ts` |
 | Proposer une contrepartie qui aurait pu être demandée | règles | `src/pistes.ts` |
+| Comparer l'accord signé aux accords permis par le mandat | code | `src/autopsie.ts` |
 
 **Le contrôle des citations.** Seules les différences de saisie sont tolérées : forme des apostrophes, guillemets et tirets, nombre d'espaces. Casse, accents, ponctuation et mots doivent être identiques. Le texte affiché est découpé dans la transcription, jamais recopié depuis la réponse du modèle. Un nombre absent de la citation est effacé.
 
 **Le coût d'une concession.** Écart avec la position précédente de la même partie, multiplié par des facteurs cités ou saisis : 3 € × 120 licences × 12 mois = 4 320 €. Si le produit ne donne pas des euros, il n'y a pas de montant.
 
 **Un retour en arrière** reprend d'abord la dernière concession faite sur le même enjeu.
+
+**La valeur d'une contrepartie.** Ce qui a été obtenu est compté dans la même unité que ce qui a été cédé : en points si un mandat le permet, sinon en euros. Sous un quart de la valeur cédée, la contrepartie est signalée comme symbolique.
+
+**L'autopsie de l'accord.** Chaque terme signé est lu dans l'échange, avec sa citation, ou saisi. Le code énumère ensuite tous les accords que le mandat autorisait et garde ceux qui valaient mieux pour vous sans valoir moins pour l'autre. Comme les priorités de l'autre sont une estimation, chaque candidat est rejoué sur 200 variantes de ces priorités : l'outil retient celui dont le gain résiste le mieux, et affiche dans quelle part des variantes il lui convenait encore.
 
 ## Résultats
 
@@ -85,6 +93,8 @@ Le détail, erreur par erreur, est écrit dans `resultats/`. Une concession ambi
 | Citations de référence falsifiées (mot altéré, supprimé, ajouté, nombre changé) | 302 rejetées sur 302 |
 | Lignes attribuées à la mauvaise partie | toutes rejetées |
 | Totaux des 12 cas, posés sans passer par le code | 12 retrouvés sur 12 |
+| Meilleur accord, comparé à une énumération écrite à part | même liste d'accords permis, mêmes valeurs |
+| Chaîne complète : mandat PARETO, négocié par MANDAT, relu ici | termes signés retrouvés |
 
 `npm test` rejoue tout.
 
@@ -107,7 +117,8 @@ Un bug trouvé par les totaux de référence : la part restante après une repri
 - **Une citation exacte ne prouve pas l'interprétation.** Le contrôle garantit que la phrase existe et qui l'a dite, pas qu'il s'agit d'une concession. D'où la correction manuelle.
 - **Le coût n'est pas une perte de marge.** Il part de la position d'ouverture : ouvrir plus haut gonfle les montants cédés.
 - **Les coûts se calculent un par un.** Si le volume change en cours de route, le total peut s'écarter du contrat final.
-- **Le lien concession / contrepartie est binaire.** Une contrepartie symbolique suffit à sortir une concession du « sans contrepartie ».
+- **Le lien concession / contrepartie reste binaire dans les totaux.** Une contrepartie symbolique sort encore une concession du « sans contrepartie », mais elle est signalée dès que sa valeur est calculable.
+- **« Un meilleur accord existait » ne veut pas dire « il aurait été accepté ».** Le calcul repose sur votre mandat et sur une estimation de l'autre. Sans estimation dans le mandat, l'outil n'annonce rien.
 - **Les pistes sont des usages de négociation**, pas des prédictions.
 - **Longueur** : environ 26 000 caractères en local, soit une demi-heure d'échange. Au-delà, l'outil refuse plutôt que de tronquer.
 - **Euros uniquement.**
@@ -126,8 +137,8 @@ Un bug trouvé par les totaux de référence : la part restante après une repri
 
 DÉBRIEF lit et écrit le format commun à MANDAT (agent de négociation) et PARETO (concepteur d'offres), sans clé ajoutée.
 
-- Un **mandat PARETO** ajoute un coût en points d'utilité, les dépassements de limites et les contreparties que le mandat exigeait.
-- Un **journal MANDAT** devient un registre. MANDAT ne cite pas ses propres messages : collez aussi la transcription, le code y retrouve les phrases. Sans elle, ces lignes sont rejetées.
+- Un **mandat PARETO** ajoute un coût en points d'utilité, les dépassements de limites, les contreparties que le mandat exigeait et l'autopsie de l'accord.
+- Un **journal MANDAT** devient un registre. Depuis la version 1.1, MANDAT y joint ses propres messages. Dans un journal plus ancien, collez aussi la transcription : le code y retrouve les phrases, sinon ces lignes sont rejetées.
 
 La lecture retenue, point par point, et ce que le format ne transporte pas : [docs/FORMAT.md](docs/FORMAT.md).
 

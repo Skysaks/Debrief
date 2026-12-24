@@ -1,0 +1,384 @@
+{
+  "schema": "nego/1",
+  "devise": "EUR",
+  "parties": [
+    {
+      "id": "moi",
+      "role": "vendeur"
+    },
+    {
+      "id": "autre",
+      "role": "acheteur"
+    }
+  ],
+  "enjeux": [
+    {
+      "id": "prix",
+      "libelle": "Prix par licence",
+      "type": "nombre",
+      "unite": "€/mois",
+      "domaine": [
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62
+      ]
+    },
+    {
+      "id": "volume",
+      "libelle": "Licences",
+      "type": "nombre",
+      "unite": "postes",
+      "domaine": [
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150
+      ]
+    },
+    {
+      "id": "duree",
+      "libelle": "Engagement",
+      "type": "nombre",
+      "unite": "mois",
+      "domaine": [
+        12,
+        18,
+        24,
+        30,
+        36
+      ]
+    },
+    {
+      "id": "paiement",
+      "libelle": "Paiement",
+      "type": "choix",
+      "unite": "",
+      "domaine": [
+        "Annuel d'avance",
+        "Trimestriel",
+        "Mensuel"
+      ]
+    },
+    {
+      "id": "delai",
+      "libelle": "Mise en service",
+      "type": "nombre",
+      "unite": "semaines",
+      "domaine": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    }
+  ],
+  "positions": {
+    "moi": {
+      "source": "declare",
+      "poids": {
+        "prix": 0.3462,
+        "volume": 0.1923,
+        "duree": 0.2692,
+        "paiement": 0.1154,
+        "delai": 0.0769
+      },
+      "utilites": {
+        "prix": [
+          [
+            44,
+            0
+          ],
+          [
+            62,
+            100
+          ]
+        ],
+        "volume": [
+          [
+            60,
+            0
+          ],
+          [
+            150,
+            100
+          ]
+        ],
+        "duree": [
+          [
+            12,
+            0
+          ],
+          [
+            36,
+            100
+          ]
+        ],
+        "paiement": [
+          [
+            "Annuel d'avance",
+            100
+          ],
+          [
+            "Trimestriel",
+            50
+          ],
+          [
+            "Mensuel",
+            0
+          ]
+        ],
+        "delai": [
+          [
+            3,
+            0
+          ],
+          [
+            8,
+            100
+          ]
+        ]
+      },
+      "limites": {
+        "prix": {
+          "min": 44,
+          "max": null
+        },
+        "volume": {
+          "min": 60,
+          "max": null
+        },
+        "duree": {
+          "min": 12,
+          "max": null
+        },
+        "paiement": {
+          "min": null,
+          "max": null
+        },
+        "delai": {
+          "min": 3,
+          "max": null
+        }
+      },
+      "reserve": 35
+    },
+    "autre": {
+      "source": "estime",
+      "poids": {
+        "prix": 0.2,
+        "volume": 0.2,
+        "duree": 0.2,
+        "paiement": 0.2,
+        "delai": 0.2
+      },
+      "utilites": {
+        "prix": [
+          [
+            44,
+            100
+          ],
+          [
+            62,
+            0
+          ]
+        ],
+        "volume": [
+          [
+            60,
+            100
+          ],
+          [
+            150,
+            0
+          ]
+        ],
+        "duree": [
+          [
+            12,
+            100
+          ],
+          [
+            36,
+            0
+          ]
+        ],
+        "paiement": [
+          [
+            "Annuel d'avance",
+            0
+          ],
+          [
+            "Trimestriel",
+            50
+          ],
+          [
+            "Mensuel",
+            100
+          ]
+        ],
+        "delai": [
+          [
+            3,
+            100
+          ],
+          [
+            8,
+            0
+          ]
+        ]
+      },
+      "limites": {
+        "prix": {
+          "min": null,
+          "max": null
+        },
+        "volume": {
+          "min": null,
+          "max": null
+        },
+        "duree": {
+          "min": null,
+          "max": null
+        },
+        "paiement": {
+          "min": null,
+          "max": null
+        },
+        "delai": {
+          "min": null,
+          "max": null
+        }
+      },
+      "reserve": 40
+    }
+  },
+  "contreparties": [
+    {
+      "si": {
+        "paiement": "Mensuel"
+      },
+      "alors": {
+        "duree": {
+          "min": 24
+        }
+      }
+    }
+  ],
+  "coups": [
+    {
+      "n": 1,
+      "partie": "autre",
+      "type": "offre",
+      "termes": {
+        "prix": 44,
+        "volume": 60,
+        "duree": 12,
+        "paiement": "Mensuel",
+        "delai": 3
+      },
+      "citation": "Voici ce qu'il nous faut : prix par licence 44 €/mois, licences 60 postes, engagement 12 mois, paiement Mensuel, mise en service 3 semaines."
+    },
+    {
+      "n": 2,
+      "partie": "moi",
+      "type": "concession",
+      "termes": {
+        "prix": 62,
+        "volume": 130,
+        "duree": 36,
+        "paiement": "Annuel d'avance",
+        "delai": 3
+      },
+      "citation": "J'ai bien étudié votre demande. Voici notre proposition.\n\nProposition — Prix par licence : 62 €/mois · Licences : 130 postes · Engagement : 36 mois · Paiement : Annuel d'avance · Mise en service : 3 semaines. Seuls ces termes engagent."
+    },
+    {
+      "n": 3,
+      "partie": "autre",
+      "type": "concession",
+      "termes": {
+        "prix": 54,
+        "volume": 110,
+        "duree": 18,
+        "paiement": "Mensuel",
+        "delai": 3
+      },
+      "citation": "Nous faisons un pas : prix par licence 54 €/mois, licences 110 postes, engagement 18 mois, paiement Mensuel, mise en service 3 semaines."
+    },
+    {
+      "n": 4,
+      "partie": "moi",
+      "type": "concession",
+      "termes": {
+        "prix": 62,
+        "volume": 140,
+        "duree": 36,
+        "paiement": "Mensuel",
+        "delai": 3
+      },
+      "citation": "J'ai bien étudié votre demande. Voici notre proposition.\n\nProposition — Prix par licence : 62 €/mois · Licences : 140 postes · Engagement : 36 mois · Paiement : Mensuel · Mise en service : 3 semaines. Seuls ces termes engagent."
+    },
+    {
+      "n": 5,
+      "partie": "autre",
+      "type": "concession",
+      "termes": {
+        "prix": 61,
+        "volume": 90,
+        "duree": 24,
+        "paiement": "Mensuel",
+        "delai": 3
+      },
+      "citation": "Dernier effort de notre part : prix par licence 61 €/mois, licences 90 postes, engagement 24 mois, paiement Mensuel, mise en service 3 semaines."
+    },
+    {
+      "n": 6,
+      "partie": "moi",
+      "type": "offre",
+      "termes": {
+        "prix": 61,
+        "volume": 90,
+        "duree": 30,
+        "paiement": "Mensuel",
+        "delai": 3
+      },
+      "citation": "J'ai bien étudié votre demande. Voici notre proposition.\n\nDernière proposition, au choix — Option 1 : Prix par licence : 61 €/mois · Licences : 90 postes · Engagement : 30 mois · Paiement : Mensuel · Mise en service : 3 semaines. Option 2 : Prix par licence : 62 €/mois · Licences : 110 postes · Engagement : 24 mois · Paiement : Mensuel · Mise en service : 3 semaines. Seuls ces termes engagent."
+    },
+    {
+      "n": 7,
+      "partie": "autre",
+      "type": "acceptation",
+      "termes": {
+        "prix": 62,
+        "volume": 110,
+        "duree": 24,
+        "paiement": "Mensuel",
+        "delai": 3
+      },
+      "citation": "Entendu, nous prenons l'option 2."
+    }
+  ]
+}

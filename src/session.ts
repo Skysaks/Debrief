@@ -1,4 +1,4 @@
-import type { Nego, Preuve, Registre, Roles, Transcription } from "./types.ts";
+import type { Nego, Preuve, Registre, Roles, Transcription, Valeur } from "./types.ts";
 
 /** Une analyse enregistrée par l'utilisateur, avec ses corrections. À la réouverture, chaque citation est revérifiée. */
 export interface Session {
@@ -8,6 +8,8 @@ export interface Session {
   roles: Roles;
   registre: Registre;
   mandat: Nego | null;
+  /** Termes de l'accord signé, saisis ou corrigés à la main. Absent des fichiers de la version 1.0. */
+  accord?: Record<string, Valeur>;
 }
 
 export const estSession = (v: unknown): v is Session =>

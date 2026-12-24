@@ -1,0 +1,216 @@
+{
+  "schema": "nego/1",
+  "devise": "EUR",
+  "parties": [
+    {
+      "id": "editeur",
+      "role": "vendeur"
+    },
+    {
+      "id": "client",
+      "role": "acheteur"
+    }
+  ],
+  "enjeux": [
+    {
+      "id": "prix",
+      "libelle": "Prix par licence",
+      "type": "nombre",
+      "unite": "EUR/licence/mois",
+      "domaine": [
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ]
+    },
+    {
+      "id": "duree",
+      "libelle": "Engagement",
+      "type": "nombre",
+      "unite": "mois",
+      "domaine": [
+        12,
+        18,
+        24,
+        30,
+        36
+      ]
+    },
+    {
+      "id": "paiement",
+      "libelle": "Mode de règlement",
+      "type": "choix",
+      "unite": "",
+      "domaine": [
+        "année d'avance",
+        "trimestriel",
+        "mensuel"
+      ]
+    },
+    {
+      "id": "formation",
+      "libelle": "Formation des équipes",
+      "type": "choix",
+      "unite": "",
+      "domaine": [
+        "payante",
+        "moitié prix",
+        "offerte"
+      ]
+    }
+  ],
+  "positions": {
+    "editeur": {
+      "source": "declare",
+      "poids": {
+        "prix": 0.42,
+        "duree": 0.3,
+        "paiement": 0.18,
+        "formation": 0.1
+      },
+      "utilites": {
+        "prix": [
+          [
+            34,
+            0
+          ],
+          [
+            42,
+            100
+          ]
+        ],
+        "duree": [
+          [
+            12,
+            0
+          ],
+          [
+            36,
+            100
+          ]
+        ],
+        "paiement": [
+          [
+            "année d'avance",
+            100
+          ],
+          [
+            "trimestriel",
+            50
+          ],
+          [
+            "mensuel",
+            0
+          ]
+        ],
+        "formation": [
+          [
+            "payante",
+            100
+          ],
+          [
+            "moitié prix",
+            50
+          ],
+          [
+            "offerte",
+            0
+          ]
+        ]
+      },
+      "limites": {
+        "prix": {
+          "min": 34,
+          "max": null
+        },
+        "duree": {
+          "min": 12,
+          "max": null
+        }
+      },
+      "reserve": 30
+    },
+    "client": {
+      "source": "estime",
+      "poids": {
+        "prix": 0.36,
+        "duree": 0.1,
+        "paiement": 0.14,
+        "formation": 0.4
+      },
+      "utilites": {
+        "prix": [
+          [
+            34,
+            100
+          ],
+          [
+            42,
+            0
+          ]
+        ],
+        "duree": [
+          [
+            12,
+            100
+          ],
+          [
+            36,
+            0
+          ]
+        ],
+        "paiement": [
+          [
+            "année d'avance",
+            0
+          ],
+          [
+            "trimestriel",
+            50
+          ],
+          [
+            "mensuel",
+            100
+          ]
+        ],
+        "formation": [
+          [
+            "payante",
+            0
+          ],
+          [
+            "moitié prix",
+            50
+          ],
+          [
+            "offerte",
+            100
+          ]
+        ]
+      },
+      "limites": {},
+      "reserve": 40
+    }
+  },
+  "contreparties": [
+    {
+      "si": {
+        "prix": {
+          "max": 37
+        }
+      },
+      "alors": {
+        "duree": {
+          "min": 24
+        }
+      }
+    }
+  ],
+  "coups": []
+}
