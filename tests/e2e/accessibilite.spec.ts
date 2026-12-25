@@ -1,26 +1,29 @@
 // Chaque écran, dans trois modes d'affichage, puis au clavier seul.
 import { expect, test, type Page } from "@playwright/test";
 import { controlerPages, parcourirAuClavier } from "./a11y.mjs";
+import { controlerAnglais } from "./anglais.mjs";
 
 const page_ = (n: string) => new URL(`../../dist/${n}.html`, import.meta.url).href;
 const ACCUEIL = page_("debrief"), EXEMPLE = `${ACCUEIL}#exemple`;
 const coller = (p: Page) => p.fill("#source", "Nora : Le contrat est à 900 euros par mois, sur 24 mois.\nPaul : Trop cher.\nNora : Je peux descendre à 850 euros.");
 const onglet = (v: string) => (p: Page) => p.click(`#onglet-${v}`);
 
-controlerPages({
+const ETATS: Parameters<typeof controlerPages>[0] = {
   "accueil": { url: ACCUEIL },
   "échange collé, IA dépliée": { url: ACCUEIL, faire: async (p: Page) => { await coller(p); await p.click("#bloc-ia > summary"); } },
   "résultat et frise en tableau": { url: EXEMPLE, faire: (p: Page) => p.click("#bloc-tableau summary") },
   "registre, une ligne ouverte": { url: EXEMPLE, faire: async (p: Page) => { await onglet("registre")(p); await p.click("#modifier-L2"); await p.click("#tester"); } },
-  "méthode, note changée et critère ajouté": { url: EXEMPLE, faire: async (p: Page) => { await onglet("methode")(p); await p.click("#bloc-questions summary"); await p.click("#note-0-0"); await p.click("#grille details summary"); await p.fill("#ajout-critere", "Citer une référence"); await p.press("#ajout-critere", "Enter"); await p.fill("#ajout-mot", "formation"); await p.press("#ajout-mot", "Enter"); } },
-  "moment rejoué": { url: EXEMPLE, faire: async (p: Page) => { await p.click(".rejouer summary"); await p.fill(".rejouer textarea", "Bon, je descends à 38 euros."); await p.click(".exemple summary"); } },
+  "méthode, note changée et critère ajouté": { saisi: ["Citer une référence"], url: EXEMPLE, faire: async (p: Page) => { await onglet("methode")(p); await p.click("#bloc-questions summary"); await p.click("#note-0-0"); await p.click("#grille details summary"); await p.fill("#ajout-critere", "Citer une référence"); await p.press("#ajout-critere", "Enter"); await p.fill("#ajout-mot", "formation"); await p.press("#ajout-mot", "Enter"); } },
+  "moment rejoué": { sansRetour: true, url: EXEMPLE, faire: async (p: Page) => { await p.click(".rejouer summary"); await p.fill(".rejouer textarea", "Bon, je descends à 38 euros."); await p.click(".exemple summary"); } },
   "recherche": { url: EXEMPLE, faire: async (p: Page) => { await p.keyboard.press("ControlOrMeta+k"); await p.keyboard.type("prix"); } },
   "message": { url: EXEMPLE, faire: onglet("message") },
   "suite": { url: EXEMPLE, faire: onglet("suite") },
   "affichage et aide": { url: EXEMPLE, faire: (p: Page) => p.click("[data-aide]") },
   "définition": { url: EXEMPLE, faire: (p: Page) => p.click(".mot") },
   "suivi": { url: page_("suivi") },
-});
+};
+controlerPages(ETATS);
+controlerAnglais(ETATS);
 
 test("au clavier seul : coller, analyser, corriger, changer d'onglet", async ({ page }) => {
   await page.goto(ACCUEIL);

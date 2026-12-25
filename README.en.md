@@ -2,16 +2,27 @@
 
 [![CI](https://github.com/Skysaks/Debrief/actions/workflows/ci.yml/badge.svg)](https://github.com/Skysaks/Debrief/actions/workflows/ci.yml)
 
-> Version française : [README.md](README.md). The interface is in French and the extraction is built for French exchanges. The recap message can be written in English.
+> Version française : [README.md](README.md). Interface in English and French, following your browser, examples included. **Reading without AI only works on French exchanges**; for English ones, use an AI model or fill in the register.
 
 | | |
 |---|---|
-| **[Analyse an exchange](https://skysaks.github.io/Debrief/)** | Standalone file: [`dist/debrief.html`](dist/debrief.html), download and open offline |
-| **[Track several negotiations](https://skysaks.github.io/Debrief/suivi.html)** | What keeps coming back from one deal to the next. File: [`dist/suivi.html`](dist/suivi.html) |
+| **[Analyse an exchange](https://skysaks.github.io/Debrief/?lang=en)** | Standalone file: [`dist/debrief.html`](dist/debrief.html), download and open offline |
+| **[Track several negotiations](https://skysaks.github.io/Debrief/suivi.html?lang=en)** | What keeps coming back from one deal to the next. File: [`dist/suivi.html`](dist/suivi.html) |
 
-[Method, results and failures](docs/METHOD.en.md) · [User guide](docs/GUIDE.md) and [changelog](CHANGELOG.md), [accessibility](docs/ACCESSIBILITE.md) (French)
+[Method, results and failures](docs/METHOD.en.md) · **[User guide](docs/GUIDE.en.md)** · [Changelog](CHANGELOG.md) and [accessibility](docs/ACCESSIBILITE.md) (French)
 
-![DÉBRIEF on desktop: €12,480 given up, €9,600 of it for nothing in return, and the staircase timeline](docs/captures/index-bureau.png)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/captures/index-bureau-en.png">
+  <img src="docs/captures/demo-en.webp" alt="DÉBRIEF in action: €12,480 conceded, €9,600 of it for nothing, the timeline, the register and its quotes, the message to send" width="100%">
+</picture>
+
+<!-- suite -->
+Four tools that follow each other, and each work on their own:
+
+| Prepare | Negotiate | Analyse | Accept |
+|:--:|:--:|:--:|:--:|
+| [PARETO](https://github.com/Skysaks/Pareto/blob/main/README.en.md)<br>three offers worth the same to you | [MANDAT](https://github.com/Skysaks/Mandat/blob/main/README.en.md)<br>without exceeding what was authorised | **DÉBRIEF**<br>what was conceded, with quotes | [RECETTE](https://github.com/Skysaks/Recette/blob/main/README.en.md)<br>the AI agent before trusting it with the exchange |
+<!-- /suite -->
 
 > © 2026 Florian Iglesias — All rights reserved. Public for portfolio purposes only: no licence is granted. See [LICENSE](LICENSE).
 
@@ -33,15 +44,15 @@ After a negotiation you remember the signed price. You forget the training you t
 
 | The message to send | The tracker |
 |---|---|
-| ![Recap message, without any cost](docs/captures/message.png) | ![Eight fictional negotiations side by side](docs/captures/suivi-bureau.png) |
+| ![Recap message, without any cost](docs/captures/message-en.png) | ![Eight fictional negotiations side by side](docs/captures/suivi-bureau-en.png) |
 
 | The review grid | Replaying a moment |
 |---|---|
-| ![Talk share, questions, and eight criteria with their facts](docs/captures/methode.png) | ![The rewritten sentence and its five checks](docs/captures/rejouer.png) |
+| ![Talk share, questions, and eight criteria with their facts](docs/captures/methode-en.png) | ![The rewritten sentence and its five checks](docs/captures/rejouer-en.png) |
 
 ## Start in three minutes
 
-1. **Open [DÉBRIEF](https://skysaks.github.io/Debrief/)** and look through the three fictional examples.
+1. **Open [DÉBRIEF](https://skysaks.github.io/Debrief/?lang=en)** and look through the three fictional examples.
 2. **Paste your exchange**, or drop the file. Check who sells and who buys.
 3. **"Voir l'analyse"** (see the analysis): immediate, no AI, and nothing leaves the page.
 4. **Review the ledger** ("Registre"). Say what each concession was traded for, "Modifier" for the rest. Everything is recomputed and can be undone.
@@ -71,7 +82,7 @@ npm run lot -- calls/ --sans-ia            # rule-based, immediate, to be review
 - **Without AI, the rules found 15 concessions out of 18** on six fictional exchanges kept aside, and invented none. The previous version found 9. These exchanges are cleaner than a real call: always review.
 - **No language model has been measured yet.** The development environment had no access to Ollama. To measure: `npm run banc -- --modele gemma4:12b`.
 
-![The signed deal is worth 23, below the reserve of 30; a deal at 39 was possible](docs/captures/autopsie.png)
+![The signed deal is worth 23, below the reserve of 30; a deal at 39 was possible](docs/captures/autopsie-en.png)
 
 Computation, tables and observed failures: [docs/METHOD.en.md](docs/METHOD.en.md).
 

@@ -2,6 +2,22 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions datées.
 
+## [1.6.0] — 2026-12-25
+
+### Ajouté
+
+- **Interface complète en anglais** : écrans, messages, aide, fichiers produits et format des nombres. Elle suit la langue du navigateur ; bouton **FR / EN** en haut, ou dans **Aa** sur téléphone.
+- Les trois exemples existent en anglais, avec le même registre et les mêmes montants.
+- Nombres anglais reconnus dans les citations : « 2,400 », « twenty five ».
+- Un avertissement quand un échange semble être en anglais : le repérage sans IA ne lit que le français.
+- [Guide d'utilisation en anglais](docs/GUIDE.en.md), captures et démonstration filmée dans les deux langues.
+- Dans **Aa**, « Les quatre outils » : un lien vers chacun.
+- Formulaires de signalement et de suggestion, en français et en anglais.
+
+### Corrigé
+
+- Dans le message en anglais, unités et montants s'écrivent en anglais.
+
 ## [1.5.0] — 2026-12-25
 
 ### Ajouté

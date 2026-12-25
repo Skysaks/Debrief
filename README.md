@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Skysaks/Debrief/actions/workflows/ci.yml/badge.svg)](https://github.com/Skysaks/Debrief/actions/workflows/ci.yml)
 
-> **EN** — A post-mortem for negotiations: a transcript, an email thread or a chat goes in; a concession ledger comes out, with a proven quote on every line, a recap to send and a coaching sheet. AI spots, code checks and does all the maths. Full English version: [README.en.md](README.en.md).
+> **EN** — A post-mortem for negotiations: a transcript, an email thread or a chat goes in; a concession ledger comes out, with a proven quote on every line, a recap to send and a coaching sheet. AI spots, code checks and does all the maths. Interface in English too. Full English version: [README.en.md](README.en.md).
 
 | | |
 |---|---|
@@ -11,7 +11,18 @@
 
 **[Guide d'utilisation](docs/GUIDE.md)** · [Méthode, résultats et échecs](docs/METHODE.md) · [Accessibilité](docs/ACCESSIBILITE.md) · [Journal des modifications](CHANGELOG.md)
 
-![DÉBRIEF sur ordinateur : 12 480 € cédés, dont 9 600 € sans contrepartie, et la frise en escalier](docs/captures/index-bureau.png)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/captures/index-bureau.png">
+  <img src="docs/captures/demo.webp" alt="Film de DÉBRIEF : 12 480 € cédés dont 9 600 € sans rien en retour, la frise, le registre et ses citations, le message à envoyer" width="100%">
+</picture>
+
+<!-- suite -->
+Quatre outils qui se suivent, et marchent chacun seuls :
+
+| Préparer | Négocier | Analyser | Recetter |
+|:--:|:--:|:--:|:--:|
+| [PARETO](https://github.com/Skysaks/Pareto)<br>trois offres qui se valent pour vous | [MANDAT](https://github.com/Skysaks/Mandat)<br>sans dépasser ce qui a été autorisé | **DÉBRIEF**<br>ce qui a été cédé, preuves citées | [RECETTE](https://github.com/Skysaks/Recette)<br>l'agent IA avant de lui confier l'échange |
+<!-- /suite -->
 
 > © 2026 Florian Iglesias — Tous droits réservés. Dépôt public à titre de portfolio uniquement : aucune licence n'est concédée. Voir [LICENSE](LICENSE).
 
@@ -94,6 +105,7 @@ Aucun lecteur d'écran réel n'a encore été essayé, donc aucune conformité n
 - **La part de parole compte les mots**, pas les secondes ni les silences.
 - **Le message peut oublier un terme** que l'analyse n'a pas relevé. Relisez-le avant de l'envoyer.
 - **Longueur** : environ 26 000 caractères avec un modèle local, soit une demi-heure d'échange. Au-delà, l'outil refuse plutôt que de tronquer.
+- **Sans IA, l'outil ne lit que le français.** L'interface existe en anglais, et l'outil prévient quand un échange semble être en anglais.
 - **Euros uniquement.**
 - **Tests automatiques sur Chromium** (bureau et mobile émulé) ; Safari et Firefox ne sont pas couverts par la CI.
 

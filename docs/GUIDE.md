@@ -1,5 +1,7 @@
 # Guide d'utilisation
 
+English version: [GUIDE.en.md](GUIDE.en.md). L'outil existe en français et en anglais : bouton **EN** en haut, ou dans **Aa** sur téléphone.
+
 - [1. Récupérer l'échange](#1-récupérer-léchange)
 - [2. Lancer l'analyse](#2-lancer-lanalyse)
 - [3. Relire et corriger](#3-relire-et-corriger)

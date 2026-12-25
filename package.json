@@ -1,6 +1,6 @@
 {
   "name": "debrief-negociation",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "private": true,
   "description": "DÉBRIEF — l'autopsie d'une négociation : qui a cédé quoi, quand, contre quoi et à quel coût, avec une citation vérifiée par ligne.",
   "license": "UNLICENSED",
@@ -20,7 +20,8 @@
     "banc": "node scripts/banc.ts",
     "extraire": "node scripts/extraire.ts",
     "lot": "node scripts/lot.ts",
-    "captures": "node scripts/captures.mjs"
+    "captures": "node scripts/captures.mjs",
+    "demo": "node scripts/demo.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",

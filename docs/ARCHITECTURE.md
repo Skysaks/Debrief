@@ -117,9 +117,19 @@ Chaque correction copie le registre dans l'historique, le modifie, puis recalcul
 | `build.test.mjs` | `dist/` à jour, autonome, complet, sans trace personnelle |
 | `e2e/` | parcours réels sur le fichier construit, en 1440 × 900 et en 390 × 844 tactile |
 
+## Deux langues
+
+Le français est la langue des sources. `ui/langue.ts`, identique dans les quatre dépôts, traduit ce qui s'affiche à partir de `src/langues/en.json` : un observateur remplace les textes et les attributs lus par une synthèse vocale au moment où la page change. Le reste du code n'en sait rien.
+
+- **Des clés à trous.** « {} cédés, dont {} sans rien en retour. » couvre tous les montants ; les trous sont traduits à leur tour, les nombres passent au format anglais.
+- **Rien d'oublié.** `scripts/textes.mjs` relève chaque texte visible des sources. `npm run verify` échoue s'il manque une traduction, ou s'il y en a une de trop. Les tests ouvrent ensuite chaque écran en anglais et y cherchent du français.
+- **Une adresse par langue.** `?lang=en` ou `?lang=fr` ; sinon le dernier choix, sinon la langue du navigateur.
+
+Les trois exemples ont une version anglaise (`donnees/cas-en/`) ; `tests/anglais.test.ts` vérifie qu'elle donne le même registre et les mêmes montants. Les paroles citées portent leur langue et ne sont jamais traduites.
+
 ## Affichage et accessibilité
 
-`ui/ecran.js`, `ui/affichage.ts`, `styles/20-affichage.css` et `tests/e2e/a11y.mjs` sont identiques dans PARETO, MANDAT et DÉBRIEF.
+`ui/ecran.js`, `ui/affichage.ts`, `styles/20-affichage.css` et `tests/e2e/a11y.mjs` sont identiques dans PARETO, MANDAT, DÉBRIEF et RECETTE.
 
 - **Tailles en `rem`.** Le réglage de la page et celui du navigateur agissent donc sur tout, dessins compris (`echelleTexte`).
 - **Des classes à la place des requêtes de largeur.** Une `@media (max-width)` ignore la taille du texte : à 145 %, un écran de 1 280 px n'en vaut plus que 880. `ecran.js` pose sur `<html>` les classes `e340` à `e1180` en divisant la largeur par l'échelle du texte. Il s'exécute dans l'en-tête, après les styles, pour éviter un premier affichage faux.

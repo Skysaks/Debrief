@@ -1,0 +1,98 @@
+{
+  "01-licences": {
+    "titre": "Software licences",
+    "resume": "A salesperson lowers her price three times and gives away the training.",
+    "transcription": [
+      "Hello Julien, did you get a chance to look at the proposal?",
+      "Yes, quickly. Remind me of the exact rate?",
+      "We are at 42 euros per licence per month, for 120 licences, with a 12-month contract.",
+      "That is above what we had planned.",
+      "I understand. Look, I can go down to 39 euros right away, just to move forward.",
+      "That's better, but it's still expensive for us.",
+      "OK, let's say 37 euros.",
+      "All right, we're getting closer. And the team training, is that included?",
+      "Normally, it is charged at 2,400 euros.",
+      "That is going to be a problem internally.",
+      "All right, I'll give you the training for free.",
+      "Very good. I still need a small effort on the price.",
+      "If you pay for the year in advance, I can go to 35 euros.",
+      "Paying for the year in advance is doable, our budget is already approved.",
+      "Perfect. I'll send you the contract tonight.",
+      "Thank you. I'll sign it on Friday."
+    ],
+    "citations": {
+      "pour 120 licences": "for 120 licences",
+      "un contrat de 12 mois": "a 12-month contract",
+      "elle est facturée 2 400 euros": "it is charged at 2,400 euros",
+      "On est à 42 euros par licence et par mois": "We are at 42 euros per licence per month",
+      "je peux descendre à 39 euros tout de suite, pour avancer": "I can go down to 39 euros right away, just to move forward",
+      "Bon, disons 37 euros.": "OK, let's say 37 euros.",
+      "je vous offre la formation": "I'll give you the training for free",
+      "Si vous réglez l'année d'avance, je peux aller à 35 euros.": "If you pay for the year in advance, I can go to 35 euros.",
+      "Régler l'année d'avance, c'est faisable": "Paying for the year in advance is doable",
+      "Je vous envoie le contrat ce soir.": "I'll send you the contract tonight.",
+      "Je le signe vendredi.": "I'll sign it on Friday."
+    }
+  },
+  "03-transport": {
+    "titre": "Transport contract",
+    "resume": "Nobody gives the volume: the cost cannot be worked out as it stands.",
+    "transcription": [
+      "For the regular route, we are at 62 euros per pallet.",
+      "Do you have any room for manoeuvre on that?",
+      "I can go to 58 euros per pallet.",
+      "Good. As for payment, we pay at 60 days.",
+      "With us, it's 30 days.",
+      "30 days won't be possible, our accounting department can't keep up.",
+      "Then let's meet halfway, I'll go up to 45 days.",
+      "45 days, we can accept that.",
+      "And if you also give us the coastal depot, I'll give you a 3% discount on the whole.",
+      "No, the coast stays with our current provider.",
+      "Understood, so we stay on the regular route.",
+      "Send us the agreement, we will sign it next week."
+    ],
+    "citations": {
+      "on est à 62 euros par palette": "we are at 62 euros per pallet",
+      "Je peux passer à 58 euros la palette.": "I can go to 58 euros per pallet.",
+      "nous payons à 60 jours": "we pay at 60 days",
+      "Chez nous, c'est 30 jours.": "With us, it's 30 days.",
+      "30 jours, ce ne sera pas possible": "30 days won't be possible",
+      "je monte à 45 jours": "I'll go up to 45 days",
+      "45 jours, on peut l'accepter.": "45 days, we can accept that.",
+      "si vous nous confiez aussi le dépôt de la côte, je vous fais 3 % de remise sur l'ensemble": "if you also give us the coastal depot, I'll give you a 3% discount on the whole",
+      "Non, la côte reste chez notre prestataire actuel.": "No, the coast stays with our current provider.",
+      "nous la signerons la semaine prochaine": "we will sign it next week"
+    }
+  },
+  "06-traiteur": {
+    "titre": "Corporate cocktail party",
+    "resume": "The caterer takes back part of what she had conceded.",
+    "transcription": [
+      "For the cocktail party, we are at 48 euros per person, for 200 people.",
+      "On our side, we can put in 40 euros per person.",
+      "40 euros, no, I won't manage it with this menu.",
+      "Make me a proposal, then.",
+      "I can offer you 43 euros.",
+      "That's already better. And we would keep the tableware until Monday, if you don't mind.",
+      "Wait, if my tableware is tied up all weekend, I can no longer hold that price. I'm going back up to 46 euros.",
+      "OK, then we'll return the tableware the same evening.",
+      "In that case, I'll do it for 44 euros.",
+      "44 euros works for us.",
+      "I'm booking the date for you today.",
+      "Thank you, I'll confirm in writing before noon."
+    ],
+    "citations": {
+      "pour 200 personnes": "for 200 people",
+      "on est à 48 euros par personne": "we are at 48 euros per person",
+      "on peut mettre 40 euros par personne": "we can put in 40 euros per person",
+      "40 euros, non, je n'y arriverai pas avec cette carte.": "40 euros, no, I won't manage it with this menu.",
+      "Je vous propose 43 euros.": "I can offer you 43 euros.",
+      "Je remonte à 46 euros.": "I'm going back up to 46 euros.",
+      "on vous rend la vaisselle le soir même": "we'll return the tableware the same evening",
+      "Dans ce cas, je vous le fais à 44 euros.": "In that case, I'll do it for 44 euros.",
+      "44 euros, c'est bon pour nous.": "44 euros works for us.",
+      "Je vous bloque la date dès aujourd'hui.": "I'm booking the date for you today.",
+      "je vous confirme par écrit avant midi": "I'll confirm in writing before noon"
+    }
+  }
+}

@@ -15,9 +15,12 @@ import { ROLES, type Famille, type Role } from "../types.ts";
 import { euros } from "../unites.ts";
 import { verifier } from "../verifier.ts";
 import { installerAide } from "./affichage.ts";
+import { installerLangue } from "./langue.ts";
 import { installerPalette } from "./palette.ts";
+import anglais from "../langues/en.json" with { type: "json" };
 import { $, e, enregistrer, options } from "./html.ts";
 
+installerLangue(anglais);
 const FAMILLES: Record<Famille, string> = { prix: "Prix", remise: "Remise", paiement: "Paiement", duree: "Durée", volume: "Volume", delai: "Délai", service: "Service offert", garantie: "Garantie", exclusivite: "Exclusivité", visibilite: "Référence, visibilité", autre: "Autre" };
 
 const exemples = (): Session[] => ([c01, c02, c03, c04, c05, c06, c07, c10] as unknown as Cas[]).map((c): Session => {

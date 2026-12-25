@@ -147,7 +147,7 @@ test("un fil d'e-mails collé donne une analyse, un message à envoyer et une fi
   await aller(page);
   await expect(page.locator("#compte-rendu")).toHaveValue(/Ce dont nous avons convenu/);
   await onglet(page, "message");
-  await page.click("[data-langue=en]");
+  await page.click("#langue-en");
   await expect(page.locator("#compte-rendu")).toHaveValue(/What we agreed/);
   await page.click("#nouvelle");
   await page.fill("#source", "D'accord, je signe à 38 euros par licence.\n\nJulien\n\nLe mar. 3 mars 2026 à 10:12, Camille Roux <camille@orvane.example> a écrit :\n\n> Je peux descendre à 40 euros par licence.\n");

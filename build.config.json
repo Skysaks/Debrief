@@ -2,7 +2,7 @@
   "name": "DÉBRIEF",
   "repo": "Skysaks/Debrief",
   "lang": "fr",
-  "budgetKo": 350,
+  "budgetKo": 480,
   "pages": [
     {
       "src": "src/index.html",
@@ -76,7 +76,72 @@
       },
       "nom": "Analyser un échange",
       "captures": {
-        "query": "#exemple"
+        "query": "#exemple",
+        "extra": [
+          {
+            "width": 1280,
+            "height": 900,
+            "file": "accueil.png",
+            "steps": [
+              {
+                "click": "#nouvelle"
+              }
+            ]
+          },
+          {
+            "width": 1280,
+            "height": 860,
+            "file": "autopsie.png",
+            "steps": [
+              {
+                "eval": "document.querySelector('#autopsie').scrollIntoView(); scrollBy(0,-150)"
+              }
+            ]
+          },
+          {
+            "width": 1280,
+            "height": 860,
+            "file": "message.png",
+            "steps": [
+              {
+                "click": "#onglet-message"
+              }
+            ]
+          },
+          {
+            "width": 1280,
+            "height": 1000,
+            "file": "methode.png",
+            "steps": [
+              {
+                "click": "#onglet-methode"
+              }
+            ]
+          },
+          {
+            "width": 1280,
+            "height": 900,
+            "file": "registre.png",
+            "steps": [
+              {
+                "click": "#onglet-registre"
+              }
+            ]
+          },
+          {
+            "width": 1280,
+            "height": 1000,
+            "file": "rejouer.png",
+            "steps": [
+              {
+                "click": ".rejouer summary"
+              },
+              {
+                "eval": "(() => { const t = document.querySelector('.rejouer textarea'), en = document.documentElement.lang === 'en'; t.value = en ? 'If you commit to 24 months, I can look at 40 euros.' : 'Si vous vous engagez sur 24 mois, je peux regarder 40 euros.'; t.dispatchEvent(new Event('input', { bubbles: true })); document.querySelector('.rejouer').scrollIntoView(); scrollBy(0, -260); })()"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -119,5 +184,235 @@
     "tagline": "Qui a cédé quoi, quand, contre quoi et à quel coût. Chaque ligne prouvée par une citation.",
     "background": "#0c0c0d",
     "accent": "#ff5a3c"
+  },
+  "langues": {
+    "sources": [
+      "src"
+    ],
+    "ignorer": [],
+    "libres": [
+      "% du prix",
+      "Achat d'une machine",
+      "Acompte à la commande",
+      "Agencement d'une boutique",
+      "Annuel d'avance",
+      "Aucune question {}.",
+      "Cartons",
+      "Cocktail d'entreprise",
+      "Contrat de transport",
+      "Coût net d'une reprise de {}",
+      "Critère",
+      "Création d'un site",
+      "Demander {}",
+      "Délai de mise en ligne",
+      "Déménagement de bureaux",
+      "Dépôt de la côte",
+      "En plus de ce qui a été obtenu, demander {}",
+      "Formation des équipes",
+      "Hébergement, première année",
+      "Il manque : {}",
+      "Jour d'intervention",
+      "Licences",
+      "Livraison",
+      "Mensuel",
+      "Mise en service",
+      "Mode de règlement",
+      "Photos du chantier",
+      "Pose de nuit",
+      "Prix de la machine",
+      "Prix de la mission",
+      "Prix de la session",
+      "Prix du chantier",
+      "Prix du déménagement",
+      "Prix du site",
+      "Prix par licence",
+      "Prix par palette",
+      "Prix par personne",
+      "Remise sur l'ensemble",
+      "Retour de la vaisselle",
+      "Session de formation",
+      "Supports imprimés",
+      "Séries de corrections",
+      "Trimestriel",
+      "acheteur",
+      "ambigu",
+      "analyse",
+      "année d'avance",
+      "ans",
+      "au tarif de jour",
+      "autorisées",
+      "cartons",
+      "concession",
+      "contre",
+      "contrepartie",
+      "convives",
+      "critère",
+      "de {} à {}",
+      "durée du contrat",
+      "engagement",
+      "environ {} s",
+      "facturé",
+      "facturée",
+      "facturés",
+      "ferme",
+      "formation",
+      "fournis",
+      "heures",
+      "hébergement",
+      "jamais",
+      "jour",
+      "jours",
+      "jours/semaine",
+      "le soir même",
+      "licence",
+      "licences",
+      "ligne",
+      "lignes",
+      "livraison",
+      "lundi",
+      "masqué",
+      "mensuel",
+      "mieux",
+      "moins bien",
+      "mois",
+      "moitié prix",
+      "non",
+      "non confié",
+      "non facturé",
+      "offerte",
+      "offerts",
+      "offre",
+      "ouverte",
+      "ouvertes",
+      "palette",
+      "payante",
+      "payants",
+      "personne",
+      "personnes",
+      "postes",
+      "prix des supports",
+      "refus",
+      "retrait",
+      "répliques",
+      "samedi",
+      "semaines",
+      "stagiaire",
+      "stagiaires",
+      "supplément de nuit",
+      "série",
+      "série supplémentaire",
+      "séries",
+      "tarif de la formation",
+      "trimestriel",
+      "valeur",
+      "vaut {}",
+      "vendeur",
+      "vendeur ·",
+      "vendredi",
+      "{} %",
+      "{} % du montant chiffré",
+      "{} an",
+      "{} ans",
+      "{} cartons",
+      "{} concession",
+      "{} concessions",
+      "{} convives",
+      "{} en échange",
+      "{} h",
+      "{} heures",
+      "{} jour",
+      "{} jours",
+      "{} jours/semaine",
+      "{} licences",
+      "{} ligne",
+      "{} lignes",
+      "{} mois",
+      "{} mot",
+      "{} mots",
+      "{} négociation",
+      "{} négociations",
+      "{} personnes",
+      "{} points",
+      "{} postes",
+      "{} question",
+      "{} question {}.",
+      "{} questions",
+      "{} questions {}.",
+      "{} répliques",
+      "{} réussi",
+      "{} réussis",
+      "{} semaine",
+      "{} semaines",
+      "{} stagiaires",
+      "{} sur 10, {}",
+      "{} séries",
+      "{} à {}",
+      "{} élément",
+      "{} éléments",
+      "{} € / an",
+      "{} € / jour",
+      "{} € / mois",
+      "{} €/an",
+      "{} €/jour",
+      "{} €/licence/mois",
+      "{} €/mois",
+      "{} €/palette",
+      "{} €/personne",
+      "{} €/stagiaire",
+      "{} €/série",
+      "{} → {}",
+      "{}, acheteur",
+      "{}, chacune avec sa citation retrouvée mot pour mot.",
+      "{}, puis {}",
+      "{}, vendeur",
+      "Étagère supplémentaire",
+      "à la charge du vendeur",
+      "échange",
+      "€ / an",
+      "€ / jour",
+      "€ / mois",
+      "€/an",
+      "€/jour",
+      "€/licence/mois",
+      "€/mois",
+      "€/palette",
+      "€/personne",
+      "€/stagiaire",
+      "€/série"
+    ]
+  },
+  "demo": {
+    "page": "debrief.html",
+    "etapes": [
+      {
+        "clic": "[data-exemple=\"01-licences\"]",
+        "pause": 1800
+      },
+      {
+        "defiler": "#frise",
+        "marge": 70,
+        "pause": 2300
+      },
+      {
+        "defiler": 0,
+        "pause": 200
+      },
+      {
+        "clic": "#onglet-registre",
+        "pause": 1300
+      },
+      {
+        "defiler": 330,
+        "pause": 1500
+      },
+      {
+        "defiler": 0,
+        "pause": 200
+      },
+      {
+        "clic": "#onglet-message",
+        "pause": 2200
+      }
+    ]
   }
 }

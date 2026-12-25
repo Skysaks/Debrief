@@ -18,4 +18,11 @@ export interface Cas {
   attendu: { calcul: string } & Record<Role, Pick<Bilan, "total" | "sansContrepartie" | "concessions" | "libres" | "nonChiffrables" | "ambigues">>;
 }
 
+/** Le même échange en anglais : mêmes montants, mêmes mouvements, donc le même registre. Chaque citation reste mot pour mot dans le texte. */
+export interface CasEnAnglais { titre: string; resume: string; transcription: string[]; citations: Record<string, string> }
+export function casEnAnglais(c: Cas, en: CasEnAnglais): Cas {
+  const citer = (v: unknown): unknown => (Array.isArray(v) ? v.map(citer) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, /^citation/.test(k) && typeof x === "string" ? en.citations[x] ?? x : citer(x)])) : v);
+  return { ...c, titre: en.titre, resume: en.resume, transcription: c.transcription.map((l, i) => l.replace(/^(.*?\S) : .*$/, (_, qui: string) => `${qui}: ${en.transcription[i]!}`)), extraction: citer(c.extraction) as Cas["extraction"] };
+}
+
 export const transcriptionDuCas = (c: Cas): Transcription => lireTranscription(c.transcription.join("\n"));

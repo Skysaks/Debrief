@@ -11,9 +11,13 @@ export interface Engagement { qui: string; texte: string; tour: number }
 export interface CompteRendu { convenus: Point[]; aConfirmer: Point[]; engagements: Engagement[] }
 export type Langue = "fr" | "en";
 
+/** Unités courantes. Une unité inconnue reste telle qu'elle a été dite. */
+const UNITES: Record<string, string> = { mois: "month", jour: "day", jours: "day", semaine: "week", semaines: "week", an: "year", ans: "year", heure: "hour", heures: "hour", licence: "licence", palette: "pallet", personne: "person", personnes: "people", série: "round" };
 const dire = (v: Valeur, e: Enjeu | null, langue: Langue) => {
   if (langue === "fr" || typeof v !== "number") return valeurLisible(v, e);
-  return `${v.toLocaleString("en-GB", { maximumFractionDigits: 2 })}\u00a0${uniteLisible(e?.unite ?? "", v)}`.trim();
+  const n = v.toLocaleString("en-GB", { maximumFractionDigits: 2 }), u = uniteLisible(e?.unite ?? "").split("/").map((m) => UNITES[m] ?? m).join("/");
+  if (u.startsWith("€")) return `€${n}${u.slice(1)}`;
+  return u === "%" ? `${n}%` : `${n} ${u}${v !== 1 && /^(?:month|day|week|year|hour|licence|pallet|round)$/.test(u) ? "s" : ""}`.trim();
 };
 
 export function resumerAccord(a: Analyse, t: Transcription, signes: Record<string, Valeur> = {}, langue: Langue = "fr"): CompteRendu {
@@ -48,7 +52,7 @@ export function ecrireCompteRendu(c: CompteRendu, langue: Langue = "fr"): string
     c.convenus.length ? `${m.ok}\n${liste(c.convenus)}` : "",
     c.aConfirmer.length ? `${m.voir}\n${liste(c.aConfirmer)}` : "",
     !c.convenus.length && !c.aConfirmer.length ? m.rien : "",
-    c.engagements.length ? `${m.suite}\n${c.engagements.map((e) => `- ${e.qui}${m.s} «\u00a0${e.texte}\u00a0»`).join("\n")}` : "",
+    c.engagements.length ? `${m.suite}\n${c.engagements.map((e) => `- ${e.qui}${m.s} ${langue === "en" ? `“${e.texte}”` : `«\u00a0${e.texte}\u00a0»`}`).join("\n")}` : "",
     m.fin, m.bye,
   ].filter(Boolean).join("\n\n") + "\n";
 }

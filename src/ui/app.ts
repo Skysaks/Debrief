@@ -7,7 +7,9 @@ import casTraiteur from "../../donnees/cas/06-traiteur.json" with { type: "json"
 import { anonymiser, demasquer, type Anonymisation } from "../anonymiser.ts";
 import { autopsier, type Autopsie, type Terme } from "../autopsie.ts";
 import { analyser, positionDe, valeurLisible, type Analyse, type LigneCalculee } from "../calcul.ts";
-import { transcriptionDuCas, type Cas } from "../cas.ts";
+import enAnglais from "../../donnees/cas-en/exemples.json" with { type: "json" };
+import anglais from "../langues/en.json" with { type: "json" };
+import { casEnAnglais, transcriptionDuCas, type Cas, type CasEnAnglais } from "../cas.ts";
 import { ecrireCompteRendu, resumerAccord, type Langue } from "../compte-rendu.ts";
 import { registreCsv } from "../csv.ts";
 import { ecouter } from "../ecoute.ts";
@@ -19,26 +21,28 @@ import { lireOctets, lireSource as lireTexte, type Format } from "../formats.ts"
 import { enMarkdown } from "../markdown.ts";
 import { reperer } from "../reperage.ts";
 import { estJournal, estNego, exporterNego, importerJournal, lireNego, rattacher } from "../nego.ts";
-import { lireNombre, nombresDans } from "../nombres.ts";
+import { lireNombre as lireNombreFr, nombresDans } from "../nombres.ts";
 import { interroger, MODELE, modelesInstalles } from "../ollama.ts";
 import { proposerPiste, RESERVE, type Piste } from "../pistes.ts";
 import { construirePrompt } from "../prompt.ts";
 import { reperes } from "../reperes.ts";
 import { formuler, relire } from "../reprise.ts";
 import { estSession, notesDe, RELECTURE_VIDE, rouvrir, type Relecture, type Session } from "../session.ts";
-import { devinerRoles } from "../texte.ts";
+import { devinerRoles, langueDe } from "../texte.ts";
 import { ROLES, TYPES_LIGNE, type Enjeu, type Ligne, type Nego, type Preuve, type Registre, type Role, type Roles, type Transcription, type TypeLigne, type Valeur } from "../types.ts";
 import { euros, nombre, uniteLisible } from "../unites.ts";
 import { estContrepartiePossible, lireReponse, trier, verifier } from "../verifier.ts";
 import { calme, installerAide, type Aide } from "./affichage.ts";
 import { dessinerFrise, glyphe, tableauFrise } from "./frise.ts";
 import { installerPalette, type Commande } from "./palette.ts";
-import { $, copier, e, enregistrer, horloge, options } from "./html.ts";
+import { $, copier, dit, e, enregistrer, horloge, options } from "./html.ts";
+import { changerContenu, installerLangue, langue as langueEcran, lireChamp, traduireLignes } from "./langue.ts";
 
 /* ---------- État ---------- */
 
 interface Etat { titre: string; date: string; provenance: string; t: Transcription; roles: Roles; registre: Registre; mandat: Nego | null; exemple: string | null; accord?: Record<string, Valeur>; relecture?: Relecture }
 
+installerLangue(anglais);
 const EXEMPLES = [
   { nom: "Licences logicielles", accroche: "Deux baisses de prix et une formation offerte, puis un paiement d'avance.", cas: casLicences as unknown as Cas, mandat: mandatLicences as unknown },
   { nom: "Traiteur", accroche: "Un prix remonté quand la demande change, puis baissé contre un geste.", cas: casTraiteur as unknown as Cas },
@@ -73,7 +77,12 @@ const relecture = (): Relecture => (etat.relecture ??= { ...RELECTURE_VIDE(), ..
 /** Moments dont la reprise est dépliée. */
 let rejoues = new Set<string>();
 let camp: Role = "vendeur";
-let langue: Langue = "fr";
+/** Saisie d'un nombre : « 48 000 » ou « 3,5 » en français, « 48,000 » ou « 3.5 » en anglais. */
+const lireNombre = (v: unknown): number | null => (typeof v === "string" && langueEcran() === "en" ? ((n) => (Number.isFinite(n) ? n : null))(lireChamp(v.replace(/[€%]/g, ""))) : lireNombreFr(v));
+const echanges = new WeakMap<Transcription, "fr" | "en">();
+const langueEchange = (): "fr" | "en" => { const t = etat.t; if (!echanges.has(t)) echanges.set(t, langueDe(t)); return echanges.get(t)!; };
+/** Langue du message de récapitulation : celle de l'écran tant qu'on n'en choisit pas une autre. */
+let langue: Langue = langueEcran();
 const aujourdhui = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 let analyse: Analyse;
 let historique: string[] = [];
@@ -123,7 +132,10 @@ function allerAccueil(): void {
 const TITRE = document.title;
 let demarre = false;
 
-function depuisCas({ cas: c, mandat: m }: { cas: Cas; mandat?: unknown }): Etat {
+/** Titres, enjeux et options d'un exemple, dans la langue de l'écran. */
+function fournir<T>(v: T): T { return changerContenu(v, langueEcran(), Object.keys(anglais), ["id", "citation", "citation_valeur", "texte", "qui", "type", "partie", "role", "mode", "unite", "famille", "schema", "devise", "source", "hausse_favorise", "enjeu", "lot", "roles"]); }
+function depuisCas({ cas, mandat: mandatFr }: { cas: Cas; mandat?: unknown }): Etat {
+  const c = langueEcran() === "en" ? fournir(casEnAnglais(cas, (enAnglais as Record<string, CasEnAnglais>)[cas.id]!)) : cas, m = mandatFr && fournir(mandatFr);
   const t = transcriptionDuCas(c);
   const registre = verifier(c.extraction, t, c.roles, "reference");
   const mandat = m ? lireNego(structuredClone(m)).nego : null;
@@ -180,8 +192,10 @@ function annoncer(texte: string): void {
 
 const pluriel = (n: number, mot: string) => `${n}\u00a0${mot}${n > 1 ? "s" : ""}`;
 
+/** Dernier verdict affiché : une synthèse vocale n'annonce que ce qui change. */
+let verdictLu = "";
 function afficher(): void {
-  const actif = document.activeElement?.id, avant = $("#titre").textContent;
+  const actif = document.activeElement?.id;
   analyse = analyser(etat.registre, etat.t, etat.mandat);
   
   $("#camp").innerHTML = ROLES.map((r) => `<button id="camp-${r}" data-camp="${r}" aria-pressed="${camp === r}">${r === "vendeur" ? "Vendeur" : "Acheteur"}</button>`).join("");
@@ -189,7 +203,8 @@ function afficher(): void {
   $("#titre").textContent = verdict();
   if (!accueil()) document.title = `${verdict()} — DÉBRIEF`;
   // Le verdict change loin de l'endroit où l'on corrige : il est aussi annoncé.
-  if (avant && avant !== verdict() && document.activeElement?.id !== "titre") $("#vocal").textContent = verdict();
+  if (verdictLu && verdictLu !== verdict() && document.activeElement?.id !== "titre") $("#vocal").textContent = verdict();
+  verdictLu = verdict();
   $("#faits").innerHTML = faits();
   tracer();
   afficherMoments();
@@ -213,7 +228,7 @@ function afficher(): void {
 }
 
 function afficherCompteRendu(): void {
-  $("#langue").innerHTML = ([["fr", "Français"], ["en", "English"]] as [Langue, string][]).map(([l, n]) => `<button id="langue-${l}" lang="${l}" data-langue="${l}" aria-pressed="${l === langue}">${n}</button>`).join("");
+  $("#langue").innerHTML = ([["fr", "Français"], ["en", "English"]] as [Langue, string][]).map(([l, n]) => `<button id="langue-${l}" lang="${l}" data-cr-langue="${l}" aria-pressed="${l === langue}">${n}</button>`).join("");
   $("#aide-cr").textContent = `Ce qui s'est dit, sans aucun coût ni commentaire. ${langue === "en" ? "Les noms des enjeux et les citations restent dans la langue de l'échange. " : ""}Relisez avant d'envoyer.`;
   const z = $<HTMLTextAreaElement>("#compte-rendu");
   z.lang = langue;
@@ -272,7 +287,7 @@ function afficherMoments(): void {
     return `<article class="moment ${c.libre ? "libre" : ""}">
       <p class="gros">${euros(c.net!)}</p>
       <small>Tour ${c.ligne.preuve.tour}${instant(c.ligne.preuve.tour)}, ${e(c.enjeu!.libelle.toLowerCase())}${c.reste < 1 ? `. Coût net d'une reprise de ${euros(c.cout! - c.net!)}` : ""}</small>
-      <blockquote>«\u00a0${e(c.ligne.preuve.texte)}\u00a0»</blockquote>
+      <blockquote>«\u00a0${dit(c.ligne.preuve.texte, langueEchange())}\u00a0»</blockquote>
       <p>${c.libre ? "Rien obtenu en échange." : `Obtenu : ${e(c.obtenu.map(resume).join(", "))}.${echange(c)}`}</p>
       <p class="piste">${e(p.texte)}<small>${RESERVE}</small></p>
       <button class="lien" data-aller="${e(c.ligne.id)}" aria-label="Voir dans le registre, tour ${c.ligne.preuve.tour}">Voir dans le registre</button>
@@ -288,7 +303,7 @@ function reprise(c: LigneCalculee, p: Piste): string {
   while (avant > 0 && etat.roles[etat.t.tours[avant - 1]!.qui] === c.ligne.partie) avant--;
   const autre = etat.t.tours[avant - 1];
   return `<details class="rejouer" id="rejouer-${id}" data-rejouer="${id}"${rejoues.has(c.ligne.id) ? " open" : ""}><summary>${texte ? "Votre nouvelle réponse" : "Rejouer ce moment"}<span class="vu">, tour ${n}</span></summary>
-    ${autre ? `<p class="dit"><small>${e(autre.qui)} vient de dire</small>${e(autre.texte)}</p>` : ""}
+    ${autre ? `<p class="dit"><small>${e(autre.qui)} vient de dire</small>${dit(autre.texte, langueEchange())}</p>` : ""}
     <label for="reprise-${id}">Que répondriez-vous aujourd'hui ?</label><textarea id="reprise-${id}" rows="3" maxlength="1000">${e(texte)}</textarea>
     <div role="status"><ul class="controles" id="controles-${id}">${controles(c, texte)}</ul></div>
     <details class="exemple"><summary>Voir une formulation possible</summary><p>${e(formuler(c, p))}</p></details></details>`;
@@ -309,7 +324,7 @@ function afficherMethode(): void {
   ];
   $("#parole").innerHTML = `${part === null ? "" : `<div class="barre-parole" role="img" aria-label="${part} % des mots côté ${camp}, ${100 - part} % en face"><i style="width:${part}%"></i></div>`}
     <dl class="faits">${f.map(([t, d]) => `<div><dt>${e(t)}</dt><dd>${e(d)}</dd></div>`).join("")}</dl>
-    ${x.questions.length ? `<details id="bloc-questions"${document.querySelector<HTMLDetailsElement>("#bloc-questions")?.open ? " open" : ""}><summary>Voir les questions</summary><ul class="liste-questions">${x.questions.map((q) => `<li>${lienTour(q.tour)} ${e(q.texte)}${q.ouverte ? " <small>ouverte</small>" : ""}</li>`).join("")}</ul></details>` : ""}
+    ${x.questions.length ? `<details id="bloc-questions"${document.querySelector<HTMLDetailsElement>("#bloc-questions")?.open ? " open" : ""}><summary>Voir les questions</summary><ul class="liste-questions">${x.questions.map((q) => `<li>${lienTour(q.tour)} ${dit(q.texte, langueEchange())}${q.ouverte ? " <small>ouverte</small>" : ""}</li>`).join("")}</ul></details>` : ""}
     <p class="aide">Pour situer : Gong, éditeur d'analyse d'appels, a mesuré en 2025 que le vendeur parlait 57\u00a0% du temps dans les ventes gagnées et 62\u00a0% dans les ventes perdues. L'écart est mince : un repère, pas une norme.</p>`;
 
   const l = listeCriteres(camp), a = notesDe(etat.relecture, camp), k = compte(l, a);
@@ -400,7 +415,7 @@ function afficherControle(): void {
   const { lignes, rejets } = etat.registre;
   const n = rejets.length;
   $("#controle").innerHTML = `${pluriel(lignes.length, "ligne")}, chacune avec sa citation retrouvée mot pour mot. ${n ? `<button id="voir-rejets" class="lien" data-rejets aria-expanded="${rejetsOuverts}">${pluriel(n, "élément")} rejeté${n > 1 ? "s" : ""}</button>` : `<button id="tester" class="lien" data-tester>Tester avec une citation inventée</button>`}`
-    + (rejetsOuverts ? rejets.map((r) => `<div class="rejet"><b>${e(r.objet)}</b> : ${r.citation ? `«\u00a0${e(r.citation)}\u00a0». ` : ""}${e(r.motif)}</div>`).join("") : "");
+    + (rejetsOuverts ? rejets.map((r) => `<div class="rejet"><b>${e(r.objet)}</b> : ${r.citation ? `«\u00a0${dit(r.citation, langueEchange())}\u00a0». ` : ""}${e(r.motif)}</div>`).join("") : "");
 }
 
 const LIBELLES: Record<TypeLigne, string> = { offre: "Offre", concession: "Concession", contrepartie: "Contrepartie", refus: "Refus", engagement: "Engagement", retrait: "Retrait" };
@@ -436,8 +451,8 @@ function entree(c: LigneCalculee): string {
   return `<article class="entree ${l.type}" id="ligne-${id}" data-ligne="${id}" tabindex="-1" aria-labelledby="nom-${id}">
     <p class="origine">Tour ${tour}${instant(tour)} · ${l.partie === "vendeur" ? "Vendeur" : "Acheteur"}</p>
     <div class="premiere"><h3 id="nom-${id}">${LIBELLES[l.type]}${l.ferme || !mouvement ? "" : " ambiguë"}${x ? `, ${e(x.libelle.toLowerCase())}` : ""}${trajet ? ` <span class="trajet">${trajet}</span>` : ""}</h3>${montant}</div>
-    <blockquote>«\u00a0${e(l.preuve.texte)}\u00a0»</blockquote>
-    ${l.preuveValeur ? `<p class="calcul">Valeur citée tour ${l.preuveValeur.tour} : «\u00a0${e(l.preuveValeur.texte)}\u00a0»</p>` : ""}
+    <blockquote>«\u00a0${dit(l.preuve.texte, langueEchange())}\u00a0»</blockquote>
+    ${l.preuveValeur ? `<p class="calcul">Valeur citée tour ${l.preuveValeur.tour} : «\u00a0${dit(l.preuveValeur.texte, langueEchange())}\u00a0»</p>` : ""}
     ${notes ? `<p class="calcul">${e(notes)}</p>` : ""}
     ${c.alertes.map((a) => `<p class="alerte">${e(a)}</p>`).join("")}${manques}${contre}
     <div class="outils"><button id="modifier-${id}" class="lien" data-modifier aria-expanded="${ouverte}" aria-label="${ouverte ? "Fermer les réglages" : "Modifier"}, tour ${tour}">${ouverte ? "Fermer les réglages" : "Modifier"}</button><button class="lien" data-tour="${tour}">Voir dans l'échange<span class="vu">, tour ${tour}</span></button></div>
@@ -453,7 +468,7 @@ function blocEnjeu(x: Enjeu, i: number): string {
       ${x.type === "nombre" ? `<input id="e${i}-unite" data-e="unite" aria-label="Unité" placeholder="EUR/licence/mois" value="${e(x.unite)}" autocapitalize="none" autocorrect="off">` : "<span></span>"}<span></span>
       ${x.type === "nombre" ? `<select id="e${i}-sens" data-e="sens" aria-label="Qui gagne à la hausse" style="grid-column:1/-1">${options([["", "Hausse : sens inconnu"], ["vendeur", "Une hausse avantage le vendeur"], ["acheteur", "Une hausse avantage l'acheteur"]], x.hausseFavorise ?? "")}</select>` : ""}</div>
     ${x.facteurs.map((f, j) => `<div class="facteur" data-facteur="${j}"><span>${e(f.libelle)}</span><input id="e${i}-f${j}" data-e="facteur" type="text" inputmode="decimal" aria-label="${e(f.libelle)}" value="${e(nombre(f.valeur))}"><span>${e(uniteLisible(f.unite, f.valeur))}</span><button data-facteur-oter aria-label="Retirer ${e(f.libelle)}">Retirer</button>
-      <small>${f.preuve ? `Tour ${f.preuve.tour} : «\u00a0${e(f.preuve.texte)}\u00a0»` : "Saisi à la main"}</small></div>`).join("")}
+      <small>${f.preuve ? `Tour ${f.preuve.tour} : «\u00a0${dit(f.preuve.texte, langueEchange())}\u00a0»` : "Saisi à la main"}</small></div>`).join("")}
   </div>`;
 }
 
@@ -468,7 +483,7 @@ function replique(t: Transcription["tours"][number]): string {
   }
   const role = etat.roles[t.qui];
   const lignes = marques.map((c) => `<button class="lien" data-aller="${e(c.ligne.id)}">${LIBELLES[c.ligne.type]}${c.libre ? " sans contrepartie" : ""}<span class="vu">, tour ${t.n}, voir dans le registre</span></button>`).join("");
-  return `<div class="replique" id="tour-${t.n}" data-n="${t.n}" tabindex="-1"><b>${t.n}. ${e(t.qui)}${role ? `, ${role}` : ""}${t.temps !== null ? ` · ${horloge(t.temps)}` : ""}</b><p>${html}${e(t.texte.slice(i))}</p>${lignes ? `<div class="liens">${lignes}</div>` : ""}${role ? `<button id="ajouter-${t.n}" class="plus" data-ajouter aria-label="Ajouter le tour ${t.n} au registre">+</button>` : ""}</div>`;
+  return `<div class="replique" id="tour-${t.n}" data-n="${t.n}" tabindex="-1"><b>${t.n}. ${e(t.qui)}${role ? `, ${role}` : ""}${t.temps !== null ? ` · ${horloge(t.temps)}` : ""}</b><p translate="no" lang="${langueEchange()}">${html}${e(t.texte.slice(i))}</p>${lignes ? `<div class="liens">${lignes}</div>` : ""}${role ? `<button id="ajouter-${t.n}" class="plus" data-ajouter aria-label="Ajouter le tour ${t.n} au registre">+</button>` : ""}</div>`;
 }
 
 /** Montre une ligne du registre ou une réplique, où qu'elle soit, et y place le focus. */
@@ -785,10 +800,10 @@ document.addEventListener("click", (ev) => {
   }
   else if ("enjeuAjouter" in d) corriger((r) => { creerEnjeu(r, "Nouvel enjeu", "EUR"); });
   else if ("facteurOter" in d) { const i = Number(z.closest<HTMLElement>("[data-enjeu]")!.dataset["enjeu"]), j = Number(z.closest<HTMLElement>("[data-facteur]")!.dataset["facteur"]); corriger((r) => { r.enjeux[i]!.facteurs.splice(j, 1); }); }
-  else if ("mandatExemple" in d) chargerNego(structuredClone(mandatExemple));
+  else if ("mandatExemple" in d) chargerNego(fournir(structuredClone(mandatExemple)));
   else if (d["accordOter"]) { const { [d["accordOter"]]: _, ...reste } = etat.accord ?? {}; etat.accord = reste; afficher(); }
   else if (d["export"]) void exporter(d["export"]);
-  else if (d["langue"]) { langue = d["langue"] as Langue; afficherCompteRendu(); }
+  else if (d["crLangue"]) { langue = d["crLangue"] as Langue; afficherCompteRendu(); }
   else if (d["choix"]) { mode = d["choix"] as ModeSaisie; afficherSuite(); }
   else if (d["demasquer"] !== undefined || d["masquer"] !== undefined) {
     const b = brouillon!, mot = (d["demasquer"] ?? d["masquer"])!;
@@ -884,13 +899,13 @@ $("#reponse").addEventListener("input", (ev) => {
   try { recevoir(z.value, "Registre proposé par un modèle, à relire."); z.value = ""; signaler(""); }
   catch (x) { signaler((x as Error).message); }
 });
-$("#regles").addEventListener("click", () => { const b = brouillon!; finir(verifier(reperer(b.t, b.roles), b.t, b.roles, "regles"), "Repérage par règles, sans IA : à relire."); });
+$("#regles").addEventListener("click", () => { const b = brouillon!; finir(verifier(reperer(b.t, b.roles), b.t, b.roles, "regles"), langueDe(b.t) === "en" ? "Cet échange semble être en anglais. Le repérage sans IA ne lit que le français : faites-le lire par une IA, ou remplissez le registre." : "Repérage par règles, sans IA : à relire."); });
 $("#vide").addEventListener("click", () => finir({ enjeux: [], lignes: [], rejets: [], proposees: 0 }, "Registre tenu à la main."));
 
 const nomFichier = () => etat.titre.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50) || "negociation";
 async function exporter(quoi: string): Promise<void> {
   try {
-    if (quoi === "md") annoncer((await copier(enMarkdown(etat.registre, etat.t, etat.mandat, etat.accord))) ? "Registre copié en Markdown." : "Copie refusée par le navigateur.");
+    if (quoi === "md") annoncer((await copier(traduireLignes(enMarkdown(etat.registre, etat.t, etat.mandat, etat.accord)))) ? "Registre copié en Markdown." : "Copie refusée par le navigateur.");
     else if (quoi === "fiche") await enregistrer(`${nomFichier()}-progression.html`, pageProgression({ titre: etat.titre, date: etat.date ? new Date(`${etat.date}T12:00`).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) : "sans date", verdict: verdict(), a: analyse, t: etat.t, mandat: etat.mandat, role: camp, grille: { criteres: listeCriteres(camp), notes: notesDe(etat.relecture, camp) }, reprises: etat.relecture?.reprises ?? {} }), "text/html");
     else if (quoi === "csv") await enregistrer(`${nomFichier()}-registre.csv`, registreCsv(analyse, etat.t), "text/csv");
     else if (quoi === "nego") await enregistrer("debrief-nego1.json", JSON.stringify(exporterNego(etat.registre, etat.t, etat.mandat), null, 2), "application/json");
@@ -919,8 +934,15 @@ installerPalette(() => {
     ] as Commande[] : [{ nom: "Ouvrir un fichier", mots: "importer transcription", faire: () => $("#ouvrir").click() }, ...(demarre ? [{ nom: "Revenir à l'analyse en cours", faire: () => $("#revenir").click() }] : [])]),
     { nom: "Suivi de plusieurs négociations", mots: "équipe tableau", groupe: "Aller à", faire: () => { location.href = "suivi.html"; } },
     ...EXEMPLES.map((x): Commande => ({ nom: x.nom, groupe: "Exemples", faire: () => { camp = "vendeur"; ouvrir(depuisCas(x)); } })),
-    ...(ici ? etat.t.tours.map((t): Commande => ({ nom: t.texte.length > 90 ? `${t.texte.slice(0, 88)}…` : t.texte, mots: t.texte, groupe: "Échange", note: `${t.qui}, tour ${t.n}`, faire: () => viser(`tour-${t.n}`) })) : []),
+    ...(ici ? etat.t.tours.map((t): Commande => ({ nom: t.texte.length > 90 ? `${t.texte.slice(0, 88)}…` : t.texte, mots: t.texte, telQuel: true, groupe: "Échange", note: `${t.qui}, tour ${t.n}`, faire: () => viser(`tour-${t.n}`) })) : []),
   ];
+});
+// Un exemple pas encore modifié est rechargé dans l'autre langue ; le travail de la personne, lui, reste tel quel.
+addEventListener("langue", () => {
+  langue = langueEcran();
+  const x = EXEMPLES.find((q) => q.cas.id === etat.exemple);
+  if (x && !historique.length && !etat.relecture) etat = depuisCas(x);
+  if (demarre) { afficher(); tracer(); }
 });
 montrerCote("registre");
 montrerVue("resultat");

@@ -10,14 +10,19 @@ const out = join(ROOT, 'docs', 'captures');
 mkdirSync(out, { recursive: true });
 const browser = await chromium.launch();
 
-async function shoot(entry, { width, height, scale, mobile, file, steps = [] }) {
+/** Chaque vue existe en français (« nom.png ») et en anglais (« nom-en.png »), pour chacun des deux README. */
+async function shoot(entry, vue) {
+  await prendre(entry, { ...vue, file: vue.file.replace(/\.png$/, '-en.png') }, 'en');
+  return prendre(entry, vue, 'fr');
+}
+async function prendre(entry, { width, height, scale, mobile, file, steps = [] }, langue) {
   const ctx = await browser.newContext({
     viewport: { width, height }, deviceScaleFactor: scale, isMobile: mobile, hasTouch: mobile,
-    colorScheme: config.captures?.colorScheme ?? 'light', locale: 'fr-FR', timezoneId: 'Europe/Paris',
+    colorScheme: config.captures?.colorScheme ?? 'light', locale: langue === 'en' ? 'en-GB' : 'fr-FR', timezoneId: 'Europe/Paris',
   });
   const page = await ctx.newPage();
   await page.route(/^https?:\/\//, (r) => r.abort());
-  await page.goto(pathToFileURL(join(ROOT, entry.out)).href + (entry.captures?.query ?? ''));
+  await page.goto(pathToFileURL(join(ROOT, entry.out)).href + `?lang=${langue}` + (entry.captures?.query ?? ''));
   await page.waitForTimeout(entry.captures?.wait ?? 1500);
   for (const s of steps) {
     if (s.repeat) {
@@ -48,18 +53,8 @@ for (const entry of config.pages.filter((p) => p.captures !== false)) {
     desktop: await shoot(entry, { width: 1440, height: 900, scale: 1, mobile: false, file: `${id}-bureau.png`, steps: c.desktop }),
     mobile: await shoot(entry, { width: 390, height: 844, scale: 2, mobile: true, file: `${id}-mobile.png`, steps: c.mobile }),
   });
-}
-
-// Le registre et la transcription, plus bas dans la page.
-{
-  const entry = config.pages[0];
-  const vue = (file, steps, height = 900) => shoot(entry, { width: 1280, height, scale: 1, mobile: false, file, steps });
-  await vue('accueil.png', [{ eval: "history.replaceState(null, '', location.pathname); location.reload()", wait: 900 }]);
-  await vue('registre.png', [{ click: '#onglet-registre' }, { click: '#modifier-L2' }]);
-  await vue('message.png', [{ click: '#onglet-message' }], 860);
-  await vue('methode.png', [{ click: '#onglet-methode' }], 1000);
-  await vue('rejouer.png', [{ click: '.rejouer summary' }, { eval: "(()=>{const t=document.querySelector('.rejouer textarea');t.value='Si vous passez à 24 mois, je peux aller à 41 euros.';t.dispatchEvent(new Event('input',{bubbles:true}));document.querySelector('.exemple summary').click();scrollTo(0,document.querySelector('#bloc-moments').getBoundingClientRect().top+scrollY-80)})()" }], 1000);
-  await vue('autopsie.png', [{ eval: "scrollTo(0, document.querySelector('#bloc-autopsie').getBoundingClientRect().top + scrollY - 80)" }], 860);
+  // Vues supplémentaires pour la documentation (écran client).
+  for (const x of c.extra ?? []) await shoot(entry, { width: x.width ?? 1440, height: x.height ?? 900, scale: 1, mobile: false, file: x.file, steps: x.steps });
 }
 
 // Image de partage 1280 × 640 (Settings → Social preview, et aperçu des liens sur X).

@@ -54,6 +54,13 @@ export function lireTranscription(brut: string): Transcription {
   return { tours: utiles, interlocuteurs: [...new Set(utiles.map((t) => t.qui))] };
 }
 
+/** Français ou anglais, d'après les petits mots. Sert à annoncer les citations dans la bonne langue, et à prévenir quand les règles ne savent pas lire. */
+export function langueDe(t: Transcription): "fr" | "en" {
+  const mots = t.tours.map((x) => x.texte).join(" ").toLowerCase().match(/\p{L}+/gu) ?? [];
+  const compte = (l: string) => { const s = new Set(l.split(" ")); return mots.filter((m) => s.has(m)).length; };
+  return compte("the and you we to of is for it that with your our can") > compte("le la les de des et vous nous est pour que un une en votre") ? "en" : "fr";
+}
+
 const VENDEUR = /vend|commerc|fourniss|prestat|sales|account|closer/i;
 const ACHETEUR = /achet|client|prospect|buyer|customer/i;
 
