@@ -2,6 +2,17 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions datées.
 
+## [1.5.0] — 2026-12-25
+
+### Ajouté
+
+- Onglet **[Méthode](docs/GUIDE.md#5-relire-la-méthode)** : part de parole, questions posées, questions avant la première concession, plus longue prise de parole.
+- **Grille de relecture** : huit critères proposés avec les faits et les tours, tous modifiables, commentaires, et vos propres critères. Elle figure sur la fiche de progression et dans le fichier d'analyse.
+- **Sujets abordés** : concurrence, budget, décideur, urgence, contrat, doutes, et les mots que vous suivez.
+- **Rejouer ce moment** : écrivez ce que vous diriez aujourd'hui, la page vérifie la condition, son ordre, la taille du geste, les mots qui affaiblissent et la longueur.
+- Suivi : la méthode critère par critère sur l'ensemble des négociations, et dans le tableau Excel.
+- **Chercher** une action ou une phrase de l'échange : Cmd ou Ctrl + K, ou depuis le bouton Aa sur téléphone.
+
 ## [1.4.0] — 2026-12-24
 
 ### Ajouté

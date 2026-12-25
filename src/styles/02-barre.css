@@ -10,7 +10,7 @@
 .onglets button:active { transform: none; }
 .onglets .nombre { font-weight: 500; font-size: 0.875rem; color: var(--doux); margin-left: 3px; }
 [role=tabpanel] { padding-top: clamp(24px, 4vw, 44px); }
-:root.e520 { .onglets { gap: 0; margin-inline: -20px; padding-inline: 8px; } .onglets button { flex: 1 1 auto; padding-inline: 8px; font-size: 1rem; } }
+:root.e520 { .onglets { gap: 0; margin-inline: -20px; padding-inline: 8px; } .onglets button { flex: 1 1 auto; padding-inline: 5px; font-size: 0.9375rem; } .onglets .nombre { display: none; } }
 @media (max-height: 480px) { .onglets { position: static; } html { scroll-padding-top: 24px; } }
 
 /* Accueil : l'échange d'abord, un exemple ensuite. */

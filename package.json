@@ -1,6 +1,6 @@
 {
   "name": "debrief-negociation",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "private": true,
   "description": "DÉBRIEF — l'autopsie d'une négociation : qui a cédé quoi, quand, contre quoi et à quel coût, avec une citation vérifiée par ligne.",
   "license": "UNLICENSED",

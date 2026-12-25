@@ -82,7 +82,7 @@ table, svg text, input, .cout, .gros, .somme, .tour { font-variant-numeric: tabu
 .onglets button:active { transform: none; }
 .onglets .nombre { font-weight: 500; font-size: 0.875rem; color: var(--doux); margin-left: 3px; }
 [role=tabpanel] { padding-top: clamp(24px, 4vw, 44px); }
-:root.e520 { .onglets { gap: 0; margin-inline: -20px; padding-inline: 8px; } .onglets button { flex: 1 1 auto; padding-inline: 8px; font-size: 1rem; } }
+:root.e520 { .onglets { gap: 0; margin-inline: -20px; padding-inline: 8px; } .onglets button { flex: 1 1 auto; padding-inline: 5px; font-size: 0.9375rem; } .onglets .nombre { display: none; } }
 @media (max-height: 480px) { .onglets { position: static; } html { scroll-padding-top: 24px; } }
 
 /* Accueil : l'échange d'abord, un exemple ensuite. */
@@ -194,6 +194,9 @@ footer p { max-width: 75ch; }
 :root.e480 { .ligne-nego { grid-template-columns: minmax(0, 1fr) 44px; } .ligne-nego .barre-cout { grid-row: auto; } .ligne-nego .somme { grid-column: 1 / -1; grid-row: 3; text-align: left; } .ligne-nego button { grid-area: 1 / 2; } }
 @media print { .suivi .barre, .suivi .boutons, .ligne-nego button, .suivi #camp, .suivi #qui { display: none; } .ligne-nego, .constat { break-inside: avoid; } .barre-cout i { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
 .suivi #faits { margin-top: 28px; }
+#methode { margin-top: 14px; columns: 2; column-gap: 64px; } #methode .constat { break-inside: avoid; } :root.e760 #methode { columns: 1; }
+.barre-note { grid-column: 1 / -1; display: flex; gap: 2px; height: 10px; } .barre-note i { min-width: 0; border-radius: 2px; } .barre-note .ok { background: var(--encre); } .barre-note .moitie { background: repeating-linear-gradient(135deg, var(--echange) 0 3px, var(--trait) 3px 6px); } .barre-note .non { background: var(--cede); }
+@media print { .barre-note i { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
 /* Aide et affichage, identiques dans les trois outils. Chaque outil relie les cinq couleurs --a-… aux siennes. */
 html[data-taille=grande] { font-size: 120%; }
 html[data-taille=tres-grande] { font-size: 145%; }
@@ -247,6 +250,24 @@ html.e620 #aide-affichage { margin: auto 0 0; border-radius: 24px 24px 0 0; max-
   :focus-visible { outline: 3px solid Highlight !important; }
 }
 @media print { .bouton-aide, .passer, #definition { display: none !important; } }
+/* Chercher une action. Identique dans PARETO, MANDAT et DÉBRIEF. */
+.bouton-chercher { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 14px; background: none; color: inherit; font: inherit; font-size: 1rem; font-weight: 500; cursor: pointer; }
+.bouton-chercher kbd { font: inherit; font-size: .8125rem; color: var(--a-doux); border: 1px solid var(--a-trait); border-radius: 7px; padding: 1px 6px; }
+html.e760 .bouton-chercher { display: none; }
+#aide-affichage .bouton-chercher { display: flex; justify-content: center; width: 100%; background: var(--a-plan); border-radius: 22px; margin-bottom: 22px; }
+#palette { border: 0; padding: 0; width: min(620px, calc(100vw - 32px)); max-width: none; margin: min(14vh, 120px) auto auto; max-height: min(70dvh, 620px); border-radius: 22px; background: var(--a-fond); color: var(--a-encre); overflow: hidden; }
+#palette[open] { display: flex; flex-direction: column; } #palette::backdrop { background: rgb(0 0 0 / .4); }
+.palette-tete { display: flex; align-items: center; gap: 8px; padding: 10px 12px 10px 20px; border-bottom: 1px solid var(--a-trait); }
+#palette input { flex: 1; min-width: 0; width: auto; min-height: 48px; border: 0; padding: 0; background: none; color: inherit; font: inherit; font-size: 1.1875rem; } #palette input:focus-visible { outline: none; } #palette input::placeholder { color: var(--a-doux); opacity: 1; }
+.palette-tete:focus-within { box-shadow: inset 0 -2px var(--a-encre); }
+.palette-tete button { flex: none; min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--a-doux); font: inherit; font-size: 1rem; cursor: pointer; }
+#palette ul { list-style: none; margin: 0; padding: 8px; overflow-y: auto; overscroll-behavior: contain; }
+#palette li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 18px; padding: 11px 12px; min-height: 44px; border-radius: 12px; font-size: 1rem; cursor: pointer; }
+#palette li span { overflow-wrap: anywhere; } #palette li small { color: var(--a-doux); font-size: .875rem; }
+#palette [aria-selected=true] { background: var(--a-encre); color: var(--a-fond); } #palette [aria-selected=true] small { color: inherit; }
+#palette-vide:not(:empty) { padding: 4px 20px 22px; margin: 0; color: var(--a-doux); }
+html.e620 #palette { width: 100vw; margin: 0; max-height: 80dvh; border-radius: 0 0 22px 22px; }
+@media print { .bouton-chercher { display: none !important; } }
 </style>
 <script>// Après les styles, avant le premier affichage : les réglages de la personne, puis la largeur réellement disponible.
 // Une requête @media ignore la taille du texte : à texte agrandi, un écran de 1280 px n'en vaut plus que 930, et la page doit
@@ -274,6 +295,7 @@ html.e620 #aide-affichage { margin: auto 0 0; border-radius: 24px 24px 0 0; max-
 <header class="barre">
   <a href="./" class="marque" id="retour">DÉBRIEF</a>
   <button id="ouvrir" class="plein">Ouvrir<span class="large"> des analyses</span></button>
+  <button class="bouton-chercher" data-palette aria-haspopup="dialog">Chercher <kbd></kbd></button>
   <button class="bouton-aide" data-aide aria-label="Affichage et aide" aria-haspopup="dialog">A<i>a</i></button>
 </header>
 <main id="contenu" tabindex="-1">
@@ -296,6 +318,11 @@ html.e620 #aide-affichage { margin: auto 0 0; border-radius: 24px 24px 0 0; max-
     <section><h2>Ce qui revient</h2><div id="habitudes"></div></section>
     <section><h2>Sur quoi on cède</h2><div id="familles"></div></section>
   </div>
+  <section class="bloc">
+    <h2>La méthode, critère par critère</h2>
+    <p class="aide">Les grilles de chaque échange, avec les notes que vous avez changées. En haut, ce qui est le plus souvent à travailler.</p>
+    <div id="methode"></div>
+  </section>
   <section class="bloc">
     <div class="boutons"><button id="csv">Tableau Excel</button><button id="imprimer">Imprimer</button></div>
     <p class="aide">Rien n'est enregistré : fermer la page efface tout. Suivre les négociations d'une personne identifiée est un traitement de données personnelles. Informez-la avant, dites-lui pourquoi, et consultez les représentants du personnel s'il y en a.</p>
@@ -1451,7 +1478,58 @@ html.e620 #aide-affichage { margin: auto 0 0; border-radius: 24px 24px 0 0; max-
     }
   }
 
+  // src/grille.ts
+  var NOMS = {
+    questions: "Questionner avant de céder",
+    ecoute: "Laisser parler l'autre",
+    position: "Annoncer une position claire",
+    contrepartie: "Échanger ce qui est cédé",
+    rythme: "Céder de moins en moins",
+    attente: "Attendre une réponse entre deux gestes",
+    clarte: "Parler en termes fermes",
+    suite: "Conclure par une suite précise"
+  };
+  var PAROLE = { bien: 0.57, trop: 0.65 };
+  var SUITE = /je vous envoie|vous recevrez|je vous rappelle|on se rappelle|on se revoit|rendez-vous|r[ée]capitul|je (?:le |la )?signe|signature|bon de commande|lundi|mardi|mercredi|jeudi|vendredi|demain|semaine prochaine|I(?:'|’)?ll send|follow up|call you|sign/i;
+  function criteres(a, e2, role2, t, perso = []) {
+    const b = a.bilans[role2], r = a.rythmes[role2], n = b.concessions, siens = a.lignes.filter((c2) => c2.ligne.partie === role2);
+    const c = (id, auto, constat, tours = []) => ({ id, nom: NOMS[id], auto, constat, tours: [...new Set(tours)].slice(0, 4), perso: false });
+    const avant = e2.questions.filter((q) => r.premierTour === null || q.tour < r.premierTour), offre = siens.find((x2) => x2.ligne.type === "offre");
+    const cedees = siens.filter((x2) => x2.compte), series = r.series, pire = series.some((s2) => s2.tendance === "en hausse") ? 0 : series.some((s2) => s2.tendance !== "en baisse") ? 1 : 2;
+    const fin = t.tours.slice(-Math.max(3, Math.ceil(t.tours.length / 5))).filter((x2) => SUITE.test(x2.texte));
+    const s = (k) => k > 1 ? "s" : "";
+    return [
+      c("questions", e2.avant > 1 ? 2 : e2.avant ? 1 : 0, `${e2.avant || "Aucune"} question${s(e2.avant)} ${n ? "avant la première concession" : "dans l'échange"}.`, avant.map((q) => q.tour)),
+      c("ecoute", e2.part === null ? null : e2.part <= PAROLE.bien ? 2 : e2.part <= PAROLE.trop ? 1 : 0, e2.part === null ? "Aucune parole attribuée." : `${Math.round(100 * e2.part)} % des mots.`, e2.longue ? [e2.longue.tour] : []),
+      c("position", offre ? 2 : null, offre ? "Position annoncée avec ses chiffres." : "Aucune offre au registre : à juger soi-même.", offre ? [offre.ligne.preuve.tour] : []),
+      c("contrepartie", n ? b.libres === 0 ? 2 : b.libres <= n / 2 ? 1 : 0 : null, n ? `${b.libres} concession${s(b.libres)} sur ${n} sans rien en retour.` : "Aucune concession.", cedees.filter((x2) => x2.libre).map((x2) => x2.ligne.preuve.tour)),
+      c("rythme", series.length ? pire : null, series.length ? series.map((x2) => `${x2.enjeu.libelle} : ${x2.tailles.map(nombre).join(", puis ")}`).join(". ") + "." : "Moins de deux gestes sur un même enjeu.", series.length ? cedees.filter((x2) => series.some((q) => q.enjeu === x2.enjeu)).map((x2) => x2.ligne.preuve.tour) : []),
+      c("attente", n > 1 ? r.suite <= 1 ? 2 : r.suite === 2 ? 1 : 0 : null, n > 1 ? r.suite > 1 ? `${r.suite} concessions de suite sans que l'autre bouge.` : "Chaque geste a suivi un mouvement de l'autre." : "Moins de deux concessions."),
+      c("clarte", n + b.ambigues ? b.ambigues === 0 ? 2 : b.ambigues <= n ? 1 : 0 : null, b.ambigues ? `${b.ambigues} promesse${s(b.ambigues)} à demi-mot.` : n ? "Aucune promesse à demi-mot." : "Rien n'a été promis.", siens.filter((x2) => x2.ligne.type === "concession" && !x2.ligne.ferme).map((x2) => x2.ligne.preuve.tour)),
+      c("suite", fin.length ? 2 : 0, fin.length ? "Une suite est annoncée en fin d'échange." : "Aucune suite repérée dans les dernières répliques.", fin.map((x2) => x2.n)),
+      ...perso.map((nom) => ({ id: `perso:${nom}`, nom, auto: null, constat: "Votre critère.", tours: [], perso: true }))
+    ];
+  }
+  var retenue = (c, a) => {
+    const n = a[c.id]?.note;
+    return n === void 0 ? c.auto : n;
+  };
+  function lireAppreciations(v) {
+    if (typeof v !== "object" || v === null || Array.isArray(v)) return {};
+    return Object.fromEntries(Object.entries(v).slice(0, 60).flatMap(([k, x2]) => {
+      if (k === "__proto__" || typeof x2 !== "object" || x2 === null) return [];
+      const { note, mot } = x2, ok = note === null || note === 0 || note === 1 || note === 2;
+      return ok || typeof mot === "string" ? [[k.slice(0, 100), { ...ok ? { note } : {}, ...typeof mot === "string" && mot ? { mot: mot.slice(0, 500) } : {} }]] : [];
+    }));
+  }
+  var lireNoms = (v) => Array.isArray(v) ? [...new Set(v.filter((x2) => typeof x2 === "string" && !!x2.trim()).map((x2) => x2.trim().slice(0, 60)))].slice(0, 12) : [];
+
   // src/session.ts
+  var notesDe = (r, role2) => Object.fromEntries(Object.entries(r?.notes ?? {}).filter(([k]) => k.startsWith(`${role2}:`)).map(([k, v]) => [k.slice(role2.length + 1), v]));
+  function lireRelecture(v) {
+    const o = typeof v === "object" && v !== null ? v : {}, rep = typeof o["reprises"] === "object" && o["reprises"] !== null ? Object.entries(o["reprises"]) : [];
+    return { notes: lireAppreciations(o["notes"]), criteres: lireNoms(o["criteres"]), mots: lireNoms(o["mots"]), reprises: Object.fromEntries(rep.slice(0, 200).filter((x2) => x2[0] !== "__proto__" && typeof x2[1] === "string").map(([k, t]) => [k, t.slice(0, 1e3)])) };
+  }
   var estSession = (v) => typeof v === "object" && v !== null && v.schema === "debrief/1";
   function rouvrir(s) {
     if (!Array.isArray(s.transcription?.tours) || !Array.isArray(s.registre?.lignes) || !Array.isArray(s.registre?.enjeux)) throw new Error("Fichier d'analyse abîmé.");
@@ -1465,6 +1543,7 @@ html.e620 #aide-affichage { margin: auto 0 0; border-radius: 24px 24px 0 0; max-
     const enjeux = s.registre.enjeux.map((e2) => ({ ...e2, facteurs: e2.facteurs.filter((f) => exacte(f.preuve)) }));
     if (typeof s.titre !== "string") s.titre = "Négociation";
     if (s.date !== void 0 && !/^\d{4}-\d{2}-\d{2}$/.test(String(s.date))) delete s.date;
+    if (s.relecture !== void 0) s.relecture = lireRelecture(s.relecture);
     return { ...s, registre: { ...s.registre, enjeux, lignes, rejets } };
   }
 
@@ -1639,6 +1718,41 @@ html.e620 #aide-affichage { margin: auto 0 0; border-radius: 24px 24px 0 0; max-
   var tableau = (lignes) => `\uFEFF${lignes.map((l) => l.map(cellule).join(";")).join("\r\n")}\r
 `;
 
+  // src/ecoute.ts
+  var compter = (s) => s.match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu)?.length ?? 0;
+  var DEBUT = /^(?:(?:et|mais|donc|alors|bon|ok|d'accord|and|so|but)[ ,]+)*(?:est-ce|qu['’]est|combien|pourquoi|quels?|quelles?|what|how|why|which|could you|can you|do you|would you|are you|is it)/i;
+  var OUVERTE = /(?:^|[^\p{L}])(?:comment|pourquoi|qu['’]est-ce|quels?|quelles?|quoi|combien|what|how|why|which)(?![\p{L}])/iu;
+  function questionsDe(texte) {
+    return (texte.match(/[^.!?…]+[.!?…]*/gu) ?? []).map((s) => s.trim()).filter((s) => compter(s) > 1 && (/\?/.test(s) || DEBUT.test(s))).map((s) => ({ texte: s, ouverte: OUVERTE.test(s) }));
+  }
+  function ecouter(t, roles, role2, a) {
+    const mots = { vendeur: 0, acheteur: 0 }, questions = [];
+    let longue = null, debutTour = 0, cumul = 0;
+    const fermer = (fin) => {
+      if (cumul > (longue?.mots ?? 0)) {
+        const debut = t.tours[debutTour - 1].temps;
+        longue = { tour: debutTour, mots: cumul, secondes: debut !== null && fin !== null && fin > debut ? fin - debut : null };
+      }
+      cumul = 0;
+    };
+    for (const x2 of t.tours) {
+      const r = roles[x2.qui];
+      if (!r) continue;
+      const n = compter(x2.texte);
+      mots[r] += n;
+      if (r !== role2) {
+        fermer(x2.temps);
+        continue;
+      }
+      if (!cumul) debutTour = x2.n;
+      cumul += n;
+      for (const q of questionsDe(x2.texte)) questions.push({ tour: x2.n, ...q });
+    }
+    fermer(null);
+    const premier = a.rythmes[role2].premierTour, total = ROLES.reduce((s, r) => s + mots[r], 0);
+    return { mots, part: total ? mots[role2] / total : null, longue, questions, avant: questions.filter((q) => premier === null || q.tour < premier).length };
+  }
+
   // src/habitudes.ts
   var TOT = 0.25;
   var TITRES = {
@@ -1675,7 +1789,7 @@ html.e620 #aide-affichage { margin: auto 0 0; border-radius: 24px 24px 0 0; max-
 
   // src/suivi.ts
   function resumer(s, role2, cle2) {
-    const a = analyser(s.registre, s.transcription, s.mandat), b = a.bilans[role2], x2 = autopsier(a, s.mandat, s.accord, s.registre.accord);
+    const a = analyser(s.registre, s.transcription, s.mandat), b = a.bilans[role2], x2 = autopsier(a, s.mandat, s.accord, s.registre.accord), ec = ecouter(s.transcription, s.roles, role2, a), notes = notesDe(s.relecture, role2);
     return {
       cle: cle2,
       titre: s.titre,
@@ -1689,7 +1803,9 @@ html.e620 #aide-affichage { margin: auto 0 0; border-radius: 24px 24px 0 0; max-
       premierePosition: a.rythmes[role2].premierePosition,
       habitudes: [...new Set(habitudes(a, role2, s.transcription).map((h) => h.code))],
       familles: actives(a.lignes, role2).map((c) => ({ famille: c.enjeu?.famille ?? "autre", net: c.net, libre: c.libre })),
-      accord: x2 && x2.partie === role2 && x2.moi !== null ? { signe: x2.moi, possible: x2.mieux?.moi ?? null, reserve: x2.reserve } : null
+      accord: x2 && x2.partie === role2 && x2.moi !== null ? { signe: x2.moi, possible: x2.mieux?.moi ?? null, reserve: x2.reserve } : null,
+      parole: ec.part,
+      grille: criteres(a, ec, role2, s.transcription, s.relecture?.criteres).map((c) => ({ id: c.id, nom: c.nom, note: retenue(c, notes) }))
     };
   }
   function cumuler(l) {
@@ -1705,7 +1821,19 @@ html.e620 #aide-affichage { margin: auto 0 0; border-radius: 24px 24px 0 0; max-
         fam.set(f.famille, x2);
       }
     }
+    const met = /* @__PURE__ */ new Map();
+    for (const r of l) for (const g of r.grille) {
+      if (g.note === null) continue;
+      const m = met.get(g.id) ?? { nom: g.nom, reussis: 0, partiels: 0, atravailler: 0, notes: 0 };
+      m.notes++;
+      if (g.note === 2) m.reussis++;
+      else if (g.note === 1) m.partiels++;
+      else m.atravailler++;
+      met.set(g.id, m);
+    }
+    const niveau = (m) => (2 * m.reussis + m.partiels) / (2 * m.notes);
     return {
+      methode: [...met.values()].sort((a, b) => niveau(a) - niveau(b) || b.notes - a.notes),
       nb: l.length,
       concessions: somme((r) => r.concessions),
       libres: somme((r) => r.libres),
@@ -1718,7 +1846,7 @@ html.e620 #aide-affichage { margin: auto 0 0; border-radius: 24px 24px 0 0; max-
     };
   }
   var suiviCsv = (l) => tableau([
-    ["Négociation", "Date", "Qui", "Concessions", "Sans contrepartie", "Cédé (€)", "Dont sans contrepartie (€)", "Non chiffrables", "Première concession (% de l'échange)", "Accord signé (sur 100)", "Meilleur accord possible", "Réserve", "Constats"],
+    ["Négociation", "Date", "Qui", "Concessions", "Sans contrepartie", "Cédé (€)", "Dont sans contrepartie (€)", "Non chiffrables", "Première concession (% de l'échange)", "Accord signé (sur 100)", "Meilleur accord possible", "Réserve", "Constats", "Part des mots (%)", "À travailler", "Réussi"],
     ...l.map((r) => [
       r.titre,
       r.date,
@@ -1732,7 +1860,9 @@ html.e620 #aide-affichage { margin: auto 0 0; border-radius: 24px 24px 0 0; max-
       r.accord && Math.round(r.accord.signe),
       r.accord?.possible ? Math.round(r.accord.possible) : null,
       r.accord && r.accord.reserve,
-      r.habitudes.map((h) => TITRES[h]).join(", ")
+      r.habitudes.map((h) => TITRES[h]).join(", "),
+      r.parole === null ? null : Math.round(100 * r.parole),
+      ...[0, 2].map((n) => r.grille.filter((g) => g.note === n).map((g) => g.nom).join(", "))
     ])
   ]);
 
@@ -1909,6 +2039,7 @@ html.e620 #aide-affichage { margin: auto 0 0; border-radius: 24px 24px 0 0; max-
     d.setAttribute("aria-labelledby", "aide-titre");
     d.innerHTML = `<div class="aide-tete"><h2 id="aide-titre" tabindex="-1">Affichage et aide</h2><button type="button" data-fermer-aide>Fermer</button></div>
     <div class="aide-corps">
+    <button type="button" class="bouton-chercher" data-palette>Chercher une action</button>
     <form class="reglages">${REGLAGES.map(([k, nom, l]) => `<fieldset><legend>${nom}</legend><div>${l.map(([v, t]) => `<label><input type="radio" name="${k}" value="${v}"><span>${t}</span></label>`).join("")}</div></fieldset>`).join("")}</form>
     <h3>Comment ça marche</h3><ol class="aide-etapes">${a.etapes.map(([t, s]) => `<li><b>${x(t)}.</b> ${x(s)}</li>`).join("")}</ol>
     <h3>Les mots utiles</h3><dl class="aide-mots">${Object.entries(a.mots).map(([t, s]) => `<div><dt>${x(t.charAt(0).toUpperCase() + t.slice(1))}</dt><dd>${x(s)}</dd></div>`).join("")}</dl>
@@ -1951,6 +2082,104 @@ html.e620 #aide-affichage { margin: auto 0 0; border-radius: 24px 24px 0 0; max-
         p.showPopover();
         p.querySelector("p").focus();
       }
+    });
+  }
+
+  // src/ui/palette.ts
+  var MAX = 40;
+  var plat = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+  function filtrer(l, saisie) {
+    const mots = plat(saisie).split(/\s+/).filter(Boolean);
+    if (!mots.length) return l.slice(0, MAX);
+    return l.map((c, i) => {
+      const nom = plat(c.nom), tout = `${nom} ${plat(c.groupe ?? "")} ${plat(c.mots ?? "")}`;
+      if (!mots.every((m) => tout.includes(m))) return null;
+      const debut = mots.filter((m) => nom.startsWith(m)).length * 3 + mots.filter((m) => nom.includes(` ${m}`)).length * 2 + mots.filter((m) => nom.includes(m)).length;
+      return { c, i, debut };
+    }).filter((x2) => x2 !== null).sort((a, b) => b.debut - a.debut || a.i - b.i).slice(0, MAX).map((x2) => x2.c);
+  }
+  function installerPalette(commandes) {
+    const mac = /Mac|iPhone|iPad/.test(navigator.userAgent), d = document.createElement("dialog");
+    d.id = "palette";
+    d.setAttribute("aria-label", "Chercher une action");
+    d.innerHTML = `<div class="palette-tete"><input id="palette-saisie" type="text" role="combobox" aria-expanded="true" aria-controls="palette-liste" aria-autocomplete="list" aria-label="Chercher une action" placeholder="Que voulez-vous faire ?" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go"><button type="button" data-fermer-palette>Fermer</button></div><ul id="palette-liste" role="listbox" aria-label="Actions"></ul><p id="palette-vide" role="status"></p>`;
+    document.body.append(d);
+    const z = d.querySelector("input"), ul = d.querySelector("ul"), vide = d.querySelector("p");
+    for (const k of document.querySelectorAll("[data-palette] kbd")) k.textContent = mac ? "⌘K" : "Ctrl K";
+    let toutes = [], l = [], i = 0;
+    const marquer = (n, defiler = true) => {
+      i = n;
+      [...ul.querySelectorAll("[role=option]")].forEach((li, k) => {
+        li.setAttribute("aria-selected", String(k === n));
+        if (k === n && defiler) li.scrollIntoView({ block: "nearest" });
+      });
+      if (l.length) z.setAttribute("aria-activedescendant", `palette-${n}`);
+      else z.removeAttribute("aria-activedescendant");
+    };
+    const rendre = () => {
+      l = filtrer(toutes, z.value);
+      ul.replaceChildren(...l.map((c, k) => {
+        const li = document.createElement("li"), nom = document.createElement("span");
+        li.id = `palette-${k}`;
+        li.setAttribute("role", "option");
+        nom.textContent = c.nom;
+        li.append(nom);
+        if (c.groupe || c.note) {
+          const s = document.createElement("small");
+          s.textContent = c.note ?? c.groupe;
+          li.append(s);
+        }
+        li.onclick = () => choisir(k);
+        li.onpointermove = () => {
+          if (i !== k) marquer(k, false);
+        };
+        return li;
+      }));
+      vide.textContent = l.length ? "" : "Rien ne correspond. Essayez un autre mot.";
+      marquer(0);
+    };
+    const choisir = (k) => {
+      const c = l[k];
+      if (!c) return;
+      d.close();
+      c.faire();
+    };
+    const ouvrir2 = () => {
+      if (!d.isConnected) return;
+      if (d.open) {
+        d.close();
+        return;
+      }
+      toutes = commandes();
+      z.value = "";
+      rendre();
+      d.showModal();
+      z.focus();
+    };
+    z.addEventListener("input", rendre);
+    z.addEventListener("keydown", (e2) => {
+      const n = l.length;
+      if (e2.key === "ArrowDown" || e2.key === "ArrowUp") {
+        e2.preventDefault();
+        if (n) marquer((i + (e2.key === "ArrowDown" ? 1 : n - 1)) % n);
+      } else if (e2.key === "Enter") {
+        e2.preventDefault();
+        choisir(i);
+      }
+    });
+    document.addEventListener("keydown", (e2) => {
+      if (e2.key.toLowerCase() !== "k" || !(e2.metaKey || e2.ctrlKey) || e2.altKey || e2.shiftKey) return;
+      const autre = document.querySelector("dialog[open]");
+      if (autre && autre !== d) return;
+      e2.preventDefault();
+      ouvrir2();
+    });
+    document.addEventListener("click", (e2) => {
+      const c = e2.target;
+      if (c.closest("[data-palette]")) {
+        document.querySelector("#aide-affichage")?.close();
+        ouvrir2();
+      } else if (c === d || c.closest("[data-fermer-palette]")) d.close();
     });
   }
 
@@ -2019,6 +2248,7 @@ html.e620 #aide-affichage { margin: auto 0 0; border-radius: 24px 24px 0 0; max-
     }).join("") || `<p class="aide">Ouvrez des analyses enregistrées depuis DÉBRIEF.</p>`;
     $("#habitudes").innerHTML = b.frequents.map((h) => `<div class="constat"><b>${e(TITRES[h.code])}</b><span>${h.nb} sur ${b.nb}</span></div>`).join("") || `<p class="aide">Rien ne revient.</p>`;
     $("#familles").innerHTML = b.familles.map((f) => `<div class="constat"><b>${FAMILLES2[f.famille]}</b><span>${f.net ? euros(f.net) : "Non chiffré"}</span><small>${pluriel(f.nb, "concession")}, ${f.libres ? `${f.libres} sans contrepartie` : "toutes échangées"}</small></div>`).join("") || `<p class="aide">Aucune concession.</p>`;
+    $("#methode").innerHTML = b.methode.map((m) => `<div class="constat"><b>${e(m.nom)}</b><span>${m.reussis} sur ${m.notes}</span><div class="barre-note" role="img" aria-label="${m.reussis} réussis, ${m.partiels} en partie, ${m.atravailler} à travailler"><i class="ok" style="flex:${m.reussis}"></i><i class="moitie" style="flex:${m.partiels}"></i><i class="non" style="flex:${m.atravailler}"></i></div></div>`).join("") || `<p class="aide">Aucune grille à rassembler.</p>`;
     if (actif) document.getElementById(actif)?.focus({ preventScroll: true });
   }
   async function ouvrir(l) {
@@ -2095,6 +2325,24 @@ html.e620 #aide-affichage { margin: auto 0 0; border-radius: 24px 24px 0 0; max-
       signé: "Quand un mandat accompagne l'analyse : la valeur de l'accord pour vous, de 0 à 100. « Possible » est le meilleur accord que le mandat permettait."
     }
   });
+  installerPalette(() => [
+    { nom: "Ouvrir des analyses", mots: "fichiers importer", faire: () => champ.click() },
+    { nom: "Tableau Excel", mots: "csv exporter", faire: () => $("#csv").click() },
+    { nom: "Imprimer", mots: "pdf", faire: () => print() },
+    { nom: `Voir le côté ${camp === "vendeur" ? "acheteur" : "vendeur"}`, faire: () => {
+      camp = camp === "vendeur" ? "acheteur" : "vendeur";
+      afficher();
+    } },
+    ...[...new Set(tous().flatMap((r) => r.qui))].map((n) => ({ nom: `Seulement ${n}`, groupe: "Personne", faire: () => {
+      qui = n;
+      afficher();
+    } })),
+    ...qui ? [{ nom: "Tout le monde", groupe: "Personne", faire: () => {
+      qui = "";
+      afficher();
+    } }] : [],
+    { nom: "Analyser un échange", groupe: "Aller à", faire: () => $("#retour").click() }
+  ]);
 })();
 </script>
 </body>

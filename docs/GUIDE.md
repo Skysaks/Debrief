@@ -4,9 +4,10 @@
 - [2. Lancer l'analyse](#2-lancer-lanalyse)
 - [3. Relire et corriger](#3-relire-et-corriger)
 - [4. Envoyer le compte rendu](#4-envoyer-le-compte-rendu)
-- [5. En tirer quelque chose](#5-en-tirer-quelque-chose)
-- [6. Préparer la suivante, suivre l'ensemble](#6-préparer-la-suivante-suivre-lensemble)
-- [7. Comparer avec ce qui était possible](#7-comparer-avec-ce-qui-était-possible)
+- [5. Relire la méthode](#5-relire-la-méthode)
+- [6. En tirer quelque chose](#6-en-tirer-quelque-chose)
+- [7. Préparer la suivante, suivre l'ensemble](#7-préparer-la-suivante-suivre-lensemble)
+- [8. Comparer avec ce qui était possible](#8-comparer-avec-ce-qui-était-possible)
 - [Traiter un dossier entier](#traiter-un-dossier-entier)
 - [Avant d'analyser un vrai échange](#avant-danalyser-un-vrai-échange)
 - [Questions fréquentes](#questions-fréquentes)
@@ -64,15 +65,34 @@ Modifiez-le librement, copiez-le ou ouvrez-le dans votre messagerie. En anglais,
 
 Envoyez-le le jour même. Une divergence se règle mieux à chaud.
 
-## 5. En tirer quelque chose
+## 5. Relire la méthode
 
-Onglet **Suite**. **« Fiche de progression »** produit une page à imprimer : ce qui a marché, ce qui peut changer avec les phrases en cause, les trois moments les plus coûteux, et une ligne vide : *une seule chose à changer la prochaine fois*.
+![La grille de relecture](captures/methode.png)
+
+Onglet **Méthode**, après avoir corrigé le registre : la grille s'appuie dessus.
+
+- **Qui a parlé** : la part des mots, les questions, celles qui ont précédé la première concession.
+- **La grille** : huit gestes. Pour chacun, une proposition, le fait qui la justifie et les tours concernés. Vous n'êtes pas d'accord ? Changez la note, commentez. Toucher la note choisie la retire.
+- **Vos critères** : « citer une référence », « valider le décideur »… Ils restent proposés pour les analyses suivantes tant que la page est ouverte, et voyagent dans le fichier enregistré.
+- **Les sujets** : où l'on a parlé de concurrence, de budget, de décideur. Ajoutez les mots de votre métier ; une étoile accepte la suite du mot, `résili*`.
+
+### Rejouer un moment
+
+![Un moment rejoué](captures/rejouer.png)
+
+Sous chaque moment coûteux de l'onglet **Résultat**, « Rejouer ce moment » rappelle ce que l'autre venait de dire. Écrivez votre réponse d'aujourd'hui. La page vérifie cinq choses : une condition, avant le chiffre ; un geste plus petit ; aucun mot qui s'excuse ; une ou deux phrases. « Voir une formulation possible » en donne une, à adapter.
+
+Votre phrase est gardée dans le fichier d'analyse et imprimée sur la fiche. Pour vous entraîner sur toute une négociation, le [simulateur de MANDAT](https://skysaks.github.io/Mandat/entrainement.html) joue l'autre partie.
+
+## 6. En tirer quelque chose
+
+Onglet **Suite**. **« Fiche de progression »** produit une page à imprimer : ce qui a marché, ce qui peut changer avec les phrases en cause, les trois moments les plus coûteux avec vos phrases réécrites, la grille, et une ligne vide : *une seule chose à changer la prochaine fois*.
 
 Pour un point à deux, laissez la personne lire la fiche d'abord et choisir elle-même cette ligne. Commencez par ce qui a marché. Comparez une personne à elle-même, jamais à une autre : les montants dépendent de la position d'ouverture.
 
 Les règles exactes de chaque constat sont dans [METHODE.md](METHODE.md#les-habitudes-relevées).
 
-## 6. Préparer la suivante, suivre l'ensemble
+## 7. Préparer la suivante, suivre l'ensemble
 
 **« Préparer la prochaine négociation »** ouvre PARETO avec vos enjeux déjà remplis : votre première demande devient l'objectif, ce que vous avez signé devient la limite. Corrigez les deux, puis réglez l'importance de chaque enjeu : elle ne se lit pas dans un échange, elle part à 5 sur 10. Hors ligne, un fichier CSV remplace le passage direct.
 
@@ -84,12 +104,13 @@ Donnez un nom et une date à chaque analyse, puis « Enregistrer l'analyse ». O
 - **Négociation par négociation** : ce qui a été cédé, avec et sans contrepartie.
 - **Ce qui revient** : dans combien d'affaires chaque habitude apparaît.
 - **Sur quoi on cède** : prix, services offerts, délais…
+- **La méthode, critère par critère** : en haut, ce qui est le plus souvent à travailler. Un seul critère à la fois suffit.
 
 Filtrez par personne, changez de côté, exportez pour Excel, imprimez. La page n'enregistre rien : gardez les fichiers.
 
 Moins de cinq négociations ne disent rien d'une habitude.
 
-## 7. Comparer avec ce qui était possible
+## 8. Comparer avec ce qui était possible
 
 Préparez la négociation dans [PARETO](https://github.com/Skysaks/Pareto), exportez-la, puis « Ajouter un mandat PARETO », onglet Suite. DÉBRIEF compare l'accord signé à tous ceux que ce mandat permettait, et en retient un meilleur pour vous sans perte estimée pour l'autre, s'il existe.
 
@@ -128,6 +149,8 @@ Rappel de travail, pas un avis juridique. La [CNIL](https://www.cnil.fr/fr/lecou
 Ouvrez [DÉBRIEF](https://skysaks.github.io/Debrief/), puis « Sur l'écran d'accueil » dans le menu de partage (iPhone) ou « Installer » (Android, Chrome). L'outil s'ouvre ensuite comme une application, même sans réseau.
 
 ## Questions fréquentes
+
+**Comment retrouver une phrase ?** Cmd ou Ctrl + K, puis quelques mots, dans le désordre et sans accents. Entrée mène à la réplique.
 
 **Les montants me semblent énormes.** Le coût part de votre ouverture. Si vous ouvrez à 50 en visant 40, dix points « cédés » étaient prévus. Regardez plutôt la part sans contrepartie.
 

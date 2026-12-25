@@ -18,7 +18,9 @@
 <link rel="stylesheet" href="styles/05-transcription.css" data-bundle="styles">
 <link rel="stylesheet" href="styles/06-saisie.css" data-bundle="styles">
 <link rel="stylesheet" href="styles/07-ecrans.css" data-bundle="styles">
+<link rel="stylesheet" href="styles/10-methode.css" data-bundle="styles">
 <link rel="stylesheet" href="styles/20-affichage.css" data-bundle="styles">
+<link rel="stylesheet" href="styles/21-palette.css" data-bundle="styles">
 <script src="ui/ecran.js"></script>
 </head>
 <body>
@@ -27,6 +29,7 @@
   <a href="#contenu" class="marque" data-accueil>DÉBRIEF</a>
   <button id="nouvelle" class="plein" hidden>Nouvelle<span class="large"> analyse</span></button>
   <a href="suivi.html" class="lien-barre">Suivi</a>
+  <button class="bouton-chercher" data-palette aria-haspopup="dialog">Chercher <kbd></kbd></button>
   <button class="bouton-aide" data-aide aria-label="Affichage et aide" aria-haspopup="dialog">A<i>a</i></button>
 </header>
 
@@ -103,6 +106,7 @@
   <div class="onglets" role="tablist" aria-label="Parties de l'analyse">
     <button role="tab" id="onglet-resultat" aria-controls="vue-resultat" data-vue="resultat">Résultat</button>
     <button role="tab" id="onglet-registre" aria-controls="vue-registre" data-vue="registre">Registre</button>
+    <button role="tab" id="onglet-methode" aria-controls="vue-methode" data-vue="methode">Méthode</button>
     <button role="tab" id="onglet-message" aria-controls="vue-message" data-vue="message">Message</button>
     <button role="tab" id="onglet-suite" aria-controls="vue-suite" data-vue="suite">Suite</button>
   </div>
@@ -122,7 +126,7 @@
       <h2>Les moments les plus coûteux</h2>
       <div id="moments"></div>
     </section>
-    <nav class="ensuite" aria-label="Étapes suivantes"><button data-vers="registre" class="plein">Vérifier le registre</button><button data-vers="message">Écrire le message</button></nav>
+    <nav class="ensuite" aria-label="Étapes suivantes"><button data-vers="registre" class="plein">Vérifier le registre</button><button data-vers="methode">Relire la méthode</button><button data-vers="message">Écrire le message</button></nav>
   </div>
 
   <div id="vue-registre" role="tabpanel" aria-labelledby="onglet-registre" hidden>
@@ -144,6 +148,19 @@
       </section>
     </div>
     <button id="citer" hidden>Ajouter ce passage</button>
+  </div>
+
+  <div id="vue-methode" role="tabpanel" aria-labelledby="onglet-methode" class="sorties" hidden>
+    <h2 id="titre-parole"></h2>
+    <div id="parole"></div>
+    <h2 id="titre-grille" tabindex="-1"></h2>
+    <p class="aide">Une proposition calculée sur le registre et les mots de l'échange. Vous avez le dernier mot : changez une note, ajoutez vos critères. Elle porte sur cet échange, pas sur la personne.</p>
+    <ol id="grille"></ol>
+    <form class="ajout" data-ajout="criteres"><label>Ajouter un critère de votre équipe<input id="ajout-critere" maxlength="60" autocomplete="off" enterkeyhint="done"></label><button>Ajouter</button></form>
+    <h2>Sujets abordés</h2>
+    <p class="aide">Repérés par des mots, avec leurs tours. Un repère dit où relire, pas ce que la phrase veut dire.</p>
+    <div id="sujets"></div>
+    <form class="ajout" data-ajout="mots"><label>Suivre un autre mot<input id="ajout-mot" maxlength="60" autocomplete="off" enterkeyhint="done"></label><button>Suivre</button></form>
   </div>
 
   <div id="vue-message" role="tabpanel" aria-labelledby="onglet-message" class="sorties" hidden>

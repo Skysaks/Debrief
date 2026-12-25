@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="styles/07-ecrans.css" data-bundle="styles">
 <link rel="stylesheet" href="styles/09-suivi.css" data-bundle="styles">
 <link rel="stylesheet" href="styles/20-affichage.css" data-bundle="styles">
+<link rel="stylesheet" href="styles/21-palette.css" data-bundle="styles">
 <script src="ui/ecran.js"></script>
 </head>
 <body class="suivi">
@@ -24,6 +25,7 @@
 <header class="barre">
   <a href="./" class="marque" id="retour">DÉBRIEF</a>
   <button id="ouvrir" class="plein">Ouvrir<span class="large"> des analyses</span></button>
+  <button class="bouton-chercher" data-palette aria-haspopup="dialog">Chercher <kbd></kbd></button>
   <button class="bouton-aide" data-aide aria-label="Affichage et aide" aria-haspopup="dialog">A<i>a</i></button>
 </header>
 <main id="contenu" tabindex="-1">
@@ -46,6 +48,11 @@
     <section><h2>Ce qui revient</h2><div id="habitudes"></div></section>
     <section><h2>Sur quoi on cède</h2><div id="familles"></div></section>
   </div>
+  <section class="bloc">
+    <h2>La méthode, critère par critère</h2>
+    <p class="aide">Les grilles de chaque échange, avec les notes que vous avez changées. En haut, ce qui est le plus souvent à travailler.</p>
+    <div id="methode"></div>
+  </section>
   <section class="bloc">
     <div class="boutons"><button id="csv">Tableau Excel</button><button id="imprimer">Imprimer</button></div>
     <p class="aide">Rien n'est enregistré : fermer la page efface tout. Suivre les négociations d'une personne identifiée est un traitement de données personnelles. Informez-la avant, dites-lui pourquoi, et consultez les représentants du personnel s'il y en a.</p>

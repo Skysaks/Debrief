@@ -24,8 +24,9 @@ Après une négociation, on se souvient du prix signé. On oublie la formation o
 | **Comprendre une négociation** | Chaque concession, son coût, sa contrepartie ou son absence, et sa citation |
 | **Écrire le compte rendu** | Un message prêt à envoyer : ce qui est convenu, ce qui reste à confirmer, les prochaines étapes |
 | **Préparer la suivante** | Ce que vous aviez demandé devient l'objectif, ce que vous avez signé devient la limite |
-| **Progresser, ou faire progresser quelqu'un** | Une fiche à imprimer : ce qui a marché, ce qui peut changer, les moments les plus coûteux |
-| **Voir vos habitudes** | Plusieurs négociations côte à côte : ce que vous cédez, sur quoi, et ce qui revient |
+| **Progresser, ou faire progresser quelqu'un** | Une grille de relecture remplie avec les faits, que vous corrigez ; une fiche à imprimer |
+| **Trouver une meilleure réponse** | Les moments les plus coûteux à rejouer : vous réécrivez votre phrase, la page la vérifie |
+| **Voir vos habitudes** | Plusieurs négociations côte à côte : ce que vous cédez, sur quoi, et le critère le plus souvent à travailler |
 | **Savoir si un meilleur accord existait** | La comparaison de l'accord signé avec tous ceux que votre mandat [PARETO](https://github.com/Skysaks/Pareto) permettait |
 
 **Ce qu'il accepte** : transcription Teams ou Google Meet (.docx, .vtt), fil d'e-mails collé ou .eml, discussion WhatsApp exportée, .srt, texte simple, journal [MANDAT](https://github.com/Skysaks/Mandat).
@@ -33,6 +34,10 @@ Après une négociation, on se souvient du prix signé. On oublie la formation o
 | Le message à envoyer | Le suivi |
 |---|---|
 | ![Message de récapitulation, sans aucun coût](docs/captures/message.png) | ![Huit négociations fictives côte à côte](docs/captures/suivi-bureau.png) |
+
+| La grille de relecture | Rejouer un moment |
+|---|---|
+| ![Part de parole, questions, et huit critères avec leurs faits](docs/captures/methode.png) | ![La phrase réécrite, et ses cinq contrôles](docs/captures/rejouer.png) |
 
 ## Commencer en trois minutes
 
@@ -84,7 +89,9 @@ Aucun lecteur d'écran réel n'a encore été essayé, donc aucune conformité n
 - **Une citation exacte ne prouve pas l'interprétation.** Le contrôle garantit que la phrase existe et qui l'a dite, pas qu'il s'agit d'une concession. D'où la correction manuelle.
 - **Le coût n'est pas une perte de marge.** Il part de la position d'ouverture : ouvrir plus haut gonfle les montants cédés. Comparez-vous à vous-même, pas à un collègue qui ouvre autrement.
 - **« Un meilleur accord existait » ne veut pas dire « il aurait été accepté ».** Le calcul repose sur votre mandat et sur une estimation de l'autre. Sans estimation, l'outil n'annonce rien.
-- **Les pistes et les habitudes sont des usages de négociation**, pas des prédictions, ni une note.
+- **Les pistes, les habitudes et la grille sont des usages de négociation**, pas des prédictions. La grille propose, la personne décide.
+- **La phrase rejouée est contrôlée par des règles**, sur sa forme seulement. Une bonne phrase peut en rater une.
+- **La part de parole compte les mots**, pas les secondes ni les silences.
 - **Le message peut oublier un terme** que l'analyse n'a pas relevé. Relisez-le avant de l'envoyer.
 - **Longueur** : environ 26 000 caractères avec un modèle local, soit une demi-heure d'échange. Au-delà, l'outil refuse plutôt que de tronquer.
 - **Euros uniquement.**

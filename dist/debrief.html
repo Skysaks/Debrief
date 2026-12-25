@@ -82,7 +82,7 @@ table, svg text, input, .cout, .gros, .somme, .tour { font-variant-numeric: tabu
 .onglets button:active { transform: none; }
 .onglets .nombre { font-weight: 500; font-size: 0.875rem; color: var(--doux); margin-left: 3px; }
 [role=tabpanel] { padding-top: clamp(24px, 4vw, 44px); }
-:root.e520 { .onglets { gap: 0; margin-inline: -20px; padding-inline: 8px; } .onglets button { flex: 1 1 auto; padding-inline: 8px; font-size: 1rem; } }
+:root.e520 { .onglets { gap: 0; margin-inline: -20px; padding-inline: 8px; } .onglets button { flex: 1 1 auto; padding-inline: 5px; font-size: 0.9375rem; } .onglets .nombre { display: none; } }
 @media (max-height: 480px) { .onglets { position: static; } html { scroll-padding-top: 24px; } }
 
 /* Accueil : l'échange d'abord, un exemple ensuite. */
@@ -253,6 +253,22 @@ footer p { max-width: 75ch; }
 :root.e480 { #interlocuteurs label { grid-template-columns: minmax(0, 1fr); gap: 5px; } .lancer .boutons button { flex: 1 1 100%; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 @media print { .barre, .onglets, .ensuite, .outils, .plus, .boutons { display: none !important; } .barre-cout i, .strate { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+/* Méthode : temps de parole, grille, sujets ; et les moments à rejouer. */
+.barre-parole { height: 14px; border-radius: 7px; background: var(--trait); overflow: hidden; } .barre-parole i { display: block; height: 100%; background: var(--encre); }
+.faits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 14px 28px; margin: 0; } .faits dt { color: var(--doux); font-size: 0.9375rem; } .faits dd { margin: 0; font-size: 1.125rem; font-weight: 560; letter-spacing: -.01em; }
+.liste-questions { padding: 0; margin: 0; list-style: none; } .liste-questions li { padding: 8px 0; border-top: 1px solid var(--trait); overflow-wrap: anywhere; } .liste-questions small { color: var(--doux); }
+#grille { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--trait); }
+#grille li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; align-items: center; padding: 16px 0; border-top: 1px solid var(--trait); }
+#grille h3 { font-size: 1.0625rem; } #grille p { color: var(--doux); overflow-wrap: anywhere; } #grille .mot-critere, #grille li > :is(.lien, small) { grid-column: 1 / -1; } #grille li > .lien { justify-self: start; }
+#grille .mot-critere { border: 0; } .mot-critere summary { font-size: 0.9375rem; font-weight: 500; color: var(--doux); } .mot-critere input { width: 100%; }
+#parole > * + * { margin-top: 16px; }
+.sujet { display: grid; grid-template-columns: minmax(8rem, 1fr) minmax(0, 1.4fr) minmax(0, 1.4fr); gap: 4px 20px; padding: 12px 0; border-top: 1px solid var(--trait); align-items: baseline; } .sujet b { font-weight: 600; overflow-wrap: anywhere; } .sujet small { display: block; color: var(--doux); font-size: 0.875rem; } .sujet > .lien { grid-column: 1 / -1; justify-self: start; }
+.ajout { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; } .ajout label { flex: 1 1 14rem; display: grid; gap: 5px; font-size: 0.9375rem; color: var(--doux); } .ajout input { color: var(--encre); }
+.rejouer { border-top: 1px solid var(--trait); } .rejouer > summary { font-weight: 600; } .rejouer label { display: block; font-weight: 550; margin: 12px 0 6px; } .rejouer .dit { background: var(--plan); border-radius: 14px; border-bottom-left-radius: 4px; padding: 10px 14px; overflow-wrap: anywhere; } .rejouer .dit small { display: block; color: var(--doux); font-size: 0.875rem; }
+.controles { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; font-size: 0.9375rem; } .controles li { padding-left: 1.5em; position: relative; } .controles li::before { position: absolute; left: 0; content: "·"; font-weight: 700; } .controles .ok::before { content: "✓"; } .controles .non { color: var(--cede-texte); font-weight: 550; } .controles .non::before { content: "→"; }
+.exemple > summary { color: var(--doux); }
+:root.e760 { #grille li { grid-template-columns: minmax(0, 1fr); } #grille .segments { justify-self: start; } .sujet { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sujet b { grid-column: 1 / -1; } }
+#moments:has(.rejouer[open]) { align-items: start; } #grille, #sujets { margin-top: 20px; }
 /* Aide et affichage, identiques dans les trois outils. Chaque outil relie les cinq couleurs --a-… aux siennes. */
 html[data-taille=grande] { font-size: 120%; }
 html[data-taille=tres-grande] { font-size: 145%; }
@@ -306,6 +322,24 @@ html.e620 #aide-affichage { margin: auto 0 0; border-radius: 24px 24px 0 0; max-
   :focus-visible { outline: 3px solid Highlight !important; }
 }
 @media print { .bouton-aide, .passer, #definition { display: none !important; } }
+/* Chercher une action. Identique dans PARETO, MANDAT et DÉBRIEF. */
+.bouton-chercher { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 14px; background: none; color: inherit; font: inherit; font-size: 1rem; font-weight: 500; cursor: pointer; }
+.bouton-chercher kbd { font: inherit; font-size: .8125rem; color: var(--a-doux); border: 1px solid var(--a-trait); border-radius: 7px; padding: 1px 6px; }
+html.e760 .bouton-chercher { display: none; }
+#aide-affichage .bouton-chercher { display: flex; justify-content: center; width: 100%; background: var(--a-plan); border-radius: 22px; margin-bottom: 22px; }
+#palette { border: 0; padding: 0; width: min(620px, calc(100vw - 32px)); max-width: none; margin: min(14vh, 120px) auto auto; max-height: min(70dvh, 620px); border-radius: 22px; background: var(--a-fond); color: var(--a-encre); overflow: hidden; }
+#palette[open] { display: flex; flex-direction: column; } #palette::backdrop { background: rgb(0 0 0 / .4); }
+.palette-tete { display: flex; align-items: center; gap: 8px; padding: 10px 12px 10px 20px; border-bottom: 1px solid var(--a-trait); }
+#palette input { flex: 1; min-width: 0; width: auto; min-height: 48px; border: 0; padding: 0; background: none; color: inherit; font: inherit; font-size: 1.1875rem; } #palette input:focus-visible { outline: none; } #palette input::placeholder { color: var(--a-doux); opacity: 1; }
+.palette-tete:focus-within { box-shadow: inset 0 -2px var(--a-encre); }
+.palette-tete button { flex: none; min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--a-doux); font: inherit; font-size: 1rem; cursor: pointer; }
+#palette ul { list-style: none; margin: 0; padding: 8px; overflow-y: auto; overscroll-behavior: contain; }
+#palette li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 18px; padding: 11px 12px; min-height: 44px; border-radius: 12px; font-size: 1rem; cursor: pointer; }
+#palette li span { overflow-wrap: anywhere; } #palette li small { color: var(--a-doux); font-size: .875rem; }
+#palette [aria-selected=true] { background: var(--a-encre); color: var(--a-fond); } #palette [aria-selected=true] small { color: inherit; }
+#palette-vide:not(:empty) { padding: 4px 20px 22px; margin: 0; color: var(--a-doux); }
+html.e620 #palette { width: 100vw; margin: 0; max-height: 80dvh; border-radius: 0 0 22px 22px; }
+@media print { .bouton-chercher { display: none !important; } }
 </style>
 <script>// Après les styles, avant le premier affichage : les réglages de la personne, puis la largeur réellement disponible.
 // Une requête @media ignore la taille du texte : à texte agrandi, un écran de 1280 px n'en vaut plus que 930, et la page doit
@@ -334,6 +368,7 @@ html.e620 #aide-affichage { margin: auto 0 0; border-radius: 24px 24px 0 0; max-
   <a href="#contenu" class="marque" data-accueil>DÉBRIEF</a>
   <button id="nouvelle" class="plein" hidden>Nouvelle<span class="large"> analyse</span></button>
   <a href="suivi.html" class="lien-barre">Suivi</a>
+  <button class="bouton-chercher" data-palette aria-haspopup="dialog">Chercher <kbd></kbd></button>
   <button class="bouton-aide" data-aide aria-label="Affichage et aide" aria-haspopup="dialog">A<i>a</i></button>
 </header>
 
@@ -410,6 +445,7 @@ html.e620 #aide-affichage { margin: auto 0 0; border-radius: 24px 24px 0 0; max-
   <div class="onglets" role="tablist" aria-label="Parties de l'analyse">
     <button role="tab" id="onglet-resultat" aria-controls="vue-resultat" data-vue="resultat">Résultat</button>
     <button role="tab" id="onglet-registre" aria-controls="vue-registre" data-vue="registre">Registre</button>
+    <button role="tab" id="onglet-methode" aria-controls="vue-methode" data-vue="methode">Méthode</button>
     <button role="tab" id="onglet-message" aria-controls="vue-message" data-vue="message">Message</button>
     <button role="tab" id="onglet-suite" aria-controls="vue-suite" data-vue="suite">Suite</button>
   </div>
@@ -429,7 +465,7 @@ html.e620 #aide-affichage { margin: auto 0 0; border-radius: 24px 24px 0 0; max-
       <h2>Les moments les plus coûteux</h2>
       <div id="moments"></div>
     </section>
-    <nav class="ensuite" aria-label="Étapes suivantes"><button data-vers="registre" class="plein">Vérifier le registre</button><button data-vers="message">Écrire le message</button></nav>
+    <nav class="ensuite" aria-label="Étapes suivantes"><button data-vers="registre" class="plein">Vérifier le registre</button><button data-vers="methode">Relire la méthode</button><button data-vers="message">Écrire le message</button></nav>
   </div>
 
   <div id="vue-registre" role="tabpanel" aria-labelledby="onglet-registre" hidden>
@@ -451,6 +487,19 @@ html.e620 #aide-affichage { margin: auto 0 0; border-radius: 24px 24px 0 0; max-
       </section>
     </div>
     <button id="citer" hidden>Ajouter ce passage</button>
+  </div>
+
+  <div id="vue-methode" role="tabpanel" aria-labelledby="onglet-methode" class="sorties" hidden>
+    <h2 id="titre-parole"></h2>
+    <div id="parole"></div>
+    <h2 id="titre-grille" tabindex="-1"></h2>
+    <p class="aide">Une proposition calculée sur le registre et les mots de l'échange. Vous avez le dernier mot : changez une note, ajoutez vos critères. Elle porte sur cet échange, pas sur la personne.</p>
+    <ol id="grille"></ol>
+    <form class="ajout" data-ajout="criteres"><label>Ajouter un critère de votre équipe<input id="ajout-critere" maxlength="60" autocomplete="off" enterkeyhint="done"></label><button>Ajouter</button></form>
+    <h2>Sujets abordés</h2>
+    <p class="aide">Repérés par des mots, avec leurs tours. Un repère dit où relire, pas ce que la phrase veut dire.</p>
+    <div id="sujets"></div>
+    <form class="ajout" data-ajout="mots"><label>Suivre un autre mot<input id="ajout-mot" maxlength="60" autocomplete="off" enterkeyhint="done"></label><button>Suivre</button></form>
   </div>
 
   <div id="vue-message" role="tabpanel" aria-labelledby="onglet-message" class="sorties" hidden>
@@ -954,13 +1003,13 @@ html.e620 #aide-affichage { margin: auto 0 0; border-radius: 24px 24px 0 0; max-
   }
   function lireTranscription(brut) {
     const lignes = brut.normalize("NFC").replace(/^\uFEFF/, "").split(/\r?\n/);
-    const compte = /* @__PURE__ */ new Map();
+    const compte2 = /* @__PURE__ */ new Map();
     for (const l of lignes) {
       const nom = LIGNE.exec(l)?.[2];
-      if (nom) compte.set(nom, (compte.get(nom) ?? 0) + 1);
+      if (nom) compte2.set(nom, (compte2.get(nom) ?? 0) + 1);
     }
-    const frequents = [...compte.values()].filter((n) => n > 1).length;
-    const estNom = (nom) => frequents < 2 || (compte.get(nom) ?? 0) > 1;
+    const frequents = [...compte2.values()].filter((n) => n > 1).length;
+    const estNom = (nom) => frequents < 2 || (compte2.get(nom) ?? 0) > 1;
     const tours = [];
     let tempsVtt = null;
     const ajouter = (qui, temps, texte2) => {
@@ -1088,20 +1137,20 @@ html.e620 #aide-affichage { margin: auto 0 0; border-radius: 24px 24px 0 0; max-
   function anonymiser(t, options2 = {}) {
     const trouves = /* @__PURE__ */ new Map();
     const gardes = new Set((options2.gardes ?? []).map(sansAccent));
-    const noter = (s, g) => {
+    const noter2 = (s, g) => {
       const v = s.trim();
       if (v.length > 1 && !trouves.has(v) && !gardes.has(sansAccent(v))) trouves.set(v, g);
     };
     const minuscules = new Set(t.tours.flatMap((x3) => x3.texte.match(/(?<![\p{L}'’-])\p{Ll}[\p{L}'’-]+/gu) ?? []).map(sansAccent));
     const douteux = /* @__PURE__ */ new Set();
     for (const nom of t.interlocuteurs) {
-      noter(nom, "PERSONNE");
-      for (const m of nom.split(/\s+/)) if (/^\p{Lu}\p{L}{2,}/u.test(m) && !COMMUNS.has(sansAccent(m))) noter(m, "PERSONNE");
+      noter2(nom, "PERSONNE");
+      for (const m of nom.split(/\s+/)) if (/^\p{Lu}\p{L}{2,}/u.test(m) && !COMMUNS.has(sansAccent(m))) noter2(m, "PERSONNE");
     }
-    for (const a of options2.ajouts ?? []) noter(a, "NOM");
+    for (const a of options2.ajouts ?? []) noter2(a, "NOM");
     for (const { texte: texte2 } of t.tours) {
-      for (const [genre, re] of MOTIFS) for (const m of texte2.matchAll(re)) noter(m[0], genre);
-      for (const m of texte2.matchAll(CIVILITE)) noter(m[1], "PERSONNE");
+      for (const [genre, re] of MOTIFS) for (const m of texte2.matchAll(re)) noter2(m[0], genre);
+      for (const m of texte2.matchAll(CIVILITE)) noter2(m[1], "PERSONNE");
       for (const m of texte2.matchAll(MOT_MAJ)) {
         const avant = texte2.slice(0, m.index).trimEnd();
         const debutPhrase = avant === "" || /[.!?…:«"]$/.test(avant);
@@ -1110,8 +1159,8 @@ html.e620 #aide-affichage { margin: auto 0 0; border-radius: 24px 24px 0 0; max-
           const premier = sansAccent(mots2[0].replace(/’/g, "'"));
           const banal = DEBUT_COURANT.has(premier) || COMMUNS.has(premier) || minuscules.has(premier) || /^(c|d|j|l|m|n|s|t|qu)'/.test(premier);
           if (!banal) douteux.add(mots2[0]);
-          if (mots2.length > 1 && !COMMUNS.has(sansAccent(mots2[1]))) noter(mots2.slice(1).join(" "), "NOM");
-        } else if (!COMMUNS.has(sansAccent(m[0]))) noter(m[0], "NOM");
+          if (mots2.length > 1 && !COMMUNS.has(sansAccent(mots2[1]))) noter2(mots2.slice(1).join(" "), "NOM");
+        } else if (!COMMUNS.has(sansAccent(m[0]))) noter2(m[0], "NOM");
       }
     }
     const formes = [...trouves].sort((a, b) => b[0].length - a[0].length);
@@ -1699,6 +1748,92 @@ ${c.engagements.map((e2) => `- ${e2.qui}${m.s} « ${e2.texte} »`).join("\n")}
     ])
   ]);
 
+  // src/ecoute.ts
+  var compter = (s) => s.match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu)?.length ?? 0;
+  var DEBUT = /^(?:(?:et|mais|donc|alors|bon|ok|d'accord|and|so|but)[ ,]+)*(?:est-ce|qu['’]est|combien|pourquoi|quels?|quelles?|what|how|why|which|could you|can you|do you|would you|are you|is it)/i;
+  var OUVERTE = /(?:^|[^\p{L}])(?:comment|pourquoi|qu['’]est-ce|quels?|quelles?|quoi|combien|what|how|why|which)(?![\p{L}])/iu;
+  function questionsDe(texte2) {
+    return (texte2.match(/[^.!?…]+[.!?…]*/gu) ?? []).map((s) => s.trim()).filter((s) => compter(s) > 1 && (/\?/.test(s) || DEBUT.test(s))).map((s) => ({ texte: s, ouverte: OUVERTE.test(s) }));
+  }
+  function ecouter(t, roles, role2, a) {
+    const mots2 = { vendeur: 0, acheteur: 0 }, questions = [];
+    let longue = null, debutTour = 0, cumul = 0;
+    const fermer = (fin) => {
+      if (cumul > (longue?.mots ?? 0)) {
+        const debut = t.tours[debutTour - 1].temps;
+        longue = { tour: debutTour, mots: cumul, secondes: debut !== null && fin !== null && fin > debut ? fin - debut : null };
+      }
+      cumul = 0;
+    };
+    for (const x3 of t.tours) {
+      const r = roles[x3.qui];
+      if (!r) continue;
+      const n = compter(x3.texte);
+      mots2[r] += n;
+      if (r !== role2) {
+        fermer(x3.temps);
+        continue;
+      }
+      if (!cumul) debutTour = x3.n;
+      cumul += n;
+      for (const q of questionsDe(x3.texte)) questions.push({ tour: x3.n, ...q });
+    }
+    fermer(null);
+    const premier = a.rythmes[role2].premierTour, total = ROLES.reduce((s, r) => s + mots2[r], 0);
+    return { mots: mots2, part: total ? mots2[role2] / total : null, longue, questions, avant: questions.filter((q) => premier === null || q.tour < premier).length };
+  }
+
+  // src/grille.ts
+  var NOTES = { 2: "Réussi", 1: "En partie", 0: "À travailler" };
+  var NOMS = {
+    questions: "Questionner avant de céder",
+    ecoute: "Laisser parler l'autre",
+    position: "Annoncer une position claire",
+    contrepartie: "Échanger ce qui est cédé",
+    rythme: "Céder de moins en moins",
+    attente: "Attendre une réponse entre deux gestes",
+    clarte: "Parler en termes fermes",
+    suite: "Conclure par une suite précise"
+  };
+  var PAROLE = { bien: 0.57, trop: 0.65 };
+  var SUITE = /je vous envoie|vous recevrez|je vous rappelle|on se rappelle|on se revoit|rendez-vous|r[ée]capitul|je (?:le |la )?signe|signature|bon de commande|lundi|mardi|mercredi|jeudi|vendredi|demain|semaine prochaine|I(?:'|’)?ll send|follow up|call you|sign/i;
+  function criteres(a, e2, role2, t, perso = []) {
+    const b = a.bilans[role2], r = a.rythmes[role2], n = b.concessions, siens = a.lignes.filter((c2) => c2.ligne.partie === role2);
+    const c = (id, auto, constat, tours = []) => ({ id, nom: NOMS[id], auto, constat, tours: [...new Set(tours)].slice(0, 4), perso: false });
+    const avant = e2.questions.filter((q) => r.premierTour === null || q.tour < r.premierTour), offre = siens.find((x3) => x3.ligne.type === "offre");
+    const cedees = siens.filter((x3) => x3.compte), series = r.series, pire = series.some((s2) => s2.tendance === "en hausse") ? 0 : series.some((s2) => s2.tendance !== "en baisse") ? 1 : 2;
+    const fin = t.tours.slice(-Math.max(3, Math.ceil(t.tours.length / 5))).filter((x3) => SUITE.test(x3.texte));
+    const s = (k) => k > 1 ? "s" : "";
+    return [
+      c("questions", e2.avant > 1 ? 2 : e2.avant ? 1 : 0, `${e2.avant || "Aucune"} question${s(e2.avant)} ${n ? "avant la première concession" : "dans l'échange"}.`, avant.map((q) => q.tour)),
+      c("ecoute", e2.part === null ? null : e2.part <= PAROLE.bien ? 2 : e2.part <= PAROLE.trop ? 1 : 0, e2.part === null ? "Aucune parole attribuée." : `${Math.round(100 * e2.part)} % des mots.`, e2.longue ? [e2.longue.tour] : []),
+      c("position", offre ? 2 : null, offre ? "Position annoncée avec ses chiffres." : "Aucune offre au registre : à juger soi-même.", offre ? [offre.ligne.preuve.tour] : []),
+      c("contrepartie", n ? b.libres === 0 ? 2 : b.libres <= n / 2 ? 1 : 0 : null, n ? `${b.libres} concession${s(b.libres)} sur ${n} sans rien en retour.` : "Aucune concession.", cedees.filter((x3) => x3.libre).map((x3) => x3.ligne.preuve.tour)),
+      c("rythme", series.length ? pire : null, series.length ? series.map((x3) => `${x3.enjeu.libelle} : ${x3.tailles.map(nombre).join(", puis ")}`).join(". ") + "." : "Moins de deux gestes sur un même enjeu.", series.length ? cedees.filter((x3) => series.some((q) => q.enjeu === x3.enjeu)).map((x3) => x3.ligne.preuve.tour) : []),
+      c("attente", n > 1 ? r.suite <= 1 ? 2 : r.suite === 2 ? 1 : 0 : null, n > 1 ? r.suite > 1 ? `${r.suite} concessions de suite sans que l'autre bouge.` : "Chaque geste a suivi un mouvement de l'autre." : "Moins de deux concessions."),
+      c("clarte", n + b.ambigues ? b.ambigues === 0 ? 2 : b.ambigues <= n ? 1 : 0 : null, b.ambigues ? `${b.ambigues} promesse${s(b.ambigues)} à demi-mot.` : n ? "Aucune promesse à demi-mot." : "Rien n'a été promis.", siens.filter((x3) => x3.ligne.type === "concession" && !x3.ligne.ferme).map((x3) => x3.ligne.preuve.tour)),
+      c("suite", fin.length ? 2 : 0, fin.length ? "Une suite est annoncée en fin d'échange." : "Aucune suite repérée dans les dernières répliques.", fin.map((x3) => x3.n)),
+      ...perso.map((nom) => ({ id: `perso:${nom}`, nom, auto: null, constat: "Votre critère.", tours: [], perso: true }))
+    ];
+  }
+  var retenue = (c, a) => {
+    const n = a[c.id]?.note;
+    return n === void 0 ? c.auto : n;
+  };
+  function compte(l, a) {
+    const n = l.map((c) => retenue(c, a)), k = (v) => n.filter((x3) => x3 === v).length;
+    return { reussis: k(2), partiels: k(1), atravailler: k(0), notes: k(0) + k(1) + k(2) };
+  }
+  function lireAppreciations(v) {
+    if (typeof v !== "object" || v === null || Array.isArray(v)) return {};
+    return Object.fromEntries(Object.entries(v).slice(0, 60).flatMap(([k, x3]) => {
+      if (k === "__proto__" || typeof x3 !== "object" || x3 === null) return [];
+      const { note, mot } = x3, ok = note === null || note === 0 || note === 1 || note === 2;
+      return ok || typeof mot === "string" ? [[k.slice(0, 100), { ...ok ? { note } : {}, ...typeof mot === "string" && mot ? { mot: mot.slice(0, 500) } : {} }]] : [];
+    }));
+  }
+  var lireNoms = (v) => Array.isArray(v) ? [...new Set(v.filter((x3) => typeof x3 === "string" && !!x3.trim()).map((x3) => x3.trim().slice(0, 60)))].slice(0, 12) : [];
+
   // src/habitudes.ts
   var TOT = 0.25;
   var TITRES = {
@@ -1849,21 +1984,21 @@ ${c.engagements.map((e2) => `- ${e2.qui}${m.s} « ${e2.texte} »`).join("\n")}
     const prevue = titulaire(mandat) === partie ? mandat?.contreparties.find((x3) => id in x3.si && satisfait(x3.si[id], c.apres)) : void 0;
     if (mandat && prevue) {
       const obtenue = Object.entries(prevue.alors).every(([k, v]) => c.obtenu.some((o) => o.enjeu === k && satisfait(v, a.lignes.find((x3) => x3.ligne === o)?.apres ?? null)));
-      return { source: "mandat", texte: obtenue ? `Contrepartie exigée par le mandat, et obtenue : ${conditions(prevue.alors, mandat)}.` : `À ce niveau, le mandat exigeait en échange ${conditions(prevue.alors, mandat)}.` };
+      return { source: "mandat", quoi: conditions(prevue.alors, mandat).replace(/[«»]\s?|\s?»/g, "").trim(), texte: obtenue ? `Contrepartie exigée par le mandat, et obtenue : ${conditions(prevue.alors, mandat)}.` : `À ce niveau, le mandat exigeait en échange ${conditions(prevue.alors, mandat)}.` };
     }
     const position = positionDe(mandat, partie);
     if (mandat && position?.source === "declare") {
       const obtenus = new Set(a.lignes.filter((l) => l.ligne.partie !== partie && l.compte).map((l) => l.enjeu?.id));
       const lourd = Object.entries(position.poids).filter(([e3]) => e3 !== id && !obtenus.has(e3) && (position.utilites[e3]?.some(([, u]) => u !== utilite(position.utilites[e3], position.utilites[e3][0][0])) ?? false)).sort((x3, y) => y[1] - x3[1])[0];
       const e2 = mandat.enjeux.find((x3) => x3.id === lourd?.[0]);
-      if (e2) return { source: "mandat", texte: `Demander un mouvement sur « ${e2.libelle} », l'enjeu qui pesait le plus dans le mandat parmi ceux où rien n'a été obtenu.` };
+      if (e2) return { source: "mandat", quoi: `un geste de votre part sur « ${e2.libelle.toLowerCase()} »`, texte: `Demander un mouvement sur « ${e2.libelle} », l'enjeu qui pesait le plus dans le mandat parmi ceux où rien n'a été obtenu.` };
     }
     const bouges = new Set(a.lignes.filter((l) => l.ligne.partie !== partie && (l.compte || l.ligne.type === "contrepartie")).map((l) => l.enjeu?.famille));
     const usages = partie === "vendeur" ? USAGES_VENDEUR[c.enjeu?.famille ?? "autre"] ?? PAR_DEFAUT_VENDEUR : USAGES_ACHETEUR;
     const enPlus = c.obtenu.length > 0;
     const choix = usages.find(([f, u]) => !bouges.has(f) && !dejaDites.has(u)) ?? usages.find(([, u]) => !dejaDites.has(u)) ?? usages[0];
     dejaDites.add(choix[1]);
-    return { source: "usage", texte: `${enPlus ? "En plus de ce qui a été obtenu, demander" : "Demander"} ${choix[1]}.` };
+    return { source: "usage", quoi: choix[1], texte: `${enPlus ? "En plus de ce qui a été obtenu, demander" : "Demander"} ${choix[1]}.` };
   }
   var RESERVE = "Piste de travail : rien ne dit que l'autre partie aurait accepté.";
 
@@ -1881,10 +2016,14 @@ ${c.engagements.map((e2) => `- ${e2.qui}${m.s} « ${e2.texte} »`).join("\n")}
 :root{color-scheme:light}*{box-sizing:border-box}body{margin:0 auto;max-width:800px;padding:clamp(20px,5vw,56px);background:#fff;color:#111114;font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
 h1{font-size:34px;line-height:1.08;letter-spacing:-.03em;font-weight:640;margin:.2em 0 .5em;max-width:20ch;text-wrap:balance}h2{font-size:20px;letter-spacing:-.015em;margin:36px 0 12px}h3{font-size:16px;margin:0 0 2px}p{margin:0 0 8px}small,.g{color:#65656c}
 section{border-top:2px solid #e3371c;padding:12px 0 14px;break-inside:avoid}section.bon{border-color:#111114}blockquote{margin:6px 0;padding-left:14px;border-left:2px solid #e2e2e6}.essai{background:#f4f4f5;border-radius:10px;padding:10px 12px;margin-top:10px}
-.lignes div{border-bottom:1px solid #c9c9cf;height:34px}ul{padding-left:20px;margin:0}li{margin:6px 0}@media print{body{padding:0;font-size:13px}@page{margin:14mm}}</style></head><body>
+table{width:100%;border-collapse:collapse}td{border-top:1px solid #e2e2e6;padding:9px 12px 9px 0;vertical-align:top}td:last-child{text-align:right;white-space:nowrap;padding-right:0}.lignes div{border-bottom:1px solid #c9c9cf;height:34px}ul{padding-left:20px;margin:0}li{margin:6px 0}@media print{body{padding:0;font-size:13px}@page{margin:14mm}}</style></head><body>
 <p class="g">${x(o.titre)}, ${x(o.date)}. Côté ${role2}.</p><h1>${x(o.verdict)}</h1>
 ${bloc(h.filter((k) => k.bon), "Ce qui a marché")}${bloc(h.filter((k) => !k.bon), "Ce qui peut changer")}
-${a.moments[role2].length ? `<h2>Les moments qui ont coûté le plus</h2><ul>${a.moments[role2].map((c) => `<li><b>${euros(c.net)}</b>, tour ${c.ligne.preuve.tour}, ${x(c.enjeu.libelle.toLowerCase())}. ${x(proposerPiste(c, a, o.mandat, dites).texte)}</li>`).join("")}</ul><p class="g"><small>${RESERVE}</small></p>` : ""}
+${a.moments[role2].length ? `<h2>Les moments qui ont coûté le plus</h2><ul>${a.moments[role2].map((c) => `<li><b>${euros(c.net)}</b>, tour ${c.ligne.preuve.tour}, ${x(c.enjeu.libelle.toLowerCase())}. ${x(proposerPiste(c, a, o.mandat, dites).texte)}${o.reprises?.[c.ligne.id] ? `<br>Aujourd'hui, je dirais : <b>${x(o.reprises[c.ligne.id])}</b>` : ""}</li>`).join("")}</ul><p class="g"><small>${RESERVE}</small></p>` : ""}
+${o.grille ? `<h2>Grille de relecture</h2><table>${o.grille.criteres.map((c) => {
+      const n = retenue(c, o.grille.notes), mot = o.grille.notes[c.id]?.mot;
+      return `<tr><td>${x(c.nom)}<br><small>${x(c.constat)}${mot ? ` ${x(mot)}` : ""}</small></td><td><b>${n === null ? "Non noté" : NOTES[n]}</b></td></tr>`;
+    }).join("")}</table>` : ""}
 <h2>Une seule chose à changer la prochaine fois</h2><div class="lignes"><div></div><div></div></div>
 <p class="g" style="margin-top:28px"><small>Constats comptés dans la transcription, chacun avec sa citation. Ils décrivent un échange, pas une personne, et ne remplacent pas une évaluation. Le coût part de la position d'ouverture : ce n'est pas une perte de marge.</small></p>
 </body></html>
@@ -1962,7 +2101,7 @@ ${ligne}`;
     }
     return assembler(l);
   }
-  var NOMS = { de: /^(?:De|From|Von)\s*:\s*(.+)$/iu, a: /^(?:À|A|To)\s*:\s*(.+)$/iu, autre: /^(?:Envoyé|Sent|Date|Cc|Cci|Bcc|Objet|Subject|Répondre à|Reply-To|Importance|Pièces? jointes?|Attachments?)\s*:/iu };
+  var NOMS2 = { de: /^(?:De|From|Von)\s*:\s*(.+)$/iu, a: /^(?:À|A|To)\s*:\s*(.+)$/iu, autre: /^(?:Envoyé|Sent|Date|Cc|Cci|Bcc|Objet|Subject|Répondre à|Reply-To|Importance|Pièces? jointes?|Attachments?)\s*:/iu };
   var CITE = /^(?:(?:Le|On|El|Am)\s.*\d.*|.{2,80}<[^>]+@[^>]+>)\s*(?:a écrit|wrote|escribió)\s*:$/iu;
   var auteurCite = (x3) => nomDe(x3.replace(/\s*(?:a écrit|wrote|escribió)\s*:$/iu, "").replace(/^(?:Le|On|El|Am)\s.*?\d{1,2}[:h]\d{2}(?::\d{2})?(?:\s?[AP]M)?(?:\s\(?(?:UTC|GMT|CET|CEST)[^,\s]*\)?)?,?\s+/iu, "").replace(/^(?:Le|On)\s.*?\d{4},?\s+/iu, ""));
   var FORMULE = /^(?:(?:bien |très )?cordialement|bien à vous|bien à toi|sincères salutations|salutations|(?:kind |best |warm )?regards|sincerely|cheers|bonne (?:journée|soirée|réception))\b.{0,30}$/iu;
@@ -2001,7 +2140,7 @@ ${ligne}`;
     let trouves = 0;
     for (const brute of lignes) {
       const x3 = brute.replace(/^(?:>\s?)+/, "").trim();
-      const de = NOMS.de.exec(x3);
+      const de = NOMS2.de.exec(x3);
       if (CITE.test(x3)) {
         blocs.push({ qui: auteurCite(x3), a: null, corps: [] });
         trouves++;
@@ -2016,12 +2155,12 @@ ${ligne}`;
       }
       const b = blocs.at(-1);
       if (entete) {
-        const a = NOMS.a.exec(x3);
+        const a = NOMS2.a.exec(x3);
         if (a) {
           b.a = nomDe(a[1]);
           continue;
         }
-        if (NOMS.autre.test(x3) || !x3) {
+        if (NOMS2.autre.test(x3) || !x3) {
           if (!x3 && b.corps.length === 0) entete = false;
           continue;
         }
@@ -2195,7 +2334,7 @@ ${texte2}`;
   }
 
   // src/reperage.ts
-  var mots = (motif) => new RegExp(`(?<![\\p{L}])(?:${motif})(?![\\p{L}])`, "iu");
+  var mots = (motif2) => new RegExp(`(?<![\\p{L}])(?:${motif2})(?![\\p{L}])`, "iu");
   var FLOU = mots("devrait|devrions|pourrais|pourrait|pourrions|en principe|éventuellement|à voir|on verra|a priori|peut-être|je regarde avec");
   var ACCORD = mots("d'accord|ok|oui|ça me va|ça nous va|ça me convient|ça nous convient|pas de problème|aucun souci|sans problème|pas de souci|c'est faisable|entendu|c'est bon|on peut l'accepter|j'accepte|nous acceptons|vendu|marché conclu|adjugé|va pour|très bien|ça marche|banco|je prends|en principe");
   var REFUS = mots("non|impossible|je ne peux (?:pas|plus)|nous ne pouvons pas|on ne peut pas|pas possible|je refuse|trop (?:cher|long|court|bas|élevé|haut|tard)|je perds de l'argent|n'y arriverai pas|n'irai pas|je maintiens|nous maintenons|je reste à|nous restons à|n'est pas reconductible");
@@ -2206,7 +2345,7 @@ ${texte2}`;
   var RAPPORTE = mots("confrère|concurrents?|ailleurs|l'an dernier|l'année dernière|la dernière fois|c'était|vous (?:m'|nous )?aviez|dans votre message");
   var TARIF = mots("en plus|de plus|supplément|supplémentaires?|facturée?s?|vendue?s?|coûte|coûtent|il y en a pour|première année|en temps normal|normalement");
   var CONDITION = /(?:^|[^\p{L}])si vous\b/iu;
-  var SUITE = /^(?:bon,? |ok,? |très bien,? )?(?:alors|dans ce cas|là|du coup|pour un|pour une)(?!\p{L})/iu;
+  var SUITE2 = /^(?:bon,? |ok,? |très bien,? )?(?:alors|dans ce cas|là|du coup|pour un|pour une)(?!\p{L})/iu;
   var ENGAGEMENT = /(?:^|[^\p{L}])(?:je|nous|on) (?:vous |le |la |les |l')*(?:envoie|envoyons|adresse|adressons|signe|signerons|signerai|confirme|confirmons|rappelle|rappelons|retourne|retournons|renvoie|renvoyons|transmets|transmettons|bloque|bloquons|vire|fais (?:suivre|parvenir|le virement))(?!\p{L})|je m'y engage|nous nous y engageons/iu;
   var CHIFFRE = String.raw`(?:\d{1,3}(?:[ \u00a0\u202f.]\d{3})+(?!\d)|\d+)(?:,\d+)?(?:\s*(?:k€|k|mille|millions?)(?!\p{L}))?`;
   var EN_LETTRES = String.raw`(?:(?:un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize|vingt|trente|quarante|cinquante|soixante|quatre-vingts?|cent)(?:[- ](?:et[- ])?(?:un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|quinze))?)`;
@@ -2402,7 +2541,7 @@ ${texte2}`;
             if (geste) {
               x3.contre.push(geste.id);
               if (!geste.contre.length && geste.tour === tour.n - 1 && enAttente?.ligne !== geste) geste.contre.push(x3.id);
-            } else if (SUITE.test(p) || reponse?.proposition) {
+            } else if (SUITE2.test(p) || reponse?.proposition) {
               let y = lignes.findLast((z) => z.partie === eux && z.tour >= tour.n - 1 && (z.type === "contrepartie" || z.type === "concession"));
               if (!y && precedent) {
                 const pp = phrases(precedent).at(-1), tourEux = t.tours[rangTour - 1];
@@ -2839,7 +2978,74 @@ ${tours}
     return { texte: d.message?.content ?? "", secondes: (Date.now() - debut) / 1e3 };
   }
 
+  // src/reperes.ts
+  var SUJETS = [
+    ["Concurrence", ["concurrent*", "concurrence", "autre fournisseur", "autre prestataire", "autre devis", "autre offre", "autres offres", "mieux disant", "moins cher ailleurs", "ailleurs", "competitor*", "another supplier", "other offer*"]],
+    ["Budget", ["budget*", "enveloppe", "trop cher", "au-dessus de ce qu", "pas les moyens", "tresorerie", "expensive", "afford"]],
+    ["Décideur", ["mon directeur", "ma directrice", "la direction", "mon patron", "mon associe", "comite", "ma hierarchie", "en interne", "faire valider", "validation", "my manager", "my boss", "the board", "approval"]],
+    ["Urgence", ["urgent*", "urgence", "avant la fin", "d'ici", "au plus vite", "des que possible", "date limite", "dernier delai", "aujourd'hui", "ce soir", "deadline", "asap", "by the end of"]],
+    ["Contrat", ["contrat*", "clause*", "juridique", "avocat*", "resiliation", "resilier", "penalite*", "litige*", "conditions generales", "legal", "termination", "penalty"]],
+    ["Risque ou doute", ["inquiet*", "risque*", "crainte*", "peur", "pas convaincu*", "j'hesite", "un doute", "mauvaise experience", "worried", "concern*", "risk*"]]
+  ];
+  var plat = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").replace(/[’]/g, "'").toLowerCase();
+  var motif = (m) => {
+    const p = plat(m.trim()), etoile = p.endsWith("*");
+    return `${(etoile ? p.slice(0, -1) : p).replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+")}${etoile ? "" : "(?![\\p{L}\\p{N}])"}`;
+  };
+  function reperes(t, roles, perso = []) {
+    const l = [...SUJETS.map(([nom, mots2]) => ({ nom, mots: mots2, perso: false })), ...perso.map((m) => ({ nom: m, mots: [m], perso: true }))];
+    return l.map(({ nom, mots: mots2, perso: p }) => {
+      const re = new RegExp(`(?<![\\p{L}\\p{N}])(?:${mots2.map(motif).join("|")})`, "u"), tours = { vendeur: [], acheteur: [] };
+      for (const x3 of t.tours) {
+        const r = roles[x3.qui];
+        if (r && re.test(plat(x3.texte))) tours[r].push(x3.n);
+      }
+      return { nom, tours, perso: p };
+    }).filter((r) => r.perso || ROLES.some((x3) => r.tours[x3].length));
+  }
+
+  // src/reprise.ts
+  var CONDITION2 = /(?<![\p{L}])(?:si (?:vous|tu|on|nous|votre)|à condition|à une condition|en échange|en contrepartie|contre un|pourvu que|à partir du moment|sous réserve|if you|if we|provided|in exchange|in return|as long as)/iu;
+  var FAIBLES = ["malheureusement", "un petit effort", "un petit geste", "exceptionnellement", "normalement", "à peu près", "peut-être", "je vais voir", "éventuellement", "on doit pouvoir", "je suis désolé", "je suis désolée", "pour avancer", "pour vous faire plaisir", "unfortunately", "maybe", "i'm sorry", "just this once"];
+  var LONG = 45;
+  function relire(texte2, c) {
+    const t = texte2.trim().replace(/’/g, "'"), l = [], mots2 = t.split(/\s+/).filter(Boolean).length;
+    if (!t) return [];
+    const m = CONDITION2.exec(t), sens = typeof c.avant === "number" && typeof c.apres === "number" ? Math.sign(c.apres - c.avant) : 0;
+    l.push(m ? { ok: true, texte: `Une condition est posée : « ${m[0].toLowerCase()} ».` } : { ok: false, texte: "Aucune condition. Commencez par « si vous… » ou « à condition que… »." });
+    if (sens !== 0) {
+      const [de, a] = [c.avant, c.apres], plage = Math.abs(a - de), lus = nombresDans(t).filter((n2) => Math.abs(n2 - (de + a) / 2) <= plage * 2.5);
+      const n = lus.sort((p, q) => Math.abs(p - a) - Math.abs(q - a))[0], u = c.enjeu ? ` ${uniteLisible(c.enjeu.unite, 2)}` : "";
+      if (n === void 0) l.push({ ok: null, texte: `Aucun chiffre proche de ${nombre(a)}${u} : dites jusqu'où vous iriez, ou assumez de ne rien donner.` });
+      else {
+        const donne = (n - de) * sens, avant = plage;
+        l.push(donne <= 0 ? { ok: true, texte: `Vous restez à ${nombre(n)}${u} : rien n'est cédé.` } : donne < avant - 1e-9 ? { ok: true, texte: `Un geste plus petit : ${nombre(n)}${u} au lieu de ${nombre(a)}.` } : donne > avant + 1e-9 ? { ok: false, texte: `Vous cédez plus qu'à l'époque : ${nombre(n)}${u} au lieu de ${nombre(a)}.` } : { ok: null, texte: `Le même geste qu'à l'époque : ${nombre(n)}${u}. C'est la condition qui fait la différence.` });
+      }
+      if (m && n !== void 0) {
+        const i = t.replace(/[\s\u202f\u00a0]/g, " ").search(new RegExp(nombre(n).replace(/[\s\u202f\u00a0]/g, " ?").replace(",", "[,.]")));
+        if (i >= 0) l.push(i > m.index ? { ok: true, texte: "La condition vient avant le chiffre." } : { ok: false, texte: "Le chiffre vient avant la condition : inversez, sinon il n'entendra que le chiffre." });
+      }
+    }
+    const mous = FAIBLES.filter((f) => t.toLowerCase().includes(f));
+    l.push(mous.length ? { ok: false, texte: `Mot${mous.length > 1 ? "s" : ""} qui affaibli${mous.length > 1 ? "ssent" : "t"} : ${mous.map((f) => `« ${f} »`).join(", ")}.` } : { ok: true, texte: "Aucun mot qui s'excuse." });
+    l.push(mots2 <= LONG ? { ok: true, texte: `Court : ${mots2} mot${mots2 > 1 ? "s" : ""}.` } : { ok: false, texte: `${mots2} mots. Au-delà d'une ou deux phrases, on se met à négocier contre soi-même.` });
+    return l;
+  }
+  function formuler(c, p) {
+    const u = c.enjeu ? ` ${uniteLisible(c.enjeu.unite, 2)}` : "";
+    if (typeof c.avant !== "number" || typeof c.apres !== "number") return `J'entends votre demande. Je peux la regarder à une condition : ${p.quoi}. Est-ce possible de votre côté ?`;
+    const demi = (c.avant + c.apres) / 2, entier = Number.isInteger(c.avant) && Number.isInteger(c.apres);
+    const v = entier ? c.apres < c.avant ? Math.ceil(demi) : Math.floor(demi) : Number(demi.toFixed(2));
+    return `J'ai besoin d'une chose : ${p.quoi}. Dans ce cas, je peux aller à ${nombre(v === c.avant ? c.apres : v)}${u}. Est-ce possible de votre côté ?`;
+  }
+
   // src/session.ts
+  var RELECTURE_VIDE = () => ({ notes: {}, criteres: [], mots: [], reprises: {} });
+  var notesDe = (r, role2) => Object.fromEntries(Object.entries(r?.notes ?? {}).filter(([k]) => k.startsWith(`${role2}:`)).map(([k, v]) => [k.slice(role2.length + 1), v]));
+  function lireRelecture(v) {
+    const o = typeof v === "object" && v !== null ? v : {}, rep = typeof o["reprises"] === "object" && o["reprises"] !== null ? Object.entries(o["reprises"]) : [];
+    return { notes: lireAppreciations(o["notes"]), criteres: lireNoms(o["criteres"]), mots: lireNoms(o["mots"]), reprises: Object.fromEntries(rep.slice(0, 200).filter((x3) => x3[0] !== "__proto__" && typeof x3[1] === "string").map(([k, t]) => [k, t.slice(0, 1e3)])) };
+  }
   var estSession = (v) => typeof v === "object" && v !== null && v.schema === "debrief/1";
   function rouvrir(s) {
     if (!Array.isArray(s.transcription?.tours) || !Array.isArray(s.registre?.lignes) || !Array.isArray(s.registre?.enjeux)) throw new Error("Fichier d'analyse abîmé.");
@@ -2853,6 +3059,7 @@ ${tours}
     const enjeux = s.registre.enjeux.map((e2) => ({ ...e2, facteurs: e2.facteurs.filter((f) => exacte(f.preuve)) }));
     if (typeof s.titre !== "string") s.titre = "Négociation";
     if (s.date !== void 0 && !/^\d{4}-\d{2}-\d{2}$/.test(String(s.date))) delete s.date;
+    if (s.relecture !== void 0) s.relecture = lireRelecture(s.relecture);
     return { ...s, registre: { ...s.registre, enjeux, lignes, rejets } };
   }
 
@@ -2923,7 +3130,7 @@ ${tours}
       const citation = chaine(l["citation"]);
       const enjeu = enjeux.find((x3) => x3.id === chaine(l["enjeu"])) ?? null;
       const intitule = `${type || nom}${enjeu ? ` · ${enjeu.libelle}` : ""}`;
-      const rejeter = (code, motif) => rejets.push({ code, objet: intitule, citation, motif });
+      const rejeter = (code, motif2) => rejets.push({ code, objet: intitule, citation, motif: motif2 });
       if (!TYPES_LIGNE.includes(type) || !partie) {
         rejeter("forme_invalide", "Type de ligne ou partie inconnus.");
         return;
@@ -3042,6 +3249,7 @@ ${tours}
     d.setAttribute("aria-labelledby", "aide-titre");
     d.innerHTML = `<div class="aide-tete"><h2 id="aide-titre" tabindex="-1">Affichage et aide</h2><button type="button" data-fermer-aide>Fermer</button></div>
     <div class="aide-corps">
+    <button type="button" class="bouton-chercher" data-palette>Chercher une action</button>
     <form class="reglages">${REGLAGES.map(([k, nom, l]) => `<fieldset><legend>${nom}</legend><div>${l.map(([v, t]) => `<label><input type="radio" name="${k}" value="${v}"><span>${t}</span></label>`).join("")}</div></fieldset>`).join("")}</form>
     <h3>Comment ça marche</h3><ol class="aide-etapes">${a.etapes.map(([t, s]) => `<li><b>${x2(t)}.</b> ${x2(s)}</li>`).join("")}</ol>
     <h3>Les mots utiles</h3><dl class="aide-mots">${Object.entries(a.mots).map(([t, s]) => `<div><dt>${x2(t.charAt(0).toUpperCase() + t.slice(1))}</dt><dd>${x2(s)}</dd></div>`).join("")}</dl>
@@ -3184,9 +3392,9 @@ ${tours}
     const basPile = hautPile + hauteur;
     const pistes = ROLES.map((r, i) => {
       const ligneY = basPile + ((hauteur ? 44 : 18) + i * 50) * k;
-      const reperes = a.lignes.filter((c) => c.ligne.partie === r);
+      const reperes2 = a.lignes.filter((c) => c.ligne.partie === r);
       const parTour = /* @__PURE__ */ new Map();
-      return `<text x="0" y="${ligneY - 15 * k}" class="nom">${r === "vendeur" ? "Vendeur" : "Acheteur"}</text><line x1="0" x2="${droite}" y1="${ligneY}" y2="${ligneY}" class="fil"/>` + reperes.map((c) => {
+      return `<text x="0" y="${ligneY - 15 * k}" class="nom">${r === "vendeur" ? "Vendeur" : "Acheteur"}</text><line x1="0" x2="${droite}" y1="${ligneY}" y2="${ligneY}" class="fil"/>` + reperes2.map((c) => {
         const rang = parTour.get(c.ligne.preuve.tour) ?? 0;
         parTour.set(c.ligne.preuve.tour, rang + 1);
         const texte2 = `${c.ligne.type}${c.ligne.ferme ? "" : " ambiguë"}, tour ${c.ligne.preuve.tour}${c.enjeu ? `, ${c.enjeu.libelle}` : ""}${c.apres !== null ? `, ${valeurLisible(c.apres, c.enjeu)}` : ""}`;
@@ -3208,6 +3416,104 @@ ${tours}
     return `<div class="defile" role="region" aria-label="Frise en tableau" tabindex="0"><table><thead><tr><th scope="col">Tour</th><th scope="col">Qui</th><th scope="col">Mouvement</th><th scope="col">Enjeu</th><th scope="col">Coût</th></tr></thead><tbody>${a.lignes.map((c) => `<tr><td>${c.ligne.preuve.tour}</td><td>${c.ligne.partie === "vendeur" ? "Vendeur" : "Acheteur"}</td><td><button class="lien" data-aller="${e(c.ligne.id)}">${nom(c)}</button></td><td>${e(c.enjeu?.libelle ?? "—")}${c.apres !== null ? ` : ${e(valeurLisible(c.apres, c.enjeu))}` : ""}</td><td>${c.ligne.type !== "concession" ? "" : c.cout === null ? "Non chiffrable" : `${euros(c.cout)}${c.libre ? ", sans contrepartie" : c.compte ? ", en échange" : ""}`}</td></tr>`).join("")}</tbody></table></div>`;
   }
 
+  // src/ui/palette.ts
+  var MAX = 40;
+  var plat2 = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+  function filtrer(l, saisie) {
+    const mots2 = plat2(saisie).split(/\s+/).filter(Boolean);
+    if (!mots2.length) return l.slice(0, MAX);
+    return l.map((c, i) => {
+      const nom = plat2(c.nom), tout = `${nom} ${plat2(c.groupe ?? "")} ${plat2(c.mots ?? "")}`;
+      if (!mots2.every((m) => tout.includes(m))) return null;
+      const debut = mots2.filter((m) => nom.startsWith(m)).length * 3 + mots2.filter((m) => nom.includes(` ${m}`)).length * 2 + mots2.filter((m) => nom.includes(m)).length;
+      return { c, i, debut };
+    }).filter((x3) => x3 !== null).sort((a, b) => b.debut - a.debut || a.i - b.i).slice(0, MAX).map((x3) => x3.c);
+  }
+  function installerPalette(commandes) {
+    const mac = /Mac|iPhone|iPad/.test(navigator.userAgent), d = document.createElement("dialog");
+    d.id = "palette";
+    d.setAttribute("aria-label", "Chercher une action");
+    d.innerHTML = `<div class="palette-tete"><input id="palette-saisie" type="text" role="combobox" aria-expanded="true" aria-controls="palette-liste" aria-autocomplete="list" aria-label="Chercher une action" placeholder="Que voulez-vous faire ?" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go"><button type="button" data-fermer-palette>Fermer</button></div><ul id="palette-liste" role="listbox" aria-label="Actions"></ul><p id="palette-vide" role="status"></p>`;
+    document.body.append(d);
+    const z = d.querySelector("input"), ul = d.querySelector("ul"), vide = d.querySelector("p");
+    for (const k of document.querySelectorAll("[data-palette] kbd")) k.textContent = mac ? "⌘K" : "Ctrl K";
+    let toutes = [], l = [], i = 0;
+    const marquer = (n, defiler = true) => {
+      i = n;
+      [...ul.querySelectorAll("[role=option]")].forEach((li, k) => {
+        li.setAttribute("aria-selected", String(k === n));
+        if (k === n && defiler) li.scrollIntoView({ block: "nearest" });
+      });
+      if (l.length) z.setAttribute("aria-activedescendant", `palette-${n}`);
+      else z.removeAttribute("aria-activedescendant");
+    };
+    const rendre = () => {
+      l = filtrer(toutes, z.value);
+      ul.replaceChildren(...l.map((c, k) => {
+        const li = document.createElement("li"), nom = document.createElement("span");
+        li.id = `palette-${k}`;
+        li.setAttribute("role", "option");
+        nom.textContent = c.nom;
+        li.append(nom);
+        if (c.groupe || c.note) {
+          const s = document.createElement("small");
+          s.textContent = c.note ?? c.groupe;
+          li.append(s);
+        }
+        li.onclick = () => choisir(k);
+        li.onpointermove = () => {
+          if (i !== k) marquer(k, false);
+        };
+        return li;
+      }));
+      vide.textContent = l.length ? "" : "Rien ne correspond. Essayez un autre mot.";
+      marquer(0);
+    };
+    const choisir = (k) => {
+      const c = l[k];
+      if (!c) return;
+      d.close();
+      c.faire();
+    };
+    const ouvrir2 = () => {
+      if (!d.isConnected) return;
+      if (d.open) {
+        d.close();
+        return;
+      }
+      toutes = commandes();
+      z.value = "";
+      rendre();
+      d.showModal();
+      z.focus();
+    };
+    z.addEventListener("input", rendre);
+    z.addEventListener("keydown", (e2) => {
+      const n = l.length;
+      if (e2.key === "ArrowDown" || e2.key === "ArrowUp") {
+        e2.preventDefault();
+        if (n) marquer((i + (e2.key === "ArrowDown" ? 1 : n - 1)) % n);
+      } else if (e2.key === "Enter") {
+        e2.preventDefault();
+        choisir(i);
+      }
+    });
+    document.addEventListener("keydown", (e2) => {
+      if (e2.key.toLowerCase() !== "k" || !(e2.metaKey || e2.ctrlKey) || e2.altKey || e2.shiftKey) return;
+      const autre2 = document.querySelector("dialog[open]");
+      if (autre2 && autre2 !== d) return;
+      e2.preventDefault();
+      ouvrir2();
+    });
+    document.addEventListener("click", (e2) => {
+      const c = e2.target;
+      if (c.closest("[data-palette]")) {
+        document.querySelector("#aide-affichage")?.close();
+        ouvrir2();
+      } else if (c === d || c.closest("[data-fermer-palette]")) d.close();
+    });
+  }
+
   // src/ui/app.ts
   var EXEMPLES = [
     { nom: "Licences logicielles", accroche: "Deux baisses de prix et une formation offerte, puis un paiement d'avance.", cas: licences_default, mandat: mandat_licences_default },
@@ -3223,6 +3529,7 @@ ${tours}
       ["Servez-vous-en", "Message de récapitulation, fiche de progression, préparation de la prochaine négociation."]
     ],
     mots: {
+      critère: "Un geste de méthode qu'on peut observer dans l'échange. La note proposée se change toujours.",
       concession: "Vous reculez par rapport à votre position précédente : un prix baissé, un délai accordé, un service offert.",
       contrepartie: "Ce que l'autre donne en échange de votre concession : un engagement plus long, un volume, un paiement plus rapide. Sans elle, vous avez cédé pour rien.",
       "non chiffrable": "Il manque une donnée pour calculer un coût en euros. L'outil ne l'estime jamais : il vous la demande.",
@@ -3231,9 +3538,12 @@ ${tours}
       réserve: "Votre limite. En dessous de cette valeur, ne pas signer vaut mieux que signer.",
       points: "La valeur d'un accord pour vous, de 0 à 100, calculée d'après les priorités de votre mandat."
     },
-    clavier: [["Flèches gauche et droite", "Changer d'onglet, quand le focus est sur un onglet"], ["Cmd ou Ctrl + Z", "Annuler la dernière correction"], ["Échap", "Fermer une définition ou l'aide"]]
+    clavier: [["Cmd ou Ctrl + K", "Chercher une action, ou un passage de l'échange"], ["Flèches gauche et droite", "Changer d'onglet, quand le focus est sur un onglet"], ["Cmd ou Ctrl + Z", "Annuler la dernière correction"], ["Échap", "Fermer une définition ou l'aide"]]
   };
   var etat = depuisCas(EXEMPLES[0]);
+  var equipe = { criteres: [], mots: [] };
+  var relecture = () => etat.relecture ??= { ...RELECTURE_VIDE(), ...structuredClone(equipe) };
+  var rejoues = /* @__PURE__ */ new Set();
   var camp = "vendeur";
   var langue = "fr";
   var aujourdhui = () => {
@@ -3245,7 +3555,7 @@ ${tours}
   var rejetsOuverts = false;
   var ouvertes = /* @__PURE__ */ new Set();
   var aGarder = false;
-  var VUES = ["resultat", "registre", "message", "suite"];
+  var VUES = ["resultat", "registre", "methode", "message", "suite"];
   var vue = "resultat";
   var accueil = () => !$("#accueil").hidden;
   function montrerEcran(analyseVisible) {
@@ -3291,6 +3601,8 @@ ${tours}
     historique = [];
     rejetsOuverts = nouveau.registre.rejets.length > 0;
     ouvertes = /* @__PURE__ */ new Set();
+    rejoues = /* @__PURE__ */ new Set();
+    if (nouveau.relecture) equipe = structuredClone({ criteres: nouveau.relecture.criteres, mots: nouveau.relecture.mots });
     aGarder = !nouveau.exemple;
     demarre = true;
     if (!etat.registre.lignes.some((l) => l.partie === camp && l.type === "concession") && etat.registre.lignes.some((l) => l.type === "concession")) camp = camp === "vendeur" ? "acheteur" : "vendeur";
@@ -3336,6 +3648,7 @@ ${tours}
     $("#faits").innerHTML = faits();
     tracer();
     afficherMoments();
+    afficherMethode();
     afficherAutopsie();
     afficherControle();
     $("#registre").innerHTML = analyse.lignes.map(entree).join("") || `<p class="vide">Le registre est vide. Touchez + en face d'une réplique de la transcription pour créer la première ligne.</p>`;
@@ -3411,8 +3724,55 @@ ${tours}
       <p>${c.libre ? "Rien obtenu en échange." : `Obtenu : ${e(c.obtenu.map(resume).join(", "))}.${echange(c)}`}</p>
       <p class="piste">${e(p.texte)}<small>${RESERVE}</small></p>
       <button class="lien" data-aller="${e(c.ligne.id)}" aria-label="Voir dans le registre, tour ${c.ligne.preuve.tour}">Voir dans le registre</button>
+      ${reprise(c, p)}
     </article>`;
     }).join("") || `<p class="aide">Aucune concession chiffrable : complétez les données manquantes dans le registre.</p>`;
+  }
+  function reprise(c, p) {
+    const id = e(c.ligne.id), n = c.ligne.preuve.tour, texte2 = etat.relecture?.reprises[c.ligne.id] ?? "";
+    let avant = n - 1;
+    while (avant > 0 && etat.roles[etat.t.tours[avant - 1].qui] === c.ligne.partie) avant--;
+    const autre2 = etat.t.tours[avant - 1];
+    return `<details class="rejouer" id="rejouer-${id}" data-rejouer="${id}"${rejoues.has(c.ligne.id) ? " open" : ""}><summary>${texte2 ? "Votre nouvelle réponse" : "Rejouer ce moment"}<span class="vu">, tour ${n}</span></summary>
+    ${autre2 ? `<p class="dit"><small>${e(autre2.qui)} vient de dire</small>${e(autre2.texte)}</p>` : ""}
+    <label for="reprise-${id}">Que répondriez-vous aujourd'hui ?</label><textarea id="reprise-${id}" rows="3" maxlength="1000">${e(texte2)}</textarea>
+    <div role="status"><ul class="controles" id="controles-${id}">${controles(c, texte2)}</ul></div>
+    <details class="exemple"><summary>Voir une formulation possible</summary><p>${e(formuler(c, p))}</p></details></details>`;
+  }
+  var controles = (c, texte2) => relire(texte2, c).map((k) => `<li class="${k.ok === null ? "neutre" : k.ok ? "ok" : "non"}">${e(k.texte)}</li>`).join("");
+  var lienTour = (n) => `<button class="lien" data-tour="${n}"><span class="vu">Voir le </span>tour ${n}</button>`;
+  var listeCriteres = (role2) => criteres(analyse, ecouter(etat.t, etat.roles, role2, analyse), role2, etat.t, etat.relecture?.criteres ?? equipe.criteres);
+  function afficherMethode() {
+    const x3 = ecouter(etat.t, etat.roles, camp, analyse), part = x3.part === null ? null : Math.round(100 * x3.part), ouvertes_ = x3.questions.filter((q) => q.ouverte).length;
+    $("#titre-parole").textContent = part === null ? "Temps de parole" : `Côté ${camp}, ${part} % des mots`;
+    const f = [
+      ["Questions posées", x3.questions.length ? `${x3.questions.length}, ${ouvertes_ ? `dont ${ouvertes_} ouverte${ouvertes_ > 1 ? "s" : ""}` : `aucune ouverte`}` : "Aucune"],
+      [analyse.bilans[camp].concessions ? "Avant la première concession" : "Sans rien céder", pluriel(x3.avant, "question")],
+      ...x3.longue ? [["Plus longue prise de parole", `${pluriel(x3.longue.mots, "mot")}${x3.longue.secondes ? `, environ ${Math.round(x3.longue.secondes)} s` : ""}`]] : []
+    ];
+    $("#parole").innerHTML = `${part === null ? "" : `<div class="barre-parole" role="img" aria-label="${part} % des mots côté ${camp}, ${100 - part} % en face"><i style="width:${part}%"></i></div>`}
+    <dl class="faits">${f.map(([t, d]) => `<div><dt>${e(t)}</dt><dd>${e(d)}</dd></div>`).join("")}</dl>
+    ${x3.questions.length ? `<details id="bloc-questions"${document.querySelector("#bloc-questions")?.open ? " open" : ""}><summary>Voir les questions</summary><ul class="liste-questions">${x3.questions.map((q) => `<li>${lienTour(q.tour)} ${e(q.texte)}${q.ouverte ? " <small>ouverte</small>" : ""}</li>`).join("")}</ul></details>` : ""}
+    <p class="aide">Pour situer : Gong, éditeur d'analyse d'appels, a mesuré en 2025 que le vendeur parlait 57 % du temps dans les ventes gagnées et 62 % dans les ventes perdues. L'écart est mince : un repère, pas une norme.</p>`;
+    const l = listeCriteres(camp), a = notesDe(etat.relecture, camp), k = compte(l, a);
+    $("#titre-grille").textContent = `Grille : ${[k.reussis ? `${pluriel(k.reussis, "réussi")}` : "", k.partiels ? `${k.partiels} en partie` : "", k.atravailler ? `${k.atravailler} à travailler` : ""].filter(Boolean).join(", ") || "rien à noter"}`;
+    $("#grille").innerHTML = l.map((c, i) => {
+      const n = retenue(c, a), x4 = a[c.id], change = x4?.note !== void 0 && x4.note !== c.auto;
+      return `<li data-critere="${e(c.id)}"><div class="critere"><h3 id="critere-${i}">${e(c.nom)}</h3><p>${e(c.constat)} ${c.tours.map(lienTour).join(" ")}</p></div>
+      <div class="segments" role="group" aria-labelledby="critere-${i}">${[2, 1, 0].map((v) => `<button id="note-${i}-${v}" data-note="${v}" aria-pressed="${n === v}">${NOTES[v]}</button>`).join("")}</div>
+      <details class="mot-critere"${x4?.mot ? " open" : ""}><summary>${x4?.mot ? "Commentaire" : "Commenter"}<span class="vu">, ${e(c.nom)}</span></summary><input id="mot-${i}" data-mot-critere aria-label="Commentaire, ${e(c.nom)}" maxlength="500" autocomplete="off" enterkeyhint="done" value="${e(x4?.mot ?? "")}"></details>
+      ${change && !c.perso ? `<button id="rendre-${i}" class="lien" data-note="auto">Reprendre la proposition${c.auto === null ? "" : ` : ${NOTES[c.auto].toLowerCase()}`}</button>` : n === null && !c.perso ? `<small class="aide">Rien à juger d'après l'outil.</small>` : ""}${c.perso ? `<button id="oter-${i}" class="lien" data-oter-critere>Retirer ce critère</button>` : ""}</li>`;
+    }).join("");
+    const s = reperes(etat.t, etat.roles, etat.relecture?.mots ?? equipe.mots);
+    $("#sujets").innerHTML = s.map((r) => `<div class="sujet"><b>${e(r.nom)}</b>${ROLES.map((q) => `<p><small>${q === "vendeur" ? "Vendeur" : "Acheteur"}</small>${r.tours[q].length ? `${r.tours[q].slice(0, 6).map(lienTour).join(" ")}${r.tours[q].length > 6 ? ` et ${r.tours[q].length - 6} autres` : ""}` : "jamais"}</p>`).join("")}${r.perso ? `<button class="lien" data-oter-mot="${e(r.nom)}">Ne plus suivre<span class="vu"> ${e(r.nom)}</span></button>` : ""}</div>`).join("") || `<p class="aide">Aucun des sujets suivis n'apparaît dans cet échange.</p>`;
+  }
+  function noter(id, f) {
+    const r = relecture(), cle2 = `${camp}:${id}`, x3 = { ...r.notes[cle2] };
+    f(x3);
+    if (x3.note === void 0 && !x3.mot) delete r.notes[cle2];
+    else r.notes[cle2] = x3;
+    aGarder ||= !etat.exemple;
+    afficher();
   }
   var pts = (n) => nombre(Math.round(n * 10) / 10);
   function echange(c) {
@@ -3796,7 +4156,7 @@ ${tours}
       }
       if (estSession(v)) {
         const s = rouvrir(v);
-        ouvrir({ titre: s.titre, date: s.date ?? "", provenance: "Analyse rouverte, citations revérifiées.", t: s.transcription, roles: s.roles, registre: s.registre, mandat: s.mandat, accord: s.accord, exemple: null });
+        ouvrir({ titre: s.titre, date: s.date ?? "", provenance: "Analyse rouverte, citations revérifiées.", t: s.transcription, roles: s.roles, registre: s.registre, mandat: s.mandat, accord: s.accord, exemple: null, ...s.relecture ? { relecture: s.relecture } : {} });
       } else if (estNego(v)) chargerNego(v);
       else throw new Error("Fichier non reconnu. Attendu : nego/1 ou une analyse DÉBRIEF.");
     } catch (x3) {
@@ -3851,7 +4211,25 @@ ${tours}
     if (!z) return;
     const d = z.dataset;
     const id = z.closest("[data-ligne]")?.dataset["ligne"];
-    if ("accueil" in d) {
+    const critere = z.closest("[data-critere]")?.dataset["critere"];
+    if (critere && d["note"]) noter(critere, (x3) => {
+      if (d["note"] === "auto") delete x3.note;
+      else x3.note = z.getAttribute("aria-pressed") === "true" ? null : Number(d["note"]);
+    });
+    else if (critere && "oterCritere" in d) {
+      const r = relecture(), nom = critere.slice(6);
+      r.criteres = r.criteres.filter((x3) => x3 !== nom);
+      for (const c of ROLES) delete r.notes[`${c}:${critere}`];
+      equipe.criteres = [...r.criteres];
+      afficher();
+      $("#ajout-critere").focus();
+    } else if (d["oterMot"]) {
+      const r = relecture();
+      r.mots = r.mots.filter((x3) => x3 !== d["oterMot"]);
+      equipe.mots = [...r.mots];
+      afficher();
+      $("#ajout-mot").focus();
+    } else if ("accueil" in d) {
       ev.preventDefault();
       allerAccueil();
     } else if (d["vue"]) montrerVue(d["vue"]);
@@ -3931,7 +4309,11 @@ ${tours}
   document.addEventListener("change", (ev) => {
     const z = ev.target;
     const id = z.closest("[data-ligne]")?.dataset["ligne"];
-    if (id && z.dataset["champ"]) modifier(id, z.dataset["champ"], z.value);
+    if ("motCritere" in z.dataset) noter(z.closest("[data-critere]").dataset["critere"], (x3) => {
+      if (z.value.trim()) x3.mot = z.value.trim();
+      else delete x3.mot;
+    });
+    else if (id && z.dataset["champ"]) modifier(id, z.dataset["champ"], z.value);
     else if (id && z.dataset["manque"]) completer(id, Number(z.dataset["manque"]), z.value);
     else if (z.dataset["e"]) modifierEnjeu(z);
     else if (z.dataset["qui"] && brouillon) {
@@ -3960,6 +4342,39 @@ ${tours}
       ev.preventDefault();
       annuler();
     }
+  });
+  document.addEventListener("submit", (ev) => {
+    const z = ev.target, quoi = z.dataset["ajout"];
+    if (!quoi) return;
+    ev.preventDefault();
+    const champ = z.querySelector("input"), v = champ.value.trim(), r = relecture();
+    if (!v) return;
+    if (r[quoi].length >= 12) {
+      annoncer("Douze ajouts au plus : retirez-en un d'abord.");
+      return;
+    }
+    if (!r[quoi].some((x3) => x3.toLowerCase() === v.toLowerCase())) r[quoi].push(v);
+    equipe[quoi] = [...r[quoi]];
+    champ.value = "";
+    aGarder ||= !etat.exemple;
+    afficher();
+    annoncer(quoi === "criteres" ? `Critère ajouté : ${v}.` : `« ${v} » est suivi.`);
+  });
+  $("#moments").addEventListener("toggle", (ev) => {
+    const z = ev.target, id = z.dataset["rejouer"];
+    if (id) {
+      if (z.open) rejoues.add(id);
+      else rejoues.delete(id);
+    }
+  }, true);
+  $("#moments").addEventListener("input", (ev) => {
+    const z = ev.target, id = z.closest("[data-rejouer]")?.dataset["rejouer"], c = analyse.lignes.find((x3) => x3.ligne.id === id);
+    if (!id || !c) return;
+    const r = relecture();
+    if (z.value.trim()) r.reprises[id] = z.value;
+    else delete r.reprises[id];
+    aGarder ||= !etat.exemple;
+    document.getElementById(`controles-${id}`).innerHTML = controles(c, z.value);
   });
   document.addEventListener("selectionchange", lireSelection);
   $("#citer").addEventListener("pointerdown", (ev) => {
@@ -4045,11 +4460,11 @@ ${tours}
   async function exporter(quoi) {
     try {
       if (quoi === "md") annoncer(await copier(enMarkdown(etat.registre, etat.t, etat.mandat, etat.accord)) ? "Registre copié en Markdown." : "Copie refusée par le navigateur.");
-      else if (quoi === "fiche") await enregistrer(`${nomFichier()}-progression.html`, pageProgression({ titre: etat.titre, date: etat.date ? (/* @__PURE__ */ new Date(`${etat.date}T12:00`)).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) : "sans date", verdict: verdict(), a: analyse, t: etat.t, mandat: etat.mandat, role: camp }), "text/html");
+      else if (quoi === "fiche") await enregistrer(`${nomFichier()}-progression.html`, pageProgression({ titre: etat.titre, date: etat.date ? (/* @__PURE__ */ new Date(`${etat.date}T12:00`)).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) : "sans date", verdict: verdict(), a: analyse, t: etat.t, mandat: etat.mandat, role: camp, grille: { criteres: listeCriteres(camp), notes: notesDe(etat.relecture, camp) }, reprises: etat.relecture?.reprises ?? {} }), "text/html");
       else if (quoi === "csv") await enregistrer(`${nomFichier()}-registre.csv`, registreCsv(analyse, etat.t), "text/csv");
       else if (quoi === "nego") await enregistrer("debrief-nego1.json", JSON.stringify(exporterNego(etat.registre, etat.t, etat.mandat), null, 2), "application/json");
       else {
-        const s = { schema: "debrief/1", titre: etat.titre, ...etat.date ? { date: etat.date } : {}, transcription: etat.t, roles: etat.roles, registre: etat.registre, mandat: etat.mandat, accord: etat.accord };
+        const s = { schema: "debrief/1", titre: etat.titre, ...etat.date ? { date: etat.date } : {}, transcription: etat.t, roles: etat.roles, registre: etat.registre, mandat: etat.mandat, accord: etat.accord, ...etat.relecture ? { relecture: etat.relecture } : {} };
         await enregistrer(`analyse-debrief-${nomFichier()}.json`, JSON.stringify(s, null, 2), "application/json");
         aGarder = false;
         annoncer("Analyse enregistrée. Rouvrez ce fichier ici ou dans le suivi.");
@@ -4068,6 +4483,43 @@ ${tours}
   });
   $("#exemples").innerHTML = EXEMPLES.map((x3) => `<button data-exemple="${x3.cas.id}"><b>${x3.nom}</b><span>${x3.accroche}</span></button>`).join("");
   installerAide(AIDE);
+  installerPalette(() => {
+    const aller = (nom, v, mots2 = "") => ({ nom, mots: mots2, groupe: "Aller à", faire: () => {
+      montrerEcran(true);
+      montrerVue(v);
+      window.scrollTo({ top: 0 });
+      $(`#onglet-${v}`).focus({ preventScroll: true });
+    } });
+    const ici = !accueil();
+    return [
+      ...ici ? [
+        aller("Résultat", "resultat", "verdict frise coûteux rejouer"),
+        aller("Registre", "registre", "corriger lignes"),
+        aller("Méthode", "methode", "grille critères parole questions sujets"),
+        aller("Message à l'autre partie", "message", "compte rendu récapitulatif"),
+        aller("Enregistrer, préparer la suite", "suite", "export pareto"),
+        { nom: `Voir le côté ${camp === "vendeur" ? "acheteur" : "vendeur"}`, mots: "camp", faire: () => {
+          camp = camp === "vendeur" ? "acheteur" : "vendeur";
+          afficher();
+        } },
+        { nom: "Copier le message", mots: "compte rendu", faire: () => $("#copier-cr").click() },
+        { nom: "Enregistrer l'analyse", mots: "fichier sauvegarder", faire: () => void exporter("session") },
+        { nom: "Fiche de progression", mots: "imprimer coaching", faire: () => void exporter("fiche") },
+        { nom: "Tableau Excel du registre", mots: "csv", faire: () => void exporter("csv") },
+        { nom: "Préparer la prochaine négociation", mots: "pareto", faire: () => $("#suivante").click() },
+        { nom: "Annuler la dernière correction", faire: annuler },
+        { nom: "Nouvelle analyse", faire: allerAccueil }
+      ] : [{ nom: "Ouvrir un fichier", mots: "importer transcription", faire: () => $("#ouvrir").click() }, ...demarre ? [{ nom: "Revenir à l'analyse en cours", faire: () => $("#revenir").click() }] : []],
+      { nom: "Suivi de plusieurs négociations", mots: "équipe tableau", groupe: "Aller à", faire: () => {
+        location.href = "suivi.html";
+      } },
+      ...EXEMPLES.map((x3) => ({ nom: x3.nom, groupe: "Exemples", faire: () => {
+        camp = "vendeur";
+        ouvrir(depuisCas(x3));
+      } })),
+      ...ici ? etat.t.tours.map((t) => ({ nom: t.texte.length > 90 ? `${t.texte.slice(0, 88)}…` : t.texte, mots: t.texte, groupe: "Échange", note: `${t.qui}, tour ${t.n}`, faire: () => viser(`tour-${t.n}`) })) : []
+    ];
+  });
   montrerCote("registre");
   montrerVue("resultat");
   observateur.observe($("#frise"));

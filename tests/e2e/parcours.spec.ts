@@ -215,3 +215,60 @@ test("en ligne : reçoit une négociation du copilote, avec son mandat, une seul
   await page.waitForURL("https://skysaks.github.io/Pareto/");
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem("passage/1")!).pour)).toBe("pareto");
 });
+
+test("méthode : grille corrigée, critère et mot ajoutés, moment rejoué, tout revient du fichier et va dans le suivi", async ({ page }) => {
+  await aller(page);
+  await onglet(page, "methode");
+  await expect(page.locator("#titre-parole")).toContainText("% des mots");
+  const l = page.locator("[data-critere=contrepartie]");
+  await expect(l.locator("[data-note='0']")).toHaveAttribute("aria-pressed", "true");
+  await l.locator("[data-note='1']").click();
+  await expect(l.locator("[data-note='1']")).toHaveAttribute("aria-pressed", "true");
+  await expect(l.locator("[data-note='1']")).toBeFocused();
+  await expect(l).toContainText("Reprendre la proposition : à travailler");
+  await l.locator("summary").click();
+  await saisir(page, "[data-critere=contrepartie] input", "Le client partait");
+  await saisir(page, "#ajout-critere", "Citer une référence");
+  await expect(page.locator("#grille li")).toHaveCount(9);
+  await saisir(page, "#ajout-mot", "formation");
+  await expect(page.locator("#sujets")).toContainText("formation");
+  await page.locator("#sujets [data-tour]").first().click();
+  await expect(page.locator("#vue-registre")).toBeVisible();
+
+  await onglet(page, "resultat");
+  await page.locator(".rejouer summary").first().click();
+  await page.locator(".rejouer textarea").first().fill("Bon, 38 euros.");
+  await expect(page.locator(".controles").first()).toContainText("Aucune condition");
+  await expect(page.locator(".controles").first()).toContainText("Vous cédez plus qu'à l'époque");
+  await page.locator(".rejouer textarea").first().fill("Si vous passez à 24 mois, je peux aller à 41 euros.");
+  await expect(page.locator(".controles").first()).toContainText("La condition vient avant le chiffre");
+
+  await onglet(page, "suite");
+  const garder = async (quoi: string) => { const [f] = await Promise.all([page.waitForEvent("download"), page.click(`[data-export=${quoi}]`)]); return (await f.path())!; };
+  const fiche = readFileSync(await garder("fiche"), "utf8"), session = readFileSync(await garder("session"));
+  expect(fiche).toContain("Le client partait");
+  expect(fiche).toContain("Si vous passez à 24 mois");
+  await aller(page, ACCUEIL);
+  await page.setInputFiles("#fichier", { name: "a.json", mimeType: "application/json", buffer: session });
+  await expect(page.locator(".rejouer summary").first()).toContainText("Votre nouvelle réponse");
+  await onglet(page, "methode");
+  await expect(page.locator("[data-critere=contrepartie] input")).toHaveValue("Le client partait");
+  await expect(page.locator("#grille li")).toHaveCount(9);
+  await page.goto(new URL("../../dist/suivi.html", import.meta.url).href);
+  await page.setInputFiles("#fichiers", { name: "a.json", mimeType: "application/json", buffer: session });
+  await expect(page.locator("#methode .constat")).toHaveCount(8); // le critère ajouté n'a pas de note : il n'y compte pas
+  await expect(page.locator("#methode .constat", { hasText: "Échanger ce qui est cédé" })).toContainText("0 sur 1");
+});
+
+test("Ctrl + K : aller à un onglet, retrouver une phrase de l'échange", async ({ page }) => {
+  await aller(page);
+  await page.keyboard.press("ControlOrMeta+k");
+  await page.keyboard.type("budget vote");
+  await expect(page.locator("#palette [aria-selected=true]")).toContainText("Julien, tour 14");
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#tour-14")).toBeFocused();
+  await page.keyboard.press("ControlOrMeta+k");
+  await page.keyboard.type("grille");
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#vue-methode")).toBeVisible();
+});

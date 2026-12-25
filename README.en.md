@@ -24,7 +24,8 @@ After a negotiation you remember the signed price. You forget the training you t
 | **Understand a negotiation** | Every concession, its cost, what it was traded for if anything, and its quote |
 | **Write the recap** | A message ready to send: what is agreed, what is still to confirm, next steps |
 | **Prepare the next one** | What you asked for becomes the goal, what you signed becomes the limit |
-| **Improve, or help someone improve** | A printable sheet: what worked, what could change, the costliest moments |
+| **Improve, or help someone improve** | A review grid pre-filled with the facts, which you correct; a printable sheet |
+| **Find a better answer** | The costliest moments to replay: rewrite your sentence, the page checks it |
 | **See your habits** | Several negotiations side by side: what you give up, on what, and what keeps coming back |
 | **Know whether a better deal existed** | The signed deal compared with every deal your [PARETO](https://github.com/Skysaks/Pareto) mandate allowed |
 
@@ -33,6 +34,10 @@ After a negotiation you remember the signed price. You forget the training you t
 | The message to send | The tracker |
 |---|---|
 | ![Recap message, without any cost](docs/captures/message.png) | ![Eight fictional negotiations side by side](docs/captures/suivi-bureau.png) |
+
+| The review grid | Replaying a moment |
+|---|---|
+| ![Talk share, questions, and eight criteria with their facts](docs/captures/methode.png) | ![The rewritten sentence and its five checks](docs/captures/rejouer.png) |
 
 ## Start in three minutes
 

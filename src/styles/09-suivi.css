@@ -19,3 +19,6 @@
 :root.e480 { .ligne-nego { grid-template-columns: minmax(0, 1fr) 44px; } .ligne-nego .barre-cout { grid-row: auto; } .ligne-nego .somme { grid-column: 1 / -1; grid-row: 3; text-align: left; } .ligne-nego button { grid-area: 1 / 2; } }
 @media print { .suivi .barre, .suivi .boutons, .ligne-nego button, .suivi #camp, .suivi #qui { display: none; } .ligne-nego, .constat { break-inside: avoid; } .barre-cout i { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
 .suivi #faits { margin-top: 28px; }
+#methode { margin-top: 14px; columns: 2; column-gap: 64px; } #methode .constat { break-inside: avoid; } :root.e760 #methode { columns: 1; }
+.barre-note { grid-column: 1 / -1; display: flex; gap: 2px; height: 10px; } .barre-note i { min-width: 0; border-radius: 2px; } .barre-note .ok { background: var(--encre); } .barre-note .moitie { background: repeating-linear-gradient(135deg, var(--echange) 0 3px, var(--trait) 3px 6px); } .barre-note .non { background: var(--cede); }
+@media print { .barre-note i { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }

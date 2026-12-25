@@ -42,6 +42,8 @@ La réponse d'un modèle n'atteint l'interface qu'à travers `verifier.ts`. Règ
 | `autopsie.ts` | accord signé, énumération des accords permis, meilleur accord et sa solidité |
 | `compte-rendu.ts` | message à l'autre partie ; son type ne contient ni coût ni analyse |
 | `habitudes.ts`, `fiche.ts` | constats par règles, fiche de progression sans script |
+| `ecoute.ts`, `grille.ts`, `reperes.ts` | part de parole et questions, critères proposés et notes retenues, sujets repérés |
+| `reprise.ts` | contrôles d'une phrase rejouée, formulation possible |
 | `suivi.ts` | résumé d'une analyse et cumul de plusieurs |
 | `csv.ts` | tableaux pour Excel, cellules désamorcées |
 | `pistes.ts` | contreparties à demander : mandat d'abord, usages ensuite |

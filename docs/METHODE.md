@@ -42,6 +42,29 @@ La fiche de progression et le suivi s'appuient sur des règles lisibles, compté
 
 Les seuils sont des choix tirés des usages de la négociation, pas des mesures. Aucun ne prédit un résultat.
 
+## Parole, grille et phrase rejouée
+
+**Parole.** On compte les mots de chaque côté ; un interlocuteur « à ignorer » n'entre pas dans le total. Les répliques de suite d'un même côté s'additionnent pour la plus longue prise de parole. Une question se reconnaît au point d'interrogation, ou à l'attaque de la phrase quand la transcription n'en met pas.
+
+**Grille.** Chaque proposition vient d'une règle :
+
+| Critère | Réussi | En partie | À travailler |
+|---|---|---|---|
+| Questionner avant de céder | 2 questions ou plus avant la première concession | 1 | 0 |
+| Laisser parler l'autre | 57 % des mots au plus | 65 % au plus | au-delà |
+| Annoncer une position claire | une offre au registre | | |
+| Échanger ce qui est cédé | tout | la moitié au moins | moins de la moitié |
+| Céder de moins en moins | gestes en baisse sur chaque enjeu | constants ou irréguliers | en hausse |
+| Attendre une réponse entre deux gestes | jamais deux de suite | deux de suite | trois ou plus |
+| Parler en termes fermes | aucune promesse à demi-mot | pas plus que de concessions fermes | davantage |
+| Conclure par une suite précise | une suite repérée dans les dernières répliques | | aucune |
+
+Quand la situation ne s'est pas présentée, rien n'est proposé. La note de la personne l'emporte toujours, dans la fiche comme dans le suivi.
+
+**D'où vient le repère de 57 %.** [Gong](https://www.gong.io/resources/labs/talk-to-listen-conversion-ratio/) a publié en 2025 une part de parole moyenne du vendeur de 57 % dans les ventes gagnées et de 62 % dans les ventes perdues, en temps et non en mots. C'est la mesure d'un éditeur sur les appels de ses clients, et l'écart est mince. Son chiffre antérieur, 43 %, circule encore beaucoup. Aucun des deux ne porte sur des négociations de prix.
+
+**Phrase rejouée.** Cinq contrôles de forme : une condition est exprimée ; elle précède le chiffre ; le geste est plus petit que celui d'origine ; aucun mot d'une liste d'excuses ; 45 mots au plus. Le sens de la phrase n'est pas compris, et la réaction de l'autre n'est pas prédite.
+
 ## Le message à l'autre partie
 
 Un terme est annoncé comme **convenu** si les deux parties ont dit la même valeur, s'il a été ferme et échangé contre autre chose, ou si vous l'avez confirmé à la main dans l'autopsie. Tout le reste est **à confirmer**. Le module ne reçoit ni coût, ni analyse : un test vérifie, sur les dix-huit cas et dans les deux langues, que chaque nombre du message vient d'un terme ou d'une citation.

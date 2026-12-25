@@ -1,3 +1,4 @@
+import { lireAppreciations, lireNoms, type Appreciations } from "./grille.ts";
 import type { Nego, Preuve, Registre, Roles, Transcription, Valeur } from "./types.ts";
 
 /** Une analyse enregistrée par l'utilisateur, avec ses corrections. À la réouverture, chaque citation est revérifiée. */
@@ -12,6 +13,16 @@ export interface Session {
   mandat: Nego | null;
   /** Termes de l'accord signé, saisis ou corrigés à la main. Absent des fichiers de la version 1.0. */
   accord?: Record<string, Valeur>;
+  /** Relecture : notes changées à la main (clé « vendeur:questions »), critères et mots ajoutés, phrases réécrites par ligne. Depuis la 1.5. */
+  relecture?: Relecture;
+}
+export interface Relecture { notes: Appreciations; criteres: string[]; mots: string[]; reprises: Record<string, string> }
+export const RELECTURE_VIDE = (): Relecture => ({ notes: {}, criteres: [], mots: [], reprises: {} });
+/** Les notes d'un côté, sans son préfixe. */
+export const notesDe = (r: Relecture | undefined, role: string): Appreciations => Object.fromEntries(Object.entries(r?.notes ?? {}).filter(([k]) => k.startsWith(`${role}:`)).map(([k, v]) => [k.slice(role.length + 1), v]));
+function lireRelecture(v: unknown): Relecture {
+  const o = (typeof v === "object" && v !== null ? v : {}) as Record<string, unknown>, rep = typeof o["reprises"] === "object" && o["reprises"] !== null ? Object.entries(o["reprises"]) : [];
+  return { notes: lireAppreciations(o["notes"]), criteres: lireNoms(o["criteres"]), mots: lireNoms(o["mots"]), reprises: Object.fromEntries(rep.slice(0, 200).filter((x): x is [string, string] => x[0] !== "__proto__" && typeof x[1] === "string").map(([k, t]) => [k, t.slice(0, 1000)])) };
 }
 
 export const estSession = (v: unknown): v is Session =>
@@ -29,5 +40,6 @@ export function rouvrir(s: Session): Session {
   const enjeux = s.registre.enjeux.map((e) => ({ ...e, facteurs: e.facteurs.filter((f) => exacte(f.preuve)) }));
   if (typeof s.titre !== "string") s.titre = "Négociation";
   if (s.date !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(String(s.date))) delete s.date;
+  if (s.relecture !== undefined) s.relecture = lireRelecture(s.relecture);
   return { ...s, registre: { ...s.registre, enjeux, lignes, rejets } };
 }

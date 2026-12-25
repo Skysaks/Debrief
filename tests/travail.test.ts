@@ -108,7 +108,7 @@ test("le suivi additionne exactement les analyses, et compte ce qu'il ne chiffre
   assert.equal(b.concessions, b.familles.reduce((s, f) => s + f.nb, 0));
   assert.equal(b.nonChiffrables, cas.reduce((s, c) => s + ouvrir(c).a.bilans.vendeur.nonChiffrables, 0));
   assert.ok(b.frequents.every((h) => h.nb <= cas.length));
-  assert.deepEqual(cumuler([]), { nb: 0, concessions: 0, libres: 0, total: 0, sans: 0, completes: 0, nonChiffrables: 0, frequents: [], familles: [] });
+  assert.deepEqual(cumuler([]), { nb: 0, concessions: 0, libres: 0, total: 0, sans: 0, completes: 0, nonChiffrables: 0, frequents: [], familles: [], methode: [] });
 });
 test("une session sans date, ou avec une date fausse, se rouvre", () => {
   const s = session(cas[0]!);

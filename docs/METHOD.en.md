@@ -42,6 +42,16 @@ The coaching sheet and the tracker rely on readable rules, counted in the ledger
 
 The thresholds are choices drawn from negotiation practice, not measurements. None predicts an outcome.
 
+## Talk share, grid and replayed sentence
+
+**Talk share** counts words on each side, not seconds. A question is recognised by its question mark, or by how the sentence starts when the transcript has none.
+
+**Grid.** Each of the eight suggestions comes from a rule listed in [METHODE.md](METHODE.md#parole-grille-et-phrase-rejouée) (French). When the situation did not arise, nothing is suggested. The reviewer's own rating always wins.
+
+**The 57 % marker** comes from [Gong](https://www.gong.io/resources/labs/talk-to-listen-conversion-ratio/), which in 2025 reported an average seller talk time of 57 % in won deals and 62 % in lost ones. It is a vendor's measurement on its customers' calls, the gap is small, and it is not about price negotiations.
+
+**Replayed sentence.** Five checks on form: a condition is stated, it comes before the figure, the move is smaller than the original one, no apologetic word, 45 words at most. The meaning is not understood and the other side's reaction is not predicted.
+
 ## The message to the other side
 
 A term is announced as **agreed** if both sides stated the same value, if it was firm and traded for something, or if you confirmed it by hand in the deal autopsy. Everything else is **to be confirmed**. The module receives neither costs nor analysis: a test checks, on the eighteen cases and in both languages, that every number in the message comes from a term or a quote.

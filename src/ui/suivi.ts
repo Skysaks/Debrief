@@ -15,6 +15,7 @@ import { ROLES, type Famille, type Role } from "../types.ts";
 import { euros } from "../unites.ts";
 import { verifier } from "../verifier.ts";
 import { installerAide } from "./affichage.ts";
+import { installerPalette } from "./palette.ts";
 import { $, e, enregistrer, options } from "./html.ts";
 
 const FAMILLES: Record<Famille, string> = { prix: "Prix", remise: "Remise", paiement: "Paiement", duree: "Durée", volume: "Volume", delai: "Délai", service: "Service offert", garantie: "Garantie", exclusivite: "Exclusivité", visibilite: "Référence, visibilité", autre: "Autre" };
@@ -69,6 +70,7 @@ function afficher(): void {
   }).join("") || `<p class="aide">Ouvrez des analyses enregistrées depuis DÉBRIEF.</p>`;
   $("#habitudes").innerHTML = b.frequents.map((h) => `<div class="constat"><b>${e(TITRES[h.code])}</b><span>${h.nb} sur ${b.nb}</span></div>`).join("") || `<p class="aide">Rien ne revient.</p>`;
   $("#familles").innerHTML = b.familles.map((f) => `<div class="constat"><b>${FAMILLES[f.famille]}</b><span>${f.net ? euros(f.net) : "Non chiffré"}</span><small>${pluriel(f.nb, "concession")}, ${f.libres ? `${f.libres} sans contrepartie` : "toutes échangées"}</small></div>`).join("") || `<p class="aide">Aucune concession.</p>`;
+  $("#methode").innerHTML = b.methode.map((m) => `<div class="constat"><b>${e(m.nom)}</b><span>${m.reussis} sur ${m.notes}</span><div class="barre-note" role="img" aria-label="${m.reussis} réussis, ${m.partiels} en partie, ${m.atravailler} à travailler"><i class="ok" style="flex:${m.reussis}"></i><i class="moitie" style="flex:${m.partiels}"></i><i class="non" style="flex:${m.atravailler}"></i></div></div>`).join("") || `<p class="aide">Aucune grille à rassembler.</p>`;
   if (actif) document.getElementById(actif)?.focus({ preventScroll: true });
 }
 
@@ -121,3 +123,9 @@ installerAide({
     signé: "Quand un mandat accompagne l'analyse : la valeur de l'accord pour vous, de 0 à 100. « Possible » est le meilleur accord que le mandat permettait.",
   },
 });
+installerPalette(() => [
+  { nom: "Ouvrir des analyses", mots: "fichiers importer", faire: () => champ.click() }, { nom: "Tableau Excel", mots: "csv exporter", faire: () => $("#csv").click() }, { nom: "Imprimer", mots: "pdf", faire: () => print() },
+  { nom: `Voir le côté ${camp === "vendeur" ? "acheteur" : "vendeur"}`, faire: () => { camp = camp === "vendeur" ? "acheteur" : "vendeur"; afficher(); } },
+  ...[...new Set(tous().flatMap((r) => r.qui))].map((n) => ({ nom: `Seulement ${n}`, groupe: "Personne", faire: () => { qui = n; afficher(); } })), ...(qui ? [{ nom: "Tout le monde", groupe: "Personne", faire: () => { qui = ""; afficher(); } }] : []),
+  { nom: "Analyser un échange", groupe: "Aller à", faire: () => $("#retour").click() },
+]);

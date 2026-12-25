@@ -57,6 +57,8 @@ for (const entry of config.pages.filter((p) => p.captures !== false)) {
   await vue('accueil.png', [{ eval: "history.replaceState(null, '', location.pathname); location.reload()", wait: 900 }]);
   await vue('registre.png', [{ click: '#onglet-registre' }, { click: '#modifier-L2' }]);
   await vue('message.png', [{ click: '#onglet-message' }], 860);
+  await vue('methode.png', [{ click: '#onglet-methode' }], 1000);
+  await vue('rejouer.png', [{ click: '.rejouer summary' }, { eval: "(()=>{const t=document.querySelector('.rejouer textarea');t.value='Si vous passez à 24 mois, je peux aller à 41 euros.';t.dispatchEvent(new Event('input',{bubbles:true}));document.querySelector('.exemple summary').click();scrollTo(0,document.querySelector('#bloc-moments').getBoundingClientRect().top+scrollY-80)})()" }], 1000);
   await vue('autopsie.png', [{ eval: "scrollTo(0, document.querySelector('#bloc-autopsie').getBoundingClientRect().top + scrollY - 80)" }], 860);
 }
 

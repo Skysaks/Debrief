@@ -8,7 +8,7 @@ import type { Conditions, Famille, Nego } from "./types.ts";
  * rien ne dit que l'autre partie aurait accepté.
  */
 
-export interface Piste { texte: string; source: "mandat" | "usage" }
+export interface Piste { texte: string; source: "mandat" | "usage"; /** Ce qu'on demande, à placer dans une phrase : « un volume minimum garanti ». */ quoi: string }
 
 const USAGES_VENDEUR: Partial<Record<Famille, [Famille, string][]>> = {
   prix: [["duree", "une durée d'engagement plus longue"], ["volume", "un volume minimum garanti"], ["paiement", "un règlement plus rapide"], ["visibilite", "l'autorisation de citer ce client en référence"]],
@@ -45,7 +45,7 @@ export function proposerPiste(c: LigneCalculee, a: Analyse, mandat: Nego | null,
   const prevue = titulaire(mandat) === partie ? mandat?.contreparties.find((x) => id in x.si && satisfait(x.si[id]!, c.apres)) : undefined;
   if (mandat && prevue) {
     const obtenue = Object.entries(prevue.alors).every(([k, v]) => c.obtenu.some((o) => o.enjeu === k && satisfait(v, a.lignes.find((x) => x.ligne === o)?.apres ?? null)));
-    return { source: "mandat", texte: obtenue ? `Contrepartie exigée par le mandat, et obtenue : ${conditions(prevue.alors, mandat)}.` : `À ce niveau, le mandat exigeait en échange ${conditions(prevue.alors, mandat)}.` };
+    return { source: "mandat", quoi: conditions(prevue.alors, mandat).replace(/[«»]\s?|\s?»/g, "").trim(), texte: obtenue ? `Contrepartie exigée par le mandat, et obtenue : ${conditions(prevue.alors, mandat)}.` : `À ce niveau, le mandat exigeait en échange ${conditions(prevue.alors, mandat)}.` };
   }
   const position = positionDe(mandat, partie);
   if (mandat && position?.source === "declare") {
@@ -55,7 +55,7 @@ export function proposerPiste(c: LigneCalculee, a: Analyse, mandat: Nego | null,
       && (position.utilites[e]?.some(([, u]) => u !== utilite(position.utilites[e]!, position.utilites[e]![0]![0])) ?? false))
       .sort((x, y) => y[1] - x[1])[0];
     const e = mandat.enjeux.find((x) => x.id === lourd?.[0]);
-    if (e) return { source: "mandat", texte: `Demander un mouvement sur « ${e.libelle} », l'enjeu qui pesait le plus dans le mandat parmi ceux où rien n'a été obtenu.` };
+    if (e) return { source: "mandat", quoi: `un geste de votre part sur «\u00a0${e.libelle.toLowerCase()}\u00a0»`, texte: `Demander un mouvement sur « ${e.libelle} », l'enjeu qui pesait le plus dans le mandat parmi ceux où rien n'a été obtenu.` };
   }
 
   // 2. Un sujet déjà sur la table, où l'autre partie n'a pas encore bougé.
@@ -64,7 +64,7 @@ export function proposerPiste(c: LigneCalculee, a: Analyse, mandat: Nego | null,
   const enPlus = c.obtenu.length > 0;
   const choix = usages.find(([f, u]) => !bouges.has(f) && !dejaDites.has(u)) ?? usages.find(([, u]) => !dejaDites.has(u)) ?? usages[0]!;
   dejaDites.add(choix[1]);
-  return { source: "usage", texte: `${enPlus ? "En plus de ce qui a été obtenu, demander" : "Demander"} ${choix[1]}.` };
+  return { source: "usage", quoi: choix[1], texte: `${enPlus ? "En plus de ce qui a été obtenu, demander" : "Demander"} ${choix[1]}.` };
 }
 
 export const RESERVE = "Piste de travail : rien ne dit que l'autre partie aurait accepté.";
