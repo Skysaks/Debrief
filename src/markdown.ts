@@ -4,7 +4,7 @@ import { proposerPiste, RESERVE } from "./pistes.ts";
 import { ROLES, type Nego, type Registre, type Transcription, type Valeur } from "./types.ts";
 import { euros, nombre, uniteLisible } from "./unites.ts";
 
-const cellule = (s: string) => s.replace(/\|/g, "\\|").replace(/\n/g, " ");
+const cellule = (s: string) => s.replace(/[\\|]/g, "\\$&").replace(/\n/g, " ");
 
 /** Registre lisible, à coller dans une note ou un compte rendu. */
 export function enMarkdown(reg: Registre, t: Transcription, mandat: Nego | null = null, accord: Record<string, Valeur> = {}): string {

@@ -3489,7 +3489,7 @@ ${texte2}`;
   }
 
   // src/markdown.ts
-  var cellule2 = (s) => s.replace(/\|/g, "\\|").replace(/\n/g, " ");
+  var cellule2 = (s) => s.replace(/[\\|]/g, "\\$&").replace(/\n/g, " ");
   function enMarkdown(reg, t, mandat = null, accord = {}) {
     const a = analyser(reg, t, mandat);
     const out = ["# Registre des concessions", ""];

@@ -96,6 +96,9 @@ test("un intervalle large reste calculable, sans dépasser le plafond", () => {
 
 test("le compte rendu Markdown reprend l'autopsie et ses réserves", () => {
   const n = mandat(), { reg, t } = analyse(n), md = enMarkdown(reg, t, n);
+  const piege = structuredClone(reg);
+  piege.lignes[0]!.preuve.texte = "avant \\| après";
+  assert.ok(enMarkdown(piege, t, n).includes("avant \\\\\\| après"), "une barre déjà échappée ne coupe pas la cellule");
   assert.match(md, /Vaut 23 points sur 100, pour une réserve de 30/);
   assert.match(md, /Rien ne dit qu'il l'aurait accepté/);
 });
